@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.27.1
+%define pkgrelease 741.28.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.27.1%{?buildid}%{?dist}
+%define specrelease 741.28.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -1462,6 +1462,47 @@ Patch1568: 1568-smb-client-use-gfp-kernel-in-get-targets.patch
 Patch1569: 1569-smb-client-split-cifsfileinfo-bitfields-to-avoid-shared-byte-rmw-races.patch
 Patch1570: 1570-smb-client-guard-against-tailsz-underflow-in-wdata-send-pages.patch
 Patch1571: 1571-mm-gup-check-for-overflow-when-converting-nr-pages-to-bytes-in-gup-fast.patch
+
+# Backports for 5.14.0-741.28.1.el9_9
+Patch1572: 1572-vdpa-sim-blk-reject-out-of-range-sector-starts.patch
+Patch1573: 1573-crypto-rng-fix-sleeping-with-preemption-disabled.patch
+Patch1574: 1574-wifi-mt76-add-wcid-publish-check-in-mt76-sta-add.patch
+Patch1575: 1575-wifi-ath11k-cancel-ssr-work-items-during-pci-shutdown.patch
+Patch1576: 1576-wifi-ath9k-fix-oob-access-from-firmware-tx-status-queue-id.patch
+Patch1577: 1577-wifi-rtw89-add-bounds-check-on-firmware-mac-id-in-link-lookup.patch
+Patch1578: 1578-wifi-rtw89-correct-data-type-for-scan-index-to-avoid-infinite-loop.patch
+Patch1579: 1579-wifi-rtw88-fix-wrong-pci-get-drvdata-type-in-aer-handlers.patch
+Patch1580: 1580-wifi-rtw89-fix-wrong-pci-get-drvdata-type-in-aer-handlers.patch
+Patch1581: 1581-wifi-ath11k-fix-invalid-data-access-in-ath11k-dp-rx-h-undecap-nwifi.patch
+Patch1582: 1582-wifi-rtw88-fix-oob-read-from-firmware-rx-descriptor-exceeding-dma-buffer.patch
+Patch1583: 1583-wifi-mt76-use-kfree-rcu-for-offchannel-link-in-mt76-put-vif-phy-link.patch
+Patch1584: 1584-wifi-iwlwifi-mld-purge-async-notifications-upon-nic-error.patch
+Patch1585: 1585-wifi-mac80211-validate-extension-frame-layout-before-rx.patch
+Patch1586: 1586-wifi-ieee80211-validate-mle-common-info-length.patch
+Patch1587: 1587-wifi-cfg80211-validate-eht-mle-before-mld-id-read.patch
+Patch1588: 1588-wifi-mac80211-fix-unsol-bcast-probe-resp-double-free-on-alloc-failure.patch
+Patch1589: 1589-wifi-mac80211-fix-fils-discovery-double-free-on-alloc-failure.patch
+Patch1590: 1590-wifi-rt2x00-avoid-full-teardown-before-work-setup-in-probe.patch
+Patch1591: 1591-wifi-cfg80211-cancel-sched-scan-results-work-on-unregister.patch
+Patch1592: 1592-wifi-brcmfmac-make-release-scratchbuffers-idempotent.patch
+Patch1593: 1593-wifi-brcmfmac-drain-bus-reset-work-on-device-removal.patch
+Patch1594: 1594-wifi-mwifiex-bound-uap-association-event-ies-to-the-event-buffer.patch
+Patch1595: 1595-wifi-iwlwifi-mvm-fix-out-of-bounds-tid-data-access-in-ba-notif.patch
+Patch1596: 1596-wifi-iwlwifi-mvm-validate-tx-cmd-response-layout.patch
+Patch1597: 1597-wifi-iwlwifi-mvm-validate-sta-id-in-ba-window-status-notif.patch
+Patch1598: 1598-wifi-mac80211-tear-down-new-links-on-vif-update-error-path.patch
+Patch1599: 1599-wifi-iwlwifi-pcie-null-rx-pointers-after-free.patch
+Patch1600: 1600-wifi-mwifiex-use-the-subframe-length-when-parsing-a-msdu-tdls-frames.patch
+Patch1601: 1601-wifi-mac80211-fix-tid-tx-use-after-free-on-ba-session-stop.patch
+Patch1602: 1602-wifi-ath12k-fix-out-of-bounds-clear-bit-in-ath12k-mac-dp-peer-cleanup.patch
+Patch1603: 1603-wifi-mac80211-validate-individual-twt-params-before-driver-setup.patch
+Patch1604: 1604-wifi-cfg80211-indicate-re-association-frame-encryption-to-userspace.patch
+Patch1605: 1605-wifi-cfg80211-validate-rx-tx-mlme-callback-frame-lengths-before-access.patch
+Patch1606: 1606-wifi-cfg80211-validate-assoc-response-length-before-status-and-ie-access.patch
+Patch1607: 1607-wifi-ath11k-add-msdu-length-validation-for-tkip-mic-error.patch
+Patch1608: 1608-wifi-iwlwifi-mld-don-t-flush-async-handlers-wk-when-canceling-notifications.patch
+Patch1609: 1609-wifi-cfg80211-derive-s1g-beacon-tsf-from-s1g-fields.patch
+Patch1610: 1610-wifi-mac80211-set-assoc-encrypted-for-epp-associations.patch
 
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -2788,6 +2829,47 @@ ApplyPatch 1568-smb-client-use-gfp-kernel-in-get-targets.patch
 ApplyPatch 1569-smb-client-split-cifsfileinfo-bitfields-to-avoid-shared-byte-rmw-races.patch
 ApplyPatch 1570-smb-client-guard-against-tailsz-underflow-in-wdata-send-pages.patch
 ApplyPatch 1571-mm-gup-check-for-overflow-when-converting-nr-pages-to-bytes-in-gup-fast.patch
+
+# Applying backports for 5.14.0-741.28.1.el9_9
+ApplyPatch 1572-vdpa-sim-blk-reject-out-of-range-sector-starts.patch
+ApplyPatch 1573-crypto-rng-fix-sleeping-with-preemption-disabled.patch
+ApplyPatch 1574-wifi-mt76-add-wcid-publish-check-in-mt76-sta-add.patch
+ApplyPatch 1575-wifi-ath11k-cancel-ssr-work-items-during-pci-shutdown.patch
+ApplyPatch 1576-wifi-ath9k-fix-oob-access-from-firmware-tx-status-queue-id.patch
+ApplyPatch 1577-wifi-rtw89-add-bounds-check-on-firmware-mac-id-in-link-lookup.patch
+ApplyPatch 1578-wifi-rtw89-correct-data-type-for-scan-index-to-avoid-infinite-loop.patch
+ApplyPatch 1579-wifi-rtw88-fix-wrong-pci-get-drvdata-type-in-aer-handlers.patch
+ApplyPatch 1580-wifi-rtw89-fix-wrong-pci-get-drvdata-type-in-aer-handlers.patch
+ApplyPatch 1581-wifi-ath11k-fix-invalid-data-access-in-ath11k-dp-rx-h-undecap-nwifi.patch
+ApplyPatch 1582-wifi-rtw88-fix-oob-read-from-firmware-rx-descriptor-exceeding-dma-buffer.patch
+ApplyPatch 1583-wifi-mt76-use-kfree-rcu-for-offchannel-link-in-mt76-put-vif-phy-link.patch
+ApplyPatch 1584-wifi-iwlwifi-mld-purge-async-notifications-upon-nic-error.patch
+ApplyPatch 1585-wifi-mac80211-validate-extension-frame-layout-before-rx.patch
+ApplyPatch 1586-wifi-ieee80211-validate-mle-common-info-length.patch
+ApplyPatch 1587-wifi-cfg80211-validate-eht-mle-before-mld-id-read.patch
+ApplyPatch 1588-wifi-mac80211-fix-unsol-bcast-probe-resp-double-free-on-alloc-failure.patch
+ApplyPatch 1589-wifi-mac80211-fix-fils-discovery-double-free-on-alloc-failure.patch
+ApplyPatch 1590-wifi-rt2x00-avoid-full-teardown-before-work-setup-in-probe.patch
+ApplyPatch 1591-wifi-cfg80211-cancel-sched-scan-results-work-on-unregister.patch
+ApplyPatch 1592-wifi-brcmfmac-make-release-scratchbuffers-idempotent.patch
+ApplyPatch 1593-wifi-brcmfmac-drain-bus-reset-work-on-device-removal.patch
+ApplyPatch 1594-wifi-mwifiex-bound-uap-association-event-ies-to-the-event-buffer.patch
+ApplyPatch 1595-wifi-iwlwifi-mvm-fix-out-of-bounds-tid-data-access-in-ba-notif.patch
+ApplyPatch 1596-wifi-iwlwifi-mvm-validate-tx-cmd-response-layout.patch
+ApplyPatch 1597-wifi-iwlwifi-mvm-validate-sta-id-in-ba-window-status-notif.patch
+ApplyPatch 1598-wifi-mac80211-tear-down-new-links-on-vif-update-error-path.patch
+ApplyPatch 1599-wifi-iwlwifi-pcie-null-rx-pointers-after-free.patch
+ApplyPatch 1600-wifi-mwifiex-use-the-subframe-length-when-parsing-a-msdu-tdls-frames.patch
+ApplyPatch 1601-wifi-mac80211-fix-tid-tx-use-after-free-on-ba-session-stop.patch
+ApplyPatch 1602-wifi-ath12k-fix-out-of-bounds-clear-bit-in-ath12k-mac-dp-peer-cleanup.patch
+ApplyPatch 1603-wifi-mac80211-validate-individual-twt-params-before-driver-setup.patch
+ApplyPatch 1604-wifi-cfg80211-indicate-re-association-frame-encryption-to-userspace.patch
+ApplyPatch 1605-wifi-cfg80211-validate-rx-tx-mlme-callback-frame-lengths-before-access.patch
+ApplyPatch 1606-wifi-cfg80211-validate-assoc-response-length-before-status-and-ie-access.patch
+ApplyPatch 1607-wifi-ath11k-add-msdu-length-validation-for-tkip-mic-error.patch
+ApplyPatch 1608-wifi-iwlwifi-mld-don-t-flush-async-handlers-wk-when-canceling-notifications.patch
+ApplyPatch 1609-wifi-cfg80211-derive-s1g-beacon-tsf-from-s1g-fields.patch
+ApplyPatch 1610-wifi-mac80211-set-assoc-encrypted-for-epp-associations.patch
 
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -5020,7 +5102,7 @@ fi
 #
 #
 %changelog
-* Tue Nov 24 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.27.1
+* Mon Nov 30 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.28.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.27.1 (42 patches, 21 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
@@ -5113,11 +5195,53 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Tue Nov 24 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.27.1
+* Mon Nov 30 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.28.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Wed Nov 25 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.28.1.el9_9]
+- gitlab-ci: use rhel9.9 builder image (Tales da Aparecida)
+- wifi: mac80211: set assoc_encrypted for EPP associations (Filip Balluch) [RHEL-284238] {CVE-2026-93806}
+- wifi: cfg80211: derive S1G beacon TSF from S1G fields (Filip Balluch) [RHEL-284238] {CVE-2026-68470}
+- wifi: iwlwifi: mld: don't flush async_handlers_wk when canceling notifications (Filip Balluch) [RHEL-284238] {CVE-2026-97474}
+- wifi: ath11k: add MSDU length validation for TKIP MIC error (Filip Balluch) [RHEL-284238] {CVE-2026-97442}
+- wifi: cfg80211: validate assoc response length before status and IE access (Filip Balluch) [RHEL-284238] {CVE-2026-93806}
+- wifi: cfg80211: validate rx/tx MLME callback frame lengths before access (Filip Balluch) [RHEL-284238] {CVE-2026-93806}
+- wifi: cfg80211: indicate (Re)Association frame encryption to userspace (Filip Balluch) [RHEL-284238] {CVE-2026-93806}
+- wifi: mac80211: validate individual TWT params before driver setup (Filip Balluch) [RHEL-284238] {CVE-2026-80722}
+- wifi: ath12k: fix out-of-bounds clear_bit in ath12k_mac_dp_peer_cleanup() (Filip Balluch) [RHEL-284238] {CVE-2026-74554}
+- wifi: mac80211: fix tid_tx use-after-free on BA session stop (Filip Balluch) [RHEL-284238] {CVE-2026-74489}
+- wifi: mwifiex: use the subframe length when parsing A-MSDU TDLS frames (Filip Balluch) [RHEL-284238] {CVE-2026-74488}
+- wifi: iwlwifi: pcie: null RX pointers after free (Filip Balluch) [RHEL-284238] {CVE-2026-93796}
+- wifi: mac80211: tear down new links on vif update error path (Filip Balluch) [RHEL-284238] {CVE-2026-64574}
+- wifi: iwlwifi: mvm: validate sta_id in BA window status notif (Filip Balluch) [RHEL-284238] {CVE-2026-93799}
+- wifi: iwlwifi: mvm: validate TX_CMD response layout (Filip Balluch) [RHEL-284238] {CVE-2026-93793}
+- wifi: iwlwifi: mvm: fix out-of-bounds tid_data access in BA notif (Filip Balluch) [RHEL-284238] {CVE-2026-93790}
+- wifi: mwifiex: bound uAP association event IEs to the event buffer (Filip Balluch) [RHEL-284238] {CVE-2026-68326}
+- wifi: brcmfmac: drain bus_reset work on device removal (Filip Balluch) [RHEL-284238] {CVE-2026-64586}
+- wifi: brcmfmac: make release_scratchbuffers idempotent (Filip Balluch) [RHEL-284238] {CVE-2026-64586}
+- wifi: cfg80211: cancel sched scan results work on unregister (Filip Balluch) [RHEL-284238] {CVE-2026-68414}
+- wifi: rt2x00: avoid full teardown before work setup in probe (Filip Balluch) [RHEL-284238] {CVE-2026-72005}
+- wifi: mac80211: fix fils_discovery double free on alloc failure (Filip Balluch) [RHEL-284238] {CVE-2026-64570}
+- wifi: mac80211: fix unsol_bcast_probe_resp double free on alloc failure (Filip Balluch) [RHEL-284238] {CVE-2026-64568}
+- wifi: cfg80211: validate EHT MLE before MLD ID read (Filip Balluch) [RHEL-284238] {CVE-2026-68472}
+- wifi: ieee80211: validate MLE common info length (Filip Balluch) [RHEL-284238] {CVE-2026-68471}
+- wifi: mac80211: validate extension-frame layout before RX (Filip Balluch) [RHEL-284238 RHEL-289969] {CVE-2026-68470}
+- wifi: iwlwifi: mld: purge async notifications upon nic error (Filip Balluch) [RHEL-284238] {CVE-2026-97474}
+- wifi: mt76: use kfree_rcu for offchannel link in mt76_put_vif_phy_link (Filip Balluch) [RHEL-284238] {CVE-2026-74325}
+- wifi: rtw88: fix OOB read from firmware RX descriptor exceeding DMA buffer (Filip Balluch) [RHEL-284238] {CVE-2026-74410}
+- wifi: ath11k: fix invalid data access in ath11k_dp_rx_h_undecap_nwifi (Filip Balluch) [RHEL-284238] {CVE-2026-97442}
+- wifi: rtw89: fix wrong pci_get_drvdata type in AER handlers (Filip Balluch) [RHEL-284238] {CVE-2026-74413}
+- wifi: rtw88: fix wrong pci_get_drvdata type in AER handlers (Filip Balluch) [RHEL-284238] {CVE-2026-74412}
+- wifi: rtw89: Correct data type for scan index to avoid infinite loop (Filip Balluch) [RHEL-284238] {CVE-2026-74411}
+- wifi: rtw89: add bounds check on firmware mac_id in link lookup (Filip Balluch) [RHEL-284238] {CVE-2026-74409}
+- wifi: ath9k: fix OOB access from firmware tx status queue ID (Filip Balluch) [RHEL-284238] {CVE-2026-74408}
+- wifi: ath11k: cancel SSR work items during PCI shutdown (Filip Balluch) [RHEL-284238] {CVE-2026-74407}
+- wifi: mt76: add wcid publish check in mt76_sta_add (Filip Balluch) [RHEL-284238] {CVE-2026-63832}
+- crypto: rng - Fix sleeping with preemption disabled (Vladislav Dronov) [RHEL-291338]
+- vdpa_sim_blk: reject out-of-range sector starts (CKI Backport Bot) [RHEL-276171] {CVE-2026-97991}
 
 * Mon Nov 23 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.27.1.el9_9]
 - mm/gup: check for overflow when converting nr_pages to bytes in GUP-fast (CKI Backport Bot) [RHEL-312418] {CVE-2026-99661}
