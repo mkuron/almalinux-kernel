@@ -5241,14 +5241,24 @@ receive_encrypted_standard(struct TCP_Server_Info *server,
 	length = decrypt_raw_data(server, buf, buf_size, NULL, 0, 0, false);
 	if (length)
 		return length;
+	pdu_length = buf_size;
 
 	next_is_large = server->large_buf;
 one_more:
 	shdr = (struct smb2_hdr *)buf;
 	next_cmd = le32_to_cpu(shdr->NextCommand);
 	if (next_cmd) {
-		if (WARN_ON_ONCE(next_cmd > pdu_length))
+		size_t mid_header_size = HEADER_SIZE(server) - 1 - server->vals->header_preamble_size;
+
+		if (next_cmd < mid_header_size ||
+		    next_cmd > pdu_length ||
+		    pdu_length - next_cmd < mid_header_size) {
+			unsigned int max_next = pdu_length > (unsigned int)mid_header_size ?
+					pdu_length - (unsigned int)mid_header_size : 0;
+			cifs_server_dbg(VFS, "invalid NextCommand offset %u out of range [%zu, %u]\n",
+					next_cmd, mid_header_size, max_next);
 			return -1;
+		}
 		if (next_is_large)
 			next_buffer = (char *)cifs_buf_get();
 		else
@@ -5284,6 +5294,7 @@ one_more:
 			server->bigbuf = buf = next_buffer;
 		else
 			server->smallbuf = buf = next_buffer;
+		next_buffer = NULL;
 		goto one_more;
 	} else if (ret != 0) {
 		/*

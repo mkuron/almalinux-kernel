@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.190.1.el8_10
+%define pkgrelease 553.191.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.190.1%{?dist}
+%define specrelease 553.191.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2807,7 +2807,7 @@ fi
 #
 #
 %changelog
-* Thu Nov 26 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.190.1
+* Mon Nov 30 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.191.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2819,9 +2819,71 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Thu Nov 26 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.190.1
+* Mon Nov 30 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.191.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
+
+* Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.191.1.el8_10]
+- sctp: close UDP tunnel sockets during netns teardown (Jamie Bainbridge) [RHEL-283307] {CVE-2026-68161}
+- sctp: avoid auth_enable sysctl UAF during netns teardown (Jamie Bainbridge) [RHEL-283307]
+- sctp: validate STALE_COOKIE cause length before reading staleness (Jamie Bainbridge) [RHEL-298124] {CVE-2026-64551}
+- sctp: fix addr_wq_timer race in sctp_free_addr_wq() (Jamie Bainbridge) [RHEL-296486] {CVE-2026-72383}
+- sctp: fix stream->outcnt underflow on duplicate RECONF responses (Jamie Bainbridge) [RHEL-295028] {CVE-2026-89476}
+- sctp: distinguish sequence zero from wildcard in reconf lookup (Jamie Bainbridge) [RHEL-295028]
+- sctp: fix NULL deref on untransmitted RECONF completion (Jamie Bainbridge) [RHEL-295015] {CVE-2026-89477}
+- sctp: discard the rest of the packet on a stale-cookie error (Jamie Bainbridge) [RHEL-294999]
+- sctp: drop a chunk if its transport was removed (Jamie Bainbridge) [RHEL-294999] {CVE-2026-89478}
+- sctp: detect and prevent references to a freed transport in sendmsg (Jamie Bainbridge) [RHEL-294999]
+- sctp: avoid livelock while updating retransmit path (Jamie Bainbridge) [RHEL-288302] {CVE-2026-98614}
+- net: udp_tunnel: prevent double queueing in udp_tunnel_nic_device_sync (Sona Vanarasu) [RHEL-296458] {CVE-2026-72405}
+- scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak (Ewan D. Milne) [RHEL-304593] {CVE-2026-89843}
+- scsi: qla2xxx: Drop vport reference under lock in report ID acquisition (Ewan D. Milne) [RHEL-293941]
+- scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() (Ewan D. Milne) [RHEL-293941] {CVE-2026-89861}
+- smb: client: fix next_buffer UAF and NextCommand bounds in compound PDUs (Jorge San Emeterio Villalain) [RHEL-299012] {CVE-2026-98171}
+- mm/gup: fix out-of-bounds write for nr_pages == 0 in GUP-fast (CKI Backport Bot) [RHEL-311925] {CVE-2026-99662}
+- mm/mmu_gather: fix flushing ranges with 4 GiB or larger (CKI Backport Bot) [RHEL-311848] {CVE-2026-99659}
+- mac802154: llsec: reject frames shorter than the authentication tag (Jose Ignacio Tornos Martinez) [RHEL-298069 RHEL-306458] {CVE-2026-68125}
+- ieee802154: admin-gate legacy LLSEC dump operations (Jose Ignacio Tornos Martinez) [RHEL-283508 RHEL-306458] {CVE-2026-72049}
+- net: usb: qmi_wwan: initialize MAC header offset in qmimux_rx_fixup (Jose Ignacio Tornos Martinez) [RHEL-299945 RHEL-306458] {CVE-2025-68192}
+- wifi: mac80211: count only matching reservations in reserved switch (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-98709}
+- wifi: cfg80211: get the wiphy out of a dying network namespace (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-98330}
+- wifi: mac80211: unlist vifs when their netdev is unregistered (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-98331}
+- wifi: cfg80211: don't filter by BSS type when removing stale entries (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-98339}
+- wifi: cfg80211: don't free driver-owned scan requests (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-98341}
+- wifi: cfg80211: stop PMSR before P2P and NAN teardown (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-90343}
+- wifi: ath11k: fix stride mismatch in mac_phy_caps_parse() (Jose Ignacio Tornos Martinez) [RHEL-293008 RHEL-306458] {CVE-2026-90398}
+- wifi: rtlwifi: pci: fix error path in rtl_pci_probe() (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-90403}
+- wifi: rtlwifi: fix memory leaks and invalid access at probe error path (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-90403}
+- wifi: ath11k: fix overreads in ath11k_wmi_process_csa_switch_count_event() (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-90407}
+- wifi: mwifiex: Detach sync cmd buffer on interrupted wait (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-80944}
+- wifi: rtl8xxxu: fix use-after-free from rx_urb_wq on stop (Jose Ignacio Tornos Martinez) [RHEL-306458] {CVE-2026-80947}
+- net: ipip: require CAP_NET_ADMIN in the device netns for changelink (Antoine Tenart) [RHEL-297726] {CVE-2026-72053}
+- net: sit: require CAP_NET_ADMIN in the device netns for changelink (Antoine Tenart) [RHEL-289897] {CVE-2026-72061}
+- net: ip6_tunnel: require CAP_NET_ADMIN in the device netns for changelink (Antoine Tenart) [RHEL-297740] {CVE-2026-72051}
+- ip6_tunnel: use skb_cow_head() in ip6_tnl_xmit() (Antoine Tenart) [RHEL-298564] {CVE-2026-89563}
+- ip6_tunnel: clear skb2->cb[] in ip6ip6_err() (Antoine Tenart) [RHEL-273768] {CVE-2026-74597}
+- x86/kvm: Avoid freeing stack-allocated node in kvm_async_pf_queue_task (Maxim Levitsky) [RHEL-303819]
+- x86/kvm: Alloc dummy async #PF token outside of raw spinlock (Maxim Levitsky) [RHEL-303819]
+- KVM: nVMX: Process each host MSR entry at most once when unwinding failed VM-Entry (Maxim Levitsky) [RHEL-303819]
+- KVM: x86: Unconditionally reset MMU context when emulating INIT (Maxim Levitsky) [RHEL-303819]
+- KVM: SVM: Forcibly leave SMM mode on SHUTDOWN interception (Maxim Levitsky) [RHEL-303819]
+- KVM: x86: forcibly leave nested mode on vCPU reset (Maxim Levitsky) [RHEL-303819]
+- KVM: x86/mmu: Cap number of parent PTEs per SP at 1000 (the arbitrary rmap limit) (Maxim Levitsky) [RHEL-303819]
+- KVM: x86: Conditionally resched when restarting REP string emulation (Maxim Levitsky) [RHEL-303819]
+- KVM: x86/mmu: Conditionally resched when retrying gPTE walk on A/D update failure (Maxim Levitsky) [RHEL-303819]
+- KVM: nSVM: Check validity of vmcs01 save area copied from SMRAM on RSM (Maxim Levitsky) [RHEL-303819]
+- KVM: nSVM: Reject KVM_SET_NESTED_STATE if L1 has EFER.LMA=1 && EFER.LME=0 (Maxim Levitsky) [RHEL-303819]
+- KVM: SVM: Use the active VMCB's MSR bitmap when checking if MSR is intercepted (Maxim Levitsky) [RHEL-303819]
+- KVM: SVM: Preserve TLB control (i.e. pending TLB flush) on failed VMRUN (Maxim Levitsky) [RHEL-303819]
+- Bluetooth: L2CAP: fix chan mode for LE_CONN_REQ + EXT_FLOWCTL pchan (David Marlin) [RHEL-292460] {CVE-2026-98108}
+- Bluetooth: L2CAP: Fix L2CAP_ECRED_CONN_RSP response (David Marlin) [RHEL-292460] {CVE-2026-98108}
+- Bluetooth: L2CAP: Fix responding with wrong PDU type (David Marlin) [RHEL-292460] {CVE-2026-98108}
+- selftests/bpf: Fix total_bytes in msg_loop_rx in test_sockmap (Davide Caratti) [RHEL-259258]
+- selftests/bpf: Fix SENDPAGE data logic in test_sockmap (Davide Caratti) [RHEL-259258]
+- bpf, sockmap: Fix ring capacity invariant break in bpf_msg_push_data() (Davide Caratti) [RHEL-259258] {CVE-2026-63830}
+- net: skmsg: preserve sg.copy across SG transforms (Davide Caratti) [RHEL-259258] {CVE-2026-63830}
+- bpf, sockmap: Several fixes to bpf_msg_push_data (Davide Caratti) [RHEL-259258]
+- bpf, sockmap: Several fixes to bpf_msg_pop_data (Davide Caratti) [RHEL-259258] {CVE-2024-56720}
 
 * Wed Nov 25 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.190.1.el8_10]
 - nfsd: preflight SEQUENCE replies before accepting a slot (CKI Backport Bot) [RHEL-311258] {CVE-2026-99362}
