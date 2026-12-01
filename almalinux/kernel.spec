@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.28.1
+%define pkgrelease 741.29.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.28.1%{?buildid}%{?dist}
+%define specrelease 741.29.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -1504,6 +1504,119 @@ Patch1608: 1608-wifi-iwlwifi-mld-don-t-flush-async-handlers-wk-when-canceling-no
 Patch1609: 1609-wifi-cfg80211-derive-s1g-beacon-tsf-from-s1g-fields.patch
 Patch1610: 1610-wifi-mac80211-set-assoc-encrypted-for-epp-associations.patch
 
+# Backports for 5.14.0-741.29.1.el9_9
+Patch1611: 1611-kvm-sev-require-in-ghcb-scratch-area-if-ghcb-v2-is-in-use.patch
+Patch1612: 1612-kvm-x86-harden-sev-es-mmio-against-on-stack-use-after-free.patch
+Patch1613: 1613-kvm-x86-dedup-kvm-sev-es-mmio-read-write.patch
+Patch1614: 1614-kvm-x86-consolidate-sev-es-mmio-emulation-into-a-single-public-api.patch
+Patch1615: 1615-kvm-sev-ignore-mmio-requests-of-length-0.patch
+Patch1616: 1616-kvm-svm-convert-plain-error-code-numbers-to-defines.patch
+Patch1617: 1617-kvm-svm-provide-helpers-to-set-the-error-code.patch
+Patch1618: 1618-kvm-sev-reject-mmio-requests-larger-than-8-bytes-with-ghcb-v2.patch
+Patch1619: 1619-kvm-sev-ignore-port-i-o-requests-of-length-0.patch
+Patch1620: 1620-kvm-sev-use-the-size-of-the-psc-header-as-the-minimum-size-for-psc-requests.patch
+Patch1621: 1621-kvm-sev-compute-the-correct-max-length-of-the-in-ghcb-scratch-area.patch
+Patch1622: 1622-kvm-sev-warn-if-kvm-attempts-to-setup-scratch-area-with-min-len-0.patch
+Patch1623: 1623-kvm-sev-don-t-explicitly-pass-psc-buffer-to-snp-begin-psc.patch
+Patch1624: 1624-kvm-sev-check-psc-request-indices-against-the-actual-size-of-the-buffer.patch
+Patch1625: 1625-kvm-sev-use-read-once-when-reading-entries-indices-from-psc-buffer.patch
+Patch1626: 1626-x86-svm-avoid-sign-extension-of-svm-evtinj-valid-in-64-bit-expressions.patch
+Patch1627: 1627-openvswitch-only-skb-tx-error-a-packet-we-are-about-to-drop.patch
+Patch1628: 1628-net-sched-fix-use-after-free-in-tcf-action-put.patch
+Patch1629: 1629-iommu-tegra241-cmdqv-reset-vcmdq-in-tegra241-vcmdq-hw-init-user.patch
+Patch1630: 1630-iommu-arm-smmu-v3-manage-teardown-with-devm.patch
+Patch1631: 1631-iommu-tegra241-cmdqv-fix-cmd-sync-use-after-free-on-teardown.patch
+Patch1632: 1632-iommu-tegra241-cmdqv-publish-an-lvcmdq-only-after-it-is-fully-initialized.patch
+Patch1633: 1633-iommu-tegra241-cmdqv-synchronize-the-error-isr-against-vintf-de-init.patch
+Patch1634: 1634-iommu-tegra241-cmdqv-harden-error-map-index-handling-in-the-error-isr.patch
+Patch1635: 1635-iommu-tegra241-cmdqv-don-t-run-the-error-isr-before-probe-sets-up-vintfs.patch
+Patch1636: 1636-iommu-tegra241-cmdqv-don-t-fall-back-to-a-freed-smmu-after-devm-krealloc.patch
+Patch1637: 1637-iommu-tegra241-cmdqv-free-the-error-irq-before-tearing-down-vintfs.patch
+Patch1638: 1638-iommu-tegra241-cmdqv-reject-a-vsid-wider-than-the-sid-match-field.patch
+Patch1639: 1639-iommu-tegra241-cmdqv-require-exactly-one-stream-id-for-a-vsid.patch
+Patch1640: 1640-iommu-tegra241-cmdqv-fix-vintf0-leak-on-the-init-failure-path.patch
+Patch1641: 1641-iommu-tegra241-cmdqv-rate-limit-the-error-isr-s-log-message.patch
+Patch1642: 1642-iommu-arm-smmu-v3-disable-the-impl-before-disabling-the-smmu-on-shutdown.patch
+Patch1643: 1643-tracing-reject-incomplete-event-filter-expressions.patch
+Patch1644: 1644-landlock-factor-out-check-access-path.patch
+Patch1645: 1645-landlock-optimize-file-path-walks-and-prepare-for-audit-support.patch
+Patch1646: 1646-landlock-constify-get-mode-access.patch
+Patch1647: 1647-landlock-fix-handling-of-disconnected-directories.patch
+Patch1648: 1648-landlock-add-errata-documentation-section.patch
+Patch1649: 1649-landlock-require-landlock-access-fs-make-reg-for-whiteout-creation.patch
+Patch1650: 1650-lib-test-hmm-evict-device-pages-on-file-close-to-avoid-use-after-free.patch
+Patch1651: 1651-x86-lib-drop-the-unused-return-value-from-wbinvd-on-all-cpus.patch
+Patch1652: 1652-x86-lib-add-wbinvd-and-wbnoinvd-helpers-to-target-multiple-cpus.patch
+Patch1653: 1653-kvm-x86-use-wbinvd-on-cpu-instead-of-an-open-coded-equivalent.patch
+Patch1654: 1654-kvm-svm-remove-wbinvd-in-sev-vm-destroy.patch
+Patch1655: 1655-kvm-sev-prefer-wbnoinvd-over-wbinvd-for-cache-maintenance-efficiency.patch
+Patch1656: 1656-kvm-svm-flush-cache-only-on-cpus-running-sev-guest.patch
+Patch1657: 1657-kvm-sev-free-have-run-cpus-during-vm-destruction-even-if-vm-is-no-longer-sev.patch
+Patch1658: 1658-kvm-sev-do-cache-maintenance-on-the-source-vm-during-intra-host-migration.patch
+Patch1659: 1659-kvm-sev-nullify-have-run-cpus-mask-pointer-when-freeing-it.patch
+Patch1660: 1660-kvm-sev-do-cache-maintenance-on-the-source-vm-before-clearing-sev-state.patch
+Patch1661: 1661-kvm-sev-don-t-check-have-run-cpus-in-sev-writeback-caches.patch
+Patch1662: 1662-net-udp-tunnel-prevent-double-queueing-in-udp-tunnel-nic-device-sync.patch
+Patch1663: 1663-bpf-sockmap-fix-sk-msg-reset-curr.patch
+Patch1664: 1664-bpf-sockmap-several-fixes-to-bpf-msg-pop-data.patch
+Patch1665: 1665-bpf-sockmap-several-fixes-to-bpf-msg-push-data.patch
+Patch1666: 1666-net-skmsg-preserve-sg-copy-across-sg-transforms.patch
+Patch1667: 1667-bpf-sockmap-fix-ring-capacity-invariant-break-in-bpf-msg-push-data.patch
+Patch1668: 1668-selftests-bpf-fix-sendpage-data-logic-in-test-sockmap.patch
+Patch1669: 1669-selftests-bpf-fix-total-bytes-in-msg-loop-rx-in-test-sockmap.patch
+Patch1670: 1670-kvm-svm-add-a-helper-to-detect-vmrun-failures.patch
+Patch1671: 1671-kvm-svm-limit-incorrect-check-on-svm-exit-err-to-running-as-a-vm.patch
+Patch1672: 1672-kvm-svm-preserve-tlb-control-i-e-pending-tlb-flush-on-failed-vmrun.patch
+Patch1673: 1673-kvm-svm-use-the-active-vmcb-s-msr-bitmap-when-checking-if-msr-is-intercepted.patch
+Patch1674: 1674-kvm-x86-hyper-v-bound-the-bank-index-when-querying-sparse-banks.patch
+Patch1675: 1675-kvm-nsvm-reject-kvm-set-nested-state-if-l1-has-efer-lma-1-efer-lme-0.patch
+Patch1676: 1676-kvm-nsvm-check-validity-of-vmcs01-save-area-copied-from-smram-on-rsm.patch
+Patch1677: 1677-kvm-x86-mmu-conditionally-resched-when-retrying-gpte-walk-on-a-d-update-failure.patch
+Patch1678: 1678-kvm-x86-conditionally-resched-when-restarting-rep-string-emulation.patch
+Patch1679: 1679-kvm-nvmx-process-each-host-msr-entry-at-most-once-when-unwinding-failed-vm-entry.patch
+Patch1680: 1680-kvm-x86-mmu-cap-number-of-parent-ptes-per-sp-at-1000-the-arbitrary-rmap-limit.patch
+Patch1681: 1681-kvm-x86-unconditionally-reset-mmu-context-when-emulating-init.patch
+Patch1682: 1682-kvm-nvmx-ensure-kvm-req-get-nested-state-pages-is-cleared-on-vm-exit.patch
+Patch1683: 1683-nfsd-handle-layout-stid-in-nfsd4-drop-revoked-stid.patch
+Patch1684: 1684-nfsd-use-workqueue-enable-disable-apis-for-v4-end-grace-sync.patch
+Patch1685: 1685-nfsd-rcu-protect-cl-cb-session-to-fix-use-after-free-on-session-teardown.patch
+Patch1686: 1686-nfsd-convert-nfsd-net-boolean-flags-to-unsigned-long-flags-word.patch
+Patch1687: 1687-nfsd-check-truncate-permission-under-inode-lock.patch
+Patch1688: 1688-sunrpc-defer-rq-argp-and-rq-resp-free-until-after-rcu-grace-period.patch
+Patch1689: 1689-nfsd-validate-sockaddr-length-per-family-in-listener-set.patch
+Patch1690: 1690-nfsv4-pnfs-key-the-data-server-cache-on-the-nfs-version.patch
+Patch1691: 1691-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
+Patch1692: 1692-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
+Patch1693: 1693-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icmp-v6.patch
+Patch1694: 1694-ip6-tunnel-clear-skb2-cb-in-ip6ip6-err.patch
+Patch1695: 1695-net-qede-initialize-extack-in-qede-flow-spec-to-rule.patch
+Patch1696: 1696-net-sit-require-cap-net-admin-in-the-device-netns-for-changelink.patch
+Patch1697: 1697-nvmet-rdma-reject-short-connection-requests.patch
+Patch1698: 1698-vxlan-mdb-fix-use-after-free-in-vxlan-mdb-flush.patch
+Patch1699: 1699-vxlan-use-pskb-network-may-pull-in-route-shortcircuit.patch
+Patch1700: 1700-vxlan-re-fetch-eth-header-after-route-shortcircuit.patch
+Patch1701: 1701-vxlan-unclone-skb-head-before-modifying-eth-header-in-route-shortcircuit.patch
+Patch1702: 1702-vxlan-use-neigh-ha-snapshot-in-route-shortcircuit.patch
+Patch1703: 1703-vxlan-use-pskb-network-may-pull-for-transmit-path-header-pulls.patch
+Patch1704: 1704-nfsd-preflight-sequence-replies-before-accepting-a-slot.patch
+Patch1705: 1705-bluetooth-hci-conn-fix-the-sco-setup-context-lifetime.patch
+Patch1706: 1706-bluetooth-rfcomm-serialize-security-confirmation-handling.patch
+Patch1707: 1707-bluetooth-rfcomm-connect-the-session-socket-without-rfcomm-mutex.patch
+Patch1708: 1708-mm-gup-fix-out-of-bounds-write-for-nr-pages-0-in-gup-fast.patch
+Patch1709: 1709-mm-khugepaged-flush-deferred-unmaps-before-dropping-a-failed-folio.patch
+Patch1710: 1710-nvmet-fix-max-qid-race-between-configfs-and-controller-allocation.patch
+Patch1711: 1711-nvmet-take-subsys-lock-while-force-reconnecting-in-nvmet-subsys-attr-qid-max-sto.patch
+Patch1712: 1712-scsi-qla2xxx-hold-vport-reference-in-qla24xx-report-id-acquisition.patch
+Patch1713: 1713-scsi-qla2xxx-drop-vport-reference-under-lock-in-report-id-acquisition.patch
+Patch1714: 1714-scsi-qla2xxx-zero-init-bsg-stack-buffers-to-avoid-info-leak.patch
+Patch1715: 1715-sctp-avoid-livelock-while-updating-retransmit-path.patch
+Patch1716: 1716-sctp-drop-a-chunk-if-its-transport-was-removed.patch
+Patch1717: 1717-sctp-discard-the-rest-of-the-packet-on-a-stale-cookie-error.patch
+Patch1718: 1718-sctp-fix-null-deref-on-untransmitted-reconf-completion.patch
+Patch1719: 1719-sctp-distinguish-sequence-zero-from-wildcard-in-reconf-lookup.patch
+Patch1720: 1720-sctp-fix-stream-outcnt-underflow-on-duplicate-reconf-responses.patch
+Patch1721: 1721-sctp-fix-addr-wq-timer-race-in-sctp-free-addr-wq.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -1537,25 +1650,7 @@ Patch2124: 2124-rxrpc-fix-potential-uaf-after-skb-unshare-failure.patch
 Patch2125: 2125-rxrpc-fix-rxrpc-input-call-event-to-only-unshare-data-packets.patch
 Patch2128: 2128-netfilter-flowtable-publish-gc-visible-tuple-last.patch
 Patch2129: 2129-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
-Patch2130: 2130-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icm.patch
 Patch2132: 2132-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
-Patch2133: 2133-kvm-sev-require-in-ghcb-scratch-area-if-ghcb-v2-is-in-use.patch
-Patch2134: 2134-kvm-x86-harden-sev-es-mmio-against-on-stack-use-after-free.patch
-Patch2135: 2135-kvm-x86-dedup-kvm-sev-es-mmio-read-write.patch
-Patch2136: 2136-kvm-x86-consolidate-sev-es-mmio-emulation-into-a-single-public-api.patch
-Patch2137: 2137-kvm-sev-ignore-mmio-requests-of-length-0.patch
-Patch2138: 2138-kvm-svm-convert-plain-error-code-numbers-to-defines.patch
-Patch2139: 2139-kvm-svm-provide-helpers-to-set-the-error-code.patch
-Patch2140: 2140-kvm-sev-reject-mmio-requests-larger-than-8-bytes-with-ghcb-v2.patch
-Patch2141: 2141-kvm-sev-ignore-port-i-o-requests-of-length-0.patch
-Patch2142: 2142-kvm-sev-use-the-size-of-the-psc-header-as-the-minimum-size-for-psc-req.patch
-Patch2143: 2143-kvm-sev-compute-the-correct-max-length-of-the-in-ghcb-scratch-area.patch
-Patch2144: 2144-kvm-sev-warn-if-kvm-attempts-to-setup-scratch-area-with-min-len-0.patch
-Patch2145: 2145-kvm-sev-don-t-explicitly-pass-psc-buffer-to-snp-begin-psc.patch
-Patch2146: 2146-kvm-sev-check-psc-request-indices-against-the-actual-size-of-the-buffe.patch
-Patch2147: 2147-kvm-sev-use-read-once-when-reading-entries-indices-from-psc-buffer.patch
-Patch2148: 2148-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
-Patch2149: 2149-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
 Patch2150: 2150-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
 Patch2153: 2153-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-drained.patch
 Patch2154: 2154-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
@@ -2871,6 +2966,119 @@ ApplyPatch 1608-wifi-iwlwifi-mld-don-t-flush-async-handlers-wk-when-canceling-no
 ApplyPatch 1609-wifi-cfg80211-derive-s1g-beacon-tsf-from-s1g-fields.patch
 ApplyPatch 1610-wifi-mac80211-set-assoc-encrypted-for-epp-associations.patch
 
+# Applying backports for 5.14.0-741.29.1.el9_9
+ApplyPatch 1611-kvm-sev-require-in-ghcb-scratch-area-if-ghcb-v2-is-in-use.patch
+ApplyPatch 1612-kvm-x86-harden-sev-es-mmio-against-on-stack-use-after-free.patch
+ApplyPatch 1613-kvm-x86-dedup-kvm-sev-es-mmio-read-write.patch
+ApplyPatch 1614-kvm-x86-consolidate-sev-es-mmio-emulation-into-a-single-public-api.patch
+ApplyPatch 1615-kvm-sev-ignore-mmio-requests-of-length-0.patch
+ApplyPatch 1616-kvm-svm-convert-plain-error-code-numbers-to-defines.patch
+ApplyPatch 1617-kvm-svm-provide-helpers-to-set-the-error-code.patch
+ApplyPatch 1618-kvm-sev-reject-mmio-requests-larger-than-8-bytes-with-ghcb-v2.patch
+ApplyPatch 1619-kvm-sev-ignore-port-i-o-requests-of-length-0.patch
+ApplyPatch 1620-kvm-sev-use-the-size-of-the-psc-header-as-the-minimum-size-for-psc-requests.patch
+ApplyPatch 1621-kvm-sev-compute-the-correct-max-length-of-the-in-ghcb-scratch-area.patch
+ApplyPatch 1622-kvm-sev-warn-if-kvm-attempts-to-setup-scratch-area-with-min-len-0.patch
+ApplyPatch 1623-kvm-sev-don-t-explicitly-pass-psc-buffer-to-snp-begin-psc.patch
+ApplyPatch 1624-kvm-sev-check-psc-request-indices-against-the-actual-size-of-the-buffer.patch
+ApplyPatch 1625-kvm-sev-use-read-once-when-reading-entries-indices-from-psc-buffer.patch
+ApplyPatch 1626-x86-svm-avoid-sign-extension-of-svm-evtinj-valid-in-64-bit-expressions.patch
+ApplyPatch 1627-openvswitch-only-skb-tx-error-a-packet-we-are-about-to-drop.patch
+ApplyPatch 1628-net-sched-fix-use-after-free-in-tcf-action-put.patch
+ApplyPatch 1629-iommu-tegra241-cmdqv-reset-vcmdq-in-tegra241-vcmdq-hw-init-user.patch
+ApplyPatch 1630-iommu-arm-smmu-v3-manage-teardown-with-devm.patch
+ApplyPatch 1631-iommu-tegra241-cmdqv-fix-cmd-sync-use-after-free-on-teardown.patch
+ApplyPatch 1632-iommu-tegra241-cmdqv-publish-an-lvcmdq-only-after-it-is-fully-initialized.patch
+ApplyPatch 1633-iommu-tegra241-cmdqv-synchronize-the-error-isr-against-vintf-de-init.patch
+ApplyPatch 1634-iommu-tegra241-cmdqv-harden-error-map-index-handling-in-the-error-isr.patch
+ApplyPatch 1635-iommu-tegra241-cmdqv-don-t-run-the-error-isr-before-probe-sets-up-vintfs.patch
+ApplyPatch 1636-iommu-tegra241-cmdqv-don-t-fall-back-to-a-freed-smmu-after-devm-krealloc.patch
+ApplyPatch 1637-iommu-tegra241-cmdqv-free-the-error-irq-before-tearing-down-vintfs.patch
+ApplyPatch 1638-iommu-tegra241-cmdqv-reject-a-vsid-wider-than-the-sid-match-field.patch
+ApplyPatch 1639-iommu-tegra241-cmdqv-require-exactly-one-stream-id-for-a-vsid.patch
+ApplyPatch 1640-iommu-tegra241-cmdqv-fix-vintf0-leak-on-the-init-failure-path.patch
+ApplyPatch 1641-iommu-tegra241-cmdqv-rate-limit-the-error-isr-s-log-message.patch
+ApplyPatch 1642-iommu-arm-smmu-v3-disable-the-impl-before-disabling-the-smmu-on-shutdown.patch
+ApplyPatch 1643-tracing-reject-incomplete-event-filter-expressions.patch
+ApplyPatch 1644-landlock-factor-out-check-access-path.patch
+ApplyPatch 1645-landlock-optimize-file-path-walks-and-prepare-for-audit-support.patch
+ApplyPatch 1646-landlock-constify-get-mode-access.patch
+ApplyPatch 1647-landlock-fix-handling-of-disconnected-directories.patch
+ApplyPatch 1648-landlock-add-errata-documentation-section.patch
+ApplyPatch 1649-landlock-require-landlock-access-fs-make-reg-for-whiteout-creation.patch
+ApplyPatch 1650-lib-test-hmm-evict-device-pages-on-file-close-to-avoid-use-after-free.patch
+ApplyPatch 1651-x86-lib-drop-the-unused-return-value-from-wbinvd-on-all-cpus.patch
+ApplyPatch 1652-x86-lib-add-wbinvd-and-wbnoinvd-helpers-to-target-multiple-cpus.patch
+ApplyPatch 1653-kvm-x86-use-wbinvd-on-cpu-instead-of-an-open-coded-equivalent.patch
+ApplyPatch 1654-kvm-svm-remove-wbinvd-in-sev-vm-destroy.patch
+ApplyPatch 1655-kvm-sev-prefer-wbnoinvd-over-wbinvd-for-cache-maintenance-efficiency.patch
+ApplyPatch 1656-kvm-svm-flush-cache-only-on-cpus-running-sev-guest.patch
+ApplyPatch 1657-kvm-sev-free-have-run-cpus-during-vm-destruction-even-if-vm-is-no-longer-sev.patch
+ApplyPatch 1658-kvm-sev-do-cache-maintenance-on-the-source-vm-during-intra-host-migration.patch
+ApplyPatch 1659-kvm-sev-nullify-have-run-cpus-mask-pointer-when-freeing-it.patch
+ApplyPatch 1660-kvm-sev-do-cache-maintenance-on-the-source-vm-before-clearing-sev-state.patch
+ApplyPatch 1661-kvm-sev-don-t-check-have-run-cpus-in-sev-writeback-caches.patch
+ApplyPatch 1662-net-udp-tunnel-prevent-double-queueing-in-udp-tunnel-nic-device-sync.patch
+ApplyPatch 1663-bpf-sockmap-fix-sk-msg-reset-curr.patch
+ApplyPatch 1664-bpf-sockmap-several-fixes-to-bpf-msg-pop-data.patch
+ApplyPatch 1665-bpf-sockmap-several-fixes-to-bpf-msg-push-data.patch
+ApplyPatch 1666-net-skmsg-preserve-sg-copy-across-sg-transforms.patch
+ApplyPatch 1667-bpf-sockmap-fix-ring-capacity-invariant-break-in-bpf-msg-push-data.patch
+ApplyPatch 1668-selftests-bpf-fix-sendpage-data-logic-in-test-sockmap.patch
+ApplyPatch 1669-selftests-bpf-fix-total-bytes-in-msg-loop-rx-in-test-sockmap.patch
+ApplyPatch 1670-kvm-svm-add-a-helper-to-detect-vmrun-failures.patch
+ApplyPatch 1671-kvm-svm-limit-incorrect-check-on-svm-exit-err-to-running-as-a-vm.patch
+ApplyPatch 1672-kvm-svm-preserve-tlb-control-i-e-pending-tlb-flush-on-failed-vmrun.patch
+ApplyPatch 1673-kvm-svm-use-the-active-vmcb-s-msr-bitmap-when-checking-if-msr-is-intercepted.patch
+ApplyPatch 1674-kvm-x86-hyper-v-bound-the-bank-index-when-querying-sparse-banks.patch
+ApplyPatch 1675-kvm-nsvm-reject-kvm-set-nested-state-if-l1-has-efer-lma-1-efer-lme-0.patch
+ApplyPatch 1676-kvm-nsvm-check-validity-of-vmcs01-save-area-copied-from-smram-on-rsm.patch
+ApplyPatch 1677-kvm-x86-mmu-conditionally-resched-when-retrying-gpte-walk-on-a-d-update-failure.patch
+ApplyPatch 1678-kvm-x86-conditionally-resched-when-restarting-rep-string-emulation.patch
+ApplyPatch 1679-kvm-nvmx-process-each-host-msr-entry-at-most-once-when-unwinding-failed-vm-entry.patch
+ApplyPatch 1680-kvm-x86-mmu-cap-number-of-parent-ptes-per-sp-at-1000-the-arbitrary-rmap-limit.patch
+ApplyPatch 1681-kvm-x86-unconditionally-reset-mmu-context-when-emulating-init.patch
+ApplyPatch 1682-kvm-nvmx-ensure-kvm-req-get-nested-state-pages-is-cleared-on-vm-exit.patch
+ApplyPatch 1683-nfsd-handle-layout-stid-in-nfsd4-drop-revoked-stid.patch
+ApplyPatch 1684-nfsd-use-workqueue-enable-disable-apis-for-v4-end-grace-sync.patch
+ApplyPatch 1685-nfsd-rcu-protect-cl-cb-session-to-fix-use-after-free-on-session-teardown.patch
+ApplyPatch 1686-nfsd-convert-nfsd-net-boolean-flags-to-unsigned-long-flags-word.patch
+ApplyPatch 1687-nfsd-check-truncate-permission-under-inode-lock.patch
+ApplyPatch 1688-sunrpc-defer-rq-argp-and-rq-resp-free-until-after-rcu-grace-period.patch
+ApplyPatch 1689-nfsd-validate-sockaddr-length-per-family-in-listener-set.patch
+ApplyPatch 1690-nfsv4-pnfs-key-the-data-server-cache-on-the-nfs-version.patch
+ApplyPatch 1691-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
+ApplyPatch 1692-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
+ApplyPatch 1693-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icmp-v6.patch
+ApplyPatch 1694-ip6-tunnel-clear-skb2-cb-in-ip6ip6-err.patch
+ApplyPatch 1695-net-qede-initialize-extack-in-qede-flow-spec-to-rule.patch
+ApplyPatch 1696-net-sit-require-cap-net-admin-in-the-device-netns-for-changelink.patch
+ApplyPatch 1697-nvmet-rdma-reject-short-connection-requests.patch
+ApplyPatch 1698-vxlan-mdb-fix-use-after-free-in-vxlan-mdb-flush.patch
+ApplyPatch 1699-vxlan-use-pskb-network-may-pull-in-route-shortcircuit.patch
+ApplyPatch 1700-vxlan-re-fetch-eth-header-after-route-shortcircuit.patch
+ApplyPatch 1701-vxlan-unclone-skb-head-before-modifying-eth-header-in-route-shortcircuit.patch
+ApplyPatch 1702-vxlan-use-neigh-ha-snapshot-in-route-shortcircuit.patch
+ApplyPatch 1703-vxlan-use-pskb-network-may-pull-for-transmit-path-header-pulls.patch
+ApplyPatch 1704-nfsd-preflight-sequence-replies-before-accepting-a-slot.patch
+ApplyPatch 1705-bluetooth-hci-conn-fix-the-sco-setup-context-lifetime.patch
+ApplyPatch 1706-bluetooth-rfcomm-serialize-security-confirmation-handling.patch
+ApplyPatch 1707-bluetooth-rfcomm-connect-the-session-socket-without-rfcomm-mutex.patch
+ApplyPatch 1708-mm-gup-fix-out-of-bounds-write-for-nr-pages-0-in-gup-fast.patch
+ApplyPatch 1709-mm-khugepaged-flush-deferred-unmaps-before-dropping-a-failed-folio.patch
+ApplyPatch 1710-nvmet-fix-max-qid-race-between-configfs-and-controller-allocation.patch
+ApplyPatch 1711-nvmet-take-subsys-lock-while-force-reconnecting-in-nvmet-subsys-attr-qid-max-sto.patch
+ApplyPatch 1712-scsi-qla2xxx-hold-vport-reference-in-qla24xx-report-id-acquisition.patch
+ApplyPatch 1713-scsi-qla2xxx-drop-vport-reference-under-lock-in-report-id-acquisition.patch
+ApplyPatch 1714-scsi-qla2xxx-zero-init-bsg-stack-buffers-to-avoid-info-leak.patch
+ApplyPatch 1715-sctp-avoid-livelock-while-updating-retransmit-path.patch
+ApplyPatch 1716-sctp-drop-a-chunk-if-its-transport-was-removed.patch
+ApplyPatch 1717-sctp-discard-the-rest-of-the-packet-on-a-stale-cookie-error.patch
+ApplyPatch 1718-sctp-fix-null-deref-on-untransmitted-reconf-completion.patch
+ApplyPatch 1719-sctp-distinguish-sequence-zero-from-wildcard-in-reconf-lookup.patch
+ApplyPatch 1720-sctp-fix-stream-outcnt-underflow-on-duplicate-reconf-responses.patch
+ApplyPatch 1721-sctp-fix-addr-wq-timer-race-in-sctp-free-addr-wq.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -2904,25 +3112,7 @@ ApplyPatch 2124-rxrpc-fix-potential-uaf-after-skb-unshare-failure.patch
 ApplyPatch 2125-rxrpc-fix-rxrpc-input-call-event-to-only-unshare-data-packets.patch
 ApplyPatch 2128-netfilter-flowtable-publish-gc-visible-tuple-last.patch
 ApplyPatch 2129-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
-ApplyPatch 2130-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icm.patch
 ApplyPatch 2132-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
-ApplyPatch 2133-kvm-sev-require-in-ghcb-scratch-area-if-ghcb-v2-is-in-use.patch
-ApplyPatch 2134-kvm-x86-harden-sev-es-mmio-against-on-stack-use-after-free.patch
-ApplyPatch 2135-kvm-x86-dedup-kvm-sev-es-mmio-read-write.patch
-ApplyPatch 2136-kvm-x86-consolidate-sev-es-mmio-emulation-into-a-single-public-api.patch
-ApplyPatch 2137-kvm-sev-ignore-mmio-requests-of-length-0.patch
-ApplyPatch 2138-kvm-svm-convert-plain-error-code-numbers-to-defines.patch
-ApplyPatch 2139-kvm-svm-provide-helpers-to-set-the-error-code.patch
-ApplyPatch 2140-kvm-sev-reject-mmio-requests-larger-than-8-bytes-with-ghcb-v2.patch
-ApplyPatch 2141-kvm-sev-ignore-port-i-o-requests-of-length-0.patch
-ApplyPatch 2142-kvm-sev-use-the-size-of-the-psc-header-as-the-minimum-size-for-psc-req.patch
-ApplyPatch 2143-kvm-sev-compute-the-correct-max-length-of-the-in-ghcb-scratch-area.patch
-ApplyPatch 2144-kvm-sev-warn-if-kvm-attempts-to-setup-scratch-area-with-min-len-0.patch
-ApplyPatch 2145-kvm-sev-don-t-explicitly-pass-psc-buffer-to-snp-begin-psc.patch
-ApplyPatch 2146-kvm-sev-check-psc-request-indices-against-the-actual-size-of-the-buffe.patch
-ApplyPatch 2147-kvm-sev-use-read-once-when-reading-entries-indices-from-psc-buffer.patch
-ApplyPatch 2148-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
-ApplyPatch 2149-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
 ApplyPatch 2150-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
 ApplyPatch 2153-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-drained.patch
 ApplyPatch 2154-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
@@ -5102,9 +5292,9 @@ fi
 #
 #
 %changelog
-* Mon Nov 30 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.28.1
+* Tue Dec 01 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.29.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
-  9.9 kernel-5.14.0-741.27.1 (42 patches, 21 CVEs)
+  9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
   blocks [RHEL-157235] {CVE-2026-23270}
 - scsi: target: iscsi: Fix use-after-free in iscsit_dec_conn_usage_count()
@@ -5138,41 +5328,8 @@ fi
 - netfilter: flowtable: publish GC-visible tuple last [RHEL-250570]
   {CVE-2026-74746}
 - Bluetooth: fix UAF in bt_accept_dequeue() [RHEL-229777] {CVE-2026-53357}
-- tunnels: load network headers after skb_cow() in
-  iptunnel_pmtud_build_icmp[v6]() [RHEL-259588] {CVE-2026-63994}
 - Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled
   [RHEL-232611] {CVE-2026-46275}
-- KVM: SEV: Require in-GHCB scratch area if GHCB v2+ is in use [RHEL-192284]
-  {CVE-2026-53360}
-- KVM: x86: Harden SEV-ES MMIO against on-stack use-after-free [RHEL-192284]
-  {CVE-2026-53360}
-- KVM: x86: Dedup kvm_sev_es_mmio_{read,write}() [RHEL-192284] {CVE-2026-53360}
-- KVM: x86: Consolidate SEV-ES MMIO emulation into a single public API
-  [RHEL-192284] {CVE-2026-53360}
-- KVM: SEV: Ignore MMIO requests of length '0' [RHEL-192284] {CVE-2026-53360}
-- KVM: SVM: Convert plain error code numbers to defines [RHEL-192284]
-  {CVE-2026-53360}
-- KVM: SVM: Provide helpers to set the error code [RHEL-192284] {CVE-2026-53360}
-- KVM: SEV: Reject MMIO requests larger than 8 bytes with GHCB v2+ [RHEL-192284]
-  {CVE-2026-53360}
-- KVM: SEV: Ignore Port I/O requests of length '0' [RHEL-192284]
-  {CVE-2026-53360}
-- KVM: SEV: Use the size of the PSC header as the minimum size for PSC requests
-  [RHEL-192284] {CVE-2026-53360}
-- KVM: SEV: Compute the correct max length of the in-GHCB scratch area
-  [RHEL-192284] {CVE-2026-53360}
-- KVM: SEV: WARN if KVM attempts to setup scratch area with min_len==0
-  [RHEL-192284] {CVE-2026-53360}
-- KVM: SEV: Don't explicitly pass PSC buffer to snp_begin_psc() [RHEL-192284]
-  {CVE-2026-53360}
-- KVM: SEV: Check PSC request indices against the actual size of the buffer
-  [RHEL-192284] {CVE-2026-53360}
-- KVM: SEV: Use READ_ONCE() when reading entries/indices from PSC buffer
-  [RHEL-192284] {CVE-2026-53360}
-- ipvlan: inherit needed_headroom and needed_tailroom from phy_dev [RHEL-254246]
-  {CVE-2026-74744}
-- macvlan: inherit needed_headroom and needed_tailroom from lowerdev
-  [RHEL-254246]
 - vlan: fix skb_under_panic and races when toggling HW VLAN offload
   [RHEL-254246]
 - Bluetooth: hci_core: Fix queuing tx_work after workqueue is drained
@@ -5195,11 +5352,124 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Mon Nov 30 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.28.1
+* Tue Dec 01 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.29.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.29.1.el9_9]
+- sctp: fix addr_wq_timer race in sctp_free_addr_wq() (Jamie Bainbridge) [RHEL-296479] {CVE-2026-72383}
+- sctp: fix stream->outcnt underflow on duplicate RECONF responses (Jamie Bainbridge) [RHEL-295038] {CVE-2026-89476}
+- sctp: distinguish sequence zero from wildcard in reconf lookup (Jamie Bainbridge) [RHEL-295038]
+- sctp: fix NULL deref on untransmitted RECONF completion (Jamie Bainbridge) [RHEL-295021] {CVE-2026-89477}
+- sctp: discard the rest of the packet on a stale-cookie error (Jamie Bainbridge) [RHEL-295009]
+- sctp: drop a chunk if its transport was removed (Jamie Bainbridge) [RHEL-295009] {CVE-2026-89478}
+- sctp: avoid livelock while updating retransmit path (Jamie Bainbridge) [RHEL-288319] {CVE-2026-98614}
+- scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak (Ewan D. Milne) [RHEL-304586] {CVE-2026-89843}
+- scsi: qla2xxx: Drop vport reference under lock in report ID acquisition (Ewan D. Milne) [RHEL-293944]
+- scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() (Ewan D. Milne) [RHEL-293944] {CVE-2026-89861}
+- nvmet: take subsys->lock while force-reconnecting in nvmet_subsys_attr_qid_max_store() (Maurizio Lombardi) [RHEL-309347]
+- nvmet: fix max_qid race between configfs and controller allocation (Maurizio Lombardi) [RHEL-309347] {CVE-2026-90206}
+- mm/khugepaged: flush deferred unmaps before dropping a failed folio (CKI Backport Bot) [RHEL-312207] {CVE-2026-99707}
+- mm/gup: fix out-of-bounds write for nr_pages == 0 in GUP-fast (CKI Backport Bot) [RHEL-311941] {CVE-2026-99662}
+- Bluetooth: RFCOMM: connect the session socket without rfcomm_mutex (CKI Backport Bot) [RHEL-298649] {CVE-2026-89569}
+- Bluetooth: RFCOMM: serialize security confirmation handling (CKI Backport Bot) [RHEL-298649] {CVE-2026-89569}
+- Bluetooth: hci_conn: fix the SCO setup context lifetime (CKI Backport Bot) [RHEL-276306] {CVE-2026-90255}
+- nfsd: preflight SEQUENCE replies before accepting a slot (CKI Backport Bot) [RHEL-311301] {CVE-2026-99362}
+- vxlan: use pskb_network_may_pull() for transmit path header pulls (Abhishek Rawal) [RHEL-295066] {CVE-2026-74474}
+- vxlan: use neigh_ha_snapshot() in route_shortcircuit() (Abhishek Rawal) [RHEL-295066] {CVE-2026-74475}
+- vxlan: unclone skb head before modifying eth header in route_shortcircuit() (Abhishek Rawal) [RHEL-295066]
+- vxlan: re-fetch eth header after route_shortcircuit() (Abhishek Rawal) [RHEL-295066] {CVE-2026-80681}
+- vxlan: use pskb_network_may_pull() in route_shortcircuit() (Abhishek Rawal) [RHEL-295522] {CVE-2026-74473}
+- vxlan: mdb: Fix use-after-free in vxlan_mdb_flush() (Abhishek Rawal) [RHEL-292573] {CVE-2026-93250}
+- nvmet-rdma: reject short connection requests (CKI Backport Bot) [RHEL-309443] {CVE-2026-99302}
+- net: sit: require CAP_NET_ADMIN in the device netns for changelink (Prasenjit Mukherjee) [RHEL-289934] {CVE-2026-72061}
+- net: qede: initialize extack in qede_flow_spec_to_rule() (Anirudh Virdi) [RHEL-271706]
+- ip6_tunnel: clear skb2->cb[] in ip6ip6_err() (Paolo Abeni) [RHEL-273775] {CVE-2026-74597}
+- tunnels: load network headers after skb_cow() in iptunnel_pmtud_build_icmp[v6]() (Paolo Abeni) [RHEL-259563] {CVE-2026-63994}
+- macvlan: inherit needed_headroom and needed_tailroom from lowerdev (Paolo Abeni) [RHEL-301892] {CVE-2026-74743}
+- ipvlan: inherit needed_headroom and needed_tailroom from phy_dev (Paolo Abeni) [RHEL-254260] {CVE-2026-74744}
+- NFSv4/pnfs: key the data server cache on the NFS version (Roberto Bergantinos Corpas) [RHEL-282937] {CVE-2026-90102}
+- nfsd: validate sockaddr length per family in listener_set (Olga Kornievskaia) [RHEL-284270] {CVE-2026-89700}
+- sunrpc: defer rq_argp and rq_resp free until after RCU grace period (Roberto Bergantinos Corpas) [RHEL-298601] {CVE-2026-89545}
+- NFSD: check truncate permission under inode lock (Roberto Bergantinos Corpas) [RHEL-298474] {CVE-2026-89713}
+- nfsd: convert nfsd_net boolean flags to unsigned long flags word (Roberto Bergantinos Corpas) [RHEL-292599] {CVE-2026-93221}
+- nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown (Roberto Bergantinos Corpas) [RHEL-298527] {CVE-2026-89708}
+- nfsd: use workqueue enable/disable APIs for v4_end_grace sync (Roberto Bergantinos Corpas) [RHEL-298527]
+- NFSD: Handle layout stid in nfsd4_drop_revoked_stid() (Olga Kornievskaia) [RHEL-277611] {CVE-2026-74316}
+- KVM: nVMX: Ensure KVM_REQ_GET_NESTED_STATE_PAGES is cleared on VM-Exit (Rahul Kumar) [RHEL-304131] {CVE-2026-89931}
+- KVM: x86: Unconditionally reset MMU context when emulating INIT (Rahul Kumar) [RHEL-304131]
+- KVM: x86/mmu: Cap number of parent PTEs per SP at 1000 (the arbitrary rmap limit) (Rahul Kumar) [RHEL-304131]
+- KVM: nVMX: Process each host MSR entry at most once when unwinding failed VM-Entry (Rahul Kumar) [RHEL-304131]
+- KVM: x86: Conditionally resched when restarting REP string emulation (Rahul Kumar) [RHEL-304131]
+- KVM: x86/mmu: Conditionally resched when retrying gPTE walk on A/D update failure (Rahul Kumar) [RHEL-304131]
+- KVM: nSVM: Check validity of vmcs01 save area copied from SMRAM on RSM (Rahul Kumar) [RHEL-304131]
+- KVM: nSVM: Reject KVM_SET_NESTED_STATE if L1 has EFER.LMA=1 && EFER.LME=0 (Rahul Kumar) [RHEL-304131]
+- KVM: x86: hyper-v: Bound the bank index when querying sparse banks (Rahul Kumar) [RHEL-304131] {CVE-2026-64247}
+- KVM: SVM: Use the active VMCB's MSR bitmap when checking if MSR is intercepted (Rahul Kumar) [RHEL-304131] {CVE-2026-98716}
+- KVM: SVM: Preserve TLB control (i.e. pending TLB flush) on failed VMRUN (Rahul Kumar) [RHEL-304131] {CVE-2026-98715}
+- KVM: SVM: Limit incorrect check on SVM_EXIT_ERR to running as a VM (Rahul Kumar) [RHEL-304131] {CVE-2026-98715}
+- KVM: SVM: Add a helper to detect VMRUN failures (Rahul Kumar) [RHEL-304131] {CVE-2026-98715}
+- selftests/bpf: Fix total_bytes in msg_loop_rx in test_sockmap (Davide Caratti) [RHEL-259273]
+- selftests/bpf: Fix SENDPAGE data logic in test_sockmap (Davide Caratti) [RHEL-259273]
+- bpf, sockmap: Fix ring capacity invariant break in bpf_msg_push_data() (Davide Caratti) [RHEL-259273] {CVE-2026-63830}
+- net: skmsg: preserve sg.copy across SG transforms (Davide Caratti) [RHEL-259273] {CVE-2026-63830}
+- bpf, sockmap: Several fixes to bpf_msg_push_data (Davide Caratti) [RHEL-259273] {CVE-2026-63830}
+- bpf, sockmap: Several fixes to bpf_msg_pop_data (Davide Caratti) [RHEL-259273] {CVE-2026-63830}
+- bpf, sockmap: Fix sk_msg_reset_curr (Davide Caratti) [RHEL-259273] {CVE-2026-63830}
+- net: udp_tunnel: prevent double queueing in udp_tunnel_nic_device_sync (CKI Backport Bot) [RHEL-296466] {CVE-2026-72405}
+- KVM: SEV: don't check have_run_cpus in sev_writeback_caches() (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SEV: Do cache maintenance on the source VM *before* clearing SEV state (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SEV: Nullify "have run CPUs" mask pointer when freeing it (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SEV: Do cache maintenance on the source VM during intra-host migration (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SEV: Free have_run_cpus during VM destruction even if VM is no longer SEV (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SVM: Flush cache only on CPUs running SEV guest (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SEV: Prefer WBNOINVD over WBINVD for cache maintenance efficiency (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: SVM: Remove wbinvd in sev_vm_destroy() (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- KVM: x86: Use wbinvd_on_cpu() instead of an open-coded equivalent (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- x86/lib: Add WBINVD and WBNOINVD helpers to target multiple CPUs (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- x86/lib: Drop the unused return value from wbinvd_on_all_cpus() (Rahul Kumar) [RHEL-290006] {CVE-2026-98718}
+- lib: test_hmm: evict device pages on file close to avoid use-after-free (CKI Backport Bot) [RHEL-300489] {CVE-2026-46280}
+- landlock: Require LANDLOCK_ACCESS_FS_MAKE_REG for whiteout creation (Denis Aleksandrov) [RHEL-294922] {CVE-2026-89560}
+- landlock: Add errata documentation section (Denis Aleksandrov) [RHEL-294922]
+- landlock: Fix handling of disconnected directories (Denis Aleksandrov) [RHEL-294922] {CVE-2025-68736}
+- landlock: Constify get_mode_access() (Denis Aleksandrov) [RHEL-294922]
+- landlock: Optimize file path walks and prepare for audit support (Denis Aleksandrov) [RHEL-294922]
+- landlock: Factor out check_access_path() (Denis Aleksandrov) [RHEL-294922]
+- tracing: Reject incomplete event filter expressions (CKI Backport Bot) [RHEL-300982] {CVE-2026-99236}
+- iommu/arm-smmu-v3: Disable the impl before disabling the SMMU on shutdown (Eder Zulian) [RHEL-271372]
+- iommu/tegra241-cmdqv: Rate-limit the error ISR's log message (Eder Zulian) [RHEL-271372]
+- iommu/tegra241-cmdqv: Fix VINTF0 leak on the init-failure path (Eder Zulian) [RHEL-271372] {CVE-2026-90424}
+- iommu/tegra241-cmdqv: Require exactly one Stream ID for a vSID (Eder Zulian) [RHEL-271372] {CVE-2026-90425}
+- iommu/tegra241-cmdqv: Reject a vSID wider than the SID_MATCH field (Eder Zulian) [RHEL-271372] {CVE-2026-89450}
+- iommu/tegra241-cmdqv: Free the error IRQ before tearing down VINTFs (Eder Zulian) [RHEL-271372] {CVE-2026-90426}
+- iommu/tegra241-cmdqv: Don't fall back to a freed smmu after devm_krealloc() (Eder Zulian) [RHEL-271372] {CVE-2026-90427}
+- iommu/tegra241-cmdqv: Don't run the error ISR before probe sets up vintfs (Eder Zulian) [RHEL-271372] {CVE-2026-90428}
+- iommu/tegra241-cmdqv: Harden error-map index handling in the error ISR (Eder Zulian) [RHEL-271372]
+- iommu/tegra241-cmdqv: Synchronize the error ISR against VINTF (de)init (Eder Zulian) [RHEL-292902] {CVE-2026-90429}
+- iommu/tegra241-cmdqv: Publish an LVCMDQ only after it is fully initialized (Eder Zulian) [RHEL-271372] {CVE-2026-90430}
+- iommu/tegra241-cmdqv: Fix CMD_SYNC use-after-free on teardown (Eder Zulian) [RHEL-271372] {CVE-2026-80818}
+- iommu/arm-smmu-v3: Manage teardown with devm (Eder Zulian) [RHEL-271372] {CVE-2026-93205}
+- iommu/tegra241-cmdqv: Reset VCMDQ in tegra241_vcmdq_hw_init_user() (Eder Zulian) [RHEL-271372]
+- net/sched: fix use-after-free in __tcf_action_put() (CKI Backport Bot) [RHEL-294643] {CVE-2026-99167}
+- openvswitch: only skb_tx_error() a packet we are about to drop (CKI Backport Bot) [RHEL-271011] {CVE-2026-89487}
+- x86/svm: Avoid sign extension of SVM_EVTINJ_VALID in 64-bit expressions (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Use READ_ONCE() when reading entries/indices from PSC buffer (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Check PSC request indices against the actual size of the buffer (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Don't explicitly pass PSC buffer to snp_begin_psc() (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: WARN if KVM attempts to setup scratch area with min_len==0 (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Compute the correct max length of the in-GHCB scratch area (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Use the size of the PSC header as the minimum size for PSC requests (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Ignore Port I/O requests of length '0' (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Reject MMIO requests larger than 8 bytes with GHCB v2+ (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SVM: Provide helpers to set the error code (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SVM: Convert plain error code numbers to defines (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Ignore MMIO requests of length '0' (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: x86: Consolidate SEV-ES MMIO emulation into a single public API (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: x86: Dedup kvm_sev_es_mmio_{read,write}() (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: x86: Harden SEV-ES MMIO against on-stack use-after-free (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
+- KVM: SEV: Require in-GHCB scratch area if GHCB v2+ is in use (Rahul Kumar) [RHEL-192293] {CVE-2026-53360}
 
 * Wed Nov 25 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.28.1.el9_9]
 - gitlab-ci: use rhel9.9 builder image (Tales da Aparecida)
