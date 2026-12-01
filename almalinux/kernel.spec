@@ -179,13 +179,13 @@ Summary: The Linux kernel
 %define specrpmversion 6.12.0
 %define specversion 6.12.0
 %define patchversion 6.12
-%define pkgrelease 264.21.1
+%define pkgrelease 264.22.1
 %define kversion 6
 %define tarfile_release 6.12.0-264.9.1.el10_3
 # This is needed to do merge window version magic
 %define patchlevel 12
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 264.21.1%{?buildid}%{?dist}
+%define specrelease 264.22.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 6.12.0-264.9.1.el10_3
 
@@ -1603,6 +1603,94 @@ Patch1540: 1540-kvm-arm64-vgic-allow-last-lr-irq-to-be-null-when-lrs-are-not-ove
 Patch1541: 1541-kvm-arm64-vgic-take-a-refcount-on-irqs-referenced-by-last-lr-irq.patch
 Patch1542: 1542-mm-truncate-look-up-the-end-edge-straddler-by-index.patch
 
+# Backports for 6.12.0-264.22.1.el10_3
+Patch1543: 1543-serial-8250-dw-unregister-8250-port-if-clk-notifier-register-fails.patch
+Patch1544: 1544-openvswitch-only-skb-tx-error-a-packet-we-are-about-to-drop.patch
+Patch1545: 1545-hid-intel-thc-hid-intel-quickspi-validate-report-size-before-copy.patch
+Patch1546: 1546-rdma-nldev-fix-locking-when-accessing-mr-pd.patch
+Patch1547: 1547-rdma-core-add-rdma-restrack-begin-abort-commit-del-operations.patch
+Patch1548: 1548-rdma-umem-be-careful-about-boundary-conditions-in-ib-umem-find-best-pgsz.patch
+Patch1549: 1549-rdma-counter-fix-num-counters-leak-on-bind-qp-failure-in-alloc-and-bind.patch
+Patch1550: 1550-rdma-core-fix-potential-use-after-free-in-uverbs-free-dmah.patch
+Patch1551: 1551-rdma-cma-fix-warning-in-res-to-rt.patch
+Patch1552: 1552-rdma-core-fix-potential-use-after-free-in-ib-dealloc-pd-user.patch
+Patch1553: 1553-rdma-core-fix-potential-use-after-free-in-ib-free-cq.patch
+Patch1554: 1554-rdma-core-fix-potential-use-after-free-in-counter-release.patch
+Patch1555: 1555-rdma-core-fix-potential-use-after-free-in-ib-destroy-srq-user.patch
+Patch1556: 1556-rdma-core-fix-potential-use-after-free-in-ib-destroy-cq-user.patch
+Patch1557: 1557-rdma-core-fix-use-after-free-in-ib-query-qp.patch
+Patch1558: 1558-rdma-nldev-validate-dynamic-counter-attribute-length.patch
+Patch1559: 1559-rdma-core-wait-for-rcu-callbacks-before-unloading-ib-core.patch
+Patch1560: 1560-rdma-uverbs-add-uverbs-attr-uhw-to-uverbs-method-reg-mr.patch
+Patch1561: 1561-rdma-ucma-lock-the-handler-in-ucma-write-cm-event.patch
+Patch1562: 1562-rdma-ucma-lock-the-handler-in-ucma-set-ib-path.patch
+Patch1563: 1563-ib-mad-drop-unmatched-rmpp-responses-before-reassembly.patch
+Patch1564: 1564-rdma-core-prefer-nla-nul-string.patch
+Patch1565: 1565-rdma-core-validate-cpu-id-against-nr-cpu-ids-in-dmah-alloc.patch
+Patch1566: 1566-rdma-core-validate-the-passed-in-fops-for-ib-get-ucaps.patch
+Patch1567: 1567-bluetooth-l2cap-fix-chan-mode-for-le-conn-req-ext-flowctl-pchan.patch
+Patch1568: 1568-hid-bpf-serialize-device-reference-release-in-struct-ops-destroy-path.patch
+Patch1569: 1569-tracing-reject-incomplete-event-filter-expressions.patch
+Patch1570: 1570-bluetooth-hci-core-fix-uaf-in-hci-unregister-dev.patch
+Patch1571: 1571-lib-test-hmm-evict-device-pages-on-file-close-to-avoid-use-after-free.patch
+Patch1572: 1572-landlock-factor-out-check-access-path.patch
+Patch1573: 1573-landlock-optimize-file-path-walks-and-prepare-for-audit-support.patch
+Patch1574: 1574-landlock-constify-get-mode-access.patch
+Patch1575: 1575-landlock-fix-handling-of-disconnected-directories.patch
+Patch1576: 1576-landlock-add-errata-documentation-section.patch
+Patch1577: 1577-landlock-require-landlock-access-fs-make-reg-for-whiteout-creation.patch
+Patch1578: 1578-net-udp-tunnel-prevent-double-queueing-in-udp-tunnel-nic-device-sync.patch
+Patch1579: 1579-sctp-fix-addr-wq-timer-race-in-sctp-free-addr-wq.patch
+Patch1580: 1580-fs-fix-user-path-of-nested-backing-files.patch
+Patch1581: 1581-selinux-preserve-user-sid-across-nested-backing-files.patch
+Patch1582: 1582-selinux-recheck-intermediate-backing-files-on-mprotect.patch
+Patch1583: 1583-kvm-svm-preserve-tlb-control-i-e-pending-tlb-flush-on-failed-vmrun.patch
+Patch1584: 1584-kvm-svm-use-the-active-vmcb-s-msr-bitmap-when-checking-if-msr-is-intercepted.patch
+Patch1585: 1585-kvm-x86-hyper-v-bound-the-bank-index-when-querying-sparse-banks.patch
+Patch1586: 1586-kvm-nsvm-reject-kvm-set-nested-state-if-l1-has-efer-lma-1-efer-lme-0.patch
+Patch1587: 1587-kvm-nsvm-check-validity-of-vmcs01-save-area-copied-from-smram-on-rsm.patch
+Patch1588: 1588-kvm-x86-mmu-conditionally-resched-when-retrying-gpte-walk-on-a-d-update-failure.patch
+Patch1589: 1589-kvm-x86-conditionally-resched-when-restarting-rep-string-emulation.patch
+Patch1590: 1590-kvm-nvmx-process-each-host-msr-entry-at-most-once-when-unwinding-failed-vm-entry.patch
+Patch1591: 1591-kvm-x86-mmu-cap-number-of-parent-ptes-per-sp-at-1000-the-arbitrary-rmap-limit.patch
+Patch1592: 1592-kvm-x86-unconditionally-reset-mmu-context-when-emulating-init.patch
+Patch1593: 1593-kvm-nvmx-ensure-kvm-req-get-nested-state-pages-is-cleared-on-vm-exit.patch
+Patch1594: 1594-kvm-nvmx-always-flush-vpid02-on-first-use.patch
+Patch1595: 1595-kvm-nvmx-decouple-invvpid-operand-checks-from-flushing-of-vpid02.patch
+Patch1596: 1596-kvm-nvm-ensure-invvpid-is-emulated-on-the-correct-physical-cpu.patch
+Patch1597: 1597-vxlan-mdb-fix-use-after-free-in-vxlan-mdb-remote-src-del.patch
+Patch1598: 1598-smb-smbdirect-destroy-qp-before-mem-pools-on-accept-failure.patch
+Patch1599: 1599-nvmet-rdma-reject-short-connection-requests.patch
+Patch1600: 1600-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icmp-v6.patch
+Patch1601: 1601-ip6-tunnel-clear-skb2-cb-in-ip6ip6-err.patch
+Patch1602: 1602-x86-mm-pat-acquire-init-mm-write-lock-on-collapse-to-avoid-uaf.patch
+Patch1603: 1603-x86-mm-pat-acquire-init-mm-read-lock-on-attribute-changes-to-avoid-uaf.patch
+Patch1604: 1604-x86-mm-drop-unnecessary-pmd-page-copy-when-freeing.patch
+Patch1605: 1605-sctp-avoid-livelock-while-updating-retransmit-path.patch
+Patch1606: 1606-sctp-drop-a-chunk-if-its-transport-was-removed.patch
+Patch1607: 1607-sctp-discard-the-rest-of-the-packet-on-a-stale-cookie-error.patch
+Patch1608: 1608-sctp-fix-null-deref-on-untransmitted-reconf-completion.patch
+Patch1609: 1609-sctp-distinguish-sequence-zero-from-wildcard-in-reconf-lookup.patch
+Patch1610: 1610-sctp-fix-stream-outcnt-underflow-on-duplicate-reconf-responses.patch
+Patch1611: 1611-sctp-validate-stale-cookie-cause-length-before-reading-staleness.patch
+Patch1612: 1612-nfsd-preflight-sequence-replies-before-accepting-a-slot.patch
+Patch1613: 1613-mptcp-avoid-unneeded-actions-on-subflow-reset.patch
+Patch1614: 1614-vxlan-re-fetch-eth-header-after-route-shortcircuit.patch
+Patch1615: 1615-vxlan-use-pskb-network-may-pull-in-route-shortcircuit.patch
+Patch1616: 1616-vxlan-unclone-skb-head-before-modifying-eth-header-in-route-shortcircuit.patch
+Patch1617: 1617-vxlan-use-neigh-ha-snapshot-in-route-shortcircuit.patch
+Patch1618: 1618-vxlan-use-pskb-network-may-pull-for-transmit-path-header-pulls.patch
+Patch1619: 1619-mm-gup-fix-out-of-bounds-write-for-nr-pages-0-in-gup-fast.patch
+Patch1620: 1620-mm-khugepaged-flush-deferred-unmaps-before-dropping-a-failed-folio.patch
+Patch1621: 1621-mm-mmu-gather-fix-flushing-ranges-with-4-gib-or-larger.patch
+Patch1622: 1622-scsi-qla2xxx-hold-vport-reference-in-qla24xx-report-id-acquisition.patch
+Patch1623: 1623-scsi-qla2xxx-drop-vport-reference-under-lock-in-report-id-acquisition.patch
+Patch1624: 1624-scsi-qla2xxx-zero-init-bsg-stack-buffers-to-avoid-info-leak.patch
+Patch1625: 1625-smb-client-fix-next-buffer-uaf-and-nextcommand-bounds-in-compound-pdus.patch
+Patch1626: 1626-nvmet-fix-max-qid-race-between-configfs-and-controller-allocation.patch
+Patch1627: 1627-nvmet-take-subsys-lock-while-force-reconnecting-in-nvmet-subsys-attr-qid-max-sto.patch
+Patch1628: 1628-nfs-return-denied-in-decode-lock-denied-if-we-cannot-decode-owner.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -1627,7 +1715,6 @@ Patch2026: 2026-drm-xe-issue-ggtt-invalidation-under-lock-in-ggtt-node-remove.pa
 Patch2027: 2027-alsa-timer-clear-sndrv-timer-iflg-dead-once-the-close-completes.patch
 Patch2028: 2028-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 Patch2033: 2033-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
-Patch2034: 2034-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icmp.patch
 Patch2036: 2036-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
 Patch2050: 2050-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
 Patch2051: 2051-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
@@ -1641,9 +1728,6 @@ Patch2060: 2060-tcp-restrict-so-attach-filter-to-priv-users.patch
 Patch2061: 2061-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
 Patch2062: 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 Patch2063: 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
-Patch2064: 2064-kvm-nvmx-always-flush-vpid02-on-first-use.patch
-Patch2065: 2065-kvm-nvmx-decouple-invvpid-operand-checks-from-flushing-of-vpid02.patch
-Patch2066: 2066-kvm-nvm-ensure-invvpid-is-emulated-on-the-correct-physical-cpu.patch
 Patch2067: 2067-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
 
 # END OF PATCH DEFINITIONS
@@ -3013,6 +3097,94 @@ ApplyPatch 1540-kvm-arm64-vgic-allow-last-lr-irq-to-be-null-when-lrs-are-not-ove
 ApplyPatch 1541-kvm-arm64-vgic-take-a-refcount-on-irqs-referenced-by-last-lr-irq.patch
 ApplyPatch 1542-mm-truncate-look-up-the-end-edge-straddler-by-index.patch
 
+# Applying backports for 6.12.0-264.22.1.el10_3
+ApplyPatch 1543-serial-8250-dw-unregister-8250-port-if-clk-notifier-register-fails.patch
+ApplyPatch 1544-openvswitch-only-skb-tx-error-a-packet-we-are-about-to-drop.patch
+ApplyPatch 1545-hid-intel-thc-hid-intel-quickspi-validate-report-size-before-copy.patch
+ApplyPatch 1546-rdma-nldev-fix-locking-when-accessing-mr-pd.patch
+ApplyPatch 1547-rdma-core-add-rdma-restrack-begin-abort-commit-del-operations.patch
+ApplyPatch 1548-rdma-umem-be-careful-about-boundary-conditions-in-ib-umem-find-best-pgsz.patch
+ApplyPatch 1549-rdma-counter-fix-num-counters-leak-on-bind-qp-failure-in-alloc-and-bind.patch
+ApplyPatch 1550-rdma-core-fix-potential-use-after-free-in-uverbs-free-dmah.patch
+ApplyPatch 1551-rdma-cma-fix-warning-in-res-to-rt.patch
+ApplyPatch 1552-rdma-core-fix-potential-use-after-free-in-ib-dealloc-pd-user.patch
+ApplyPatch 1553-rdma-core-fix-potential-use-after-free-in-ib-free-cq.patch
+ApplyPatch 1554-rdma-core-fix-potential-use-after-free-in-counter-release.patch
+ApplyPatch 1555-rdma-core-fix-potential-use-after-free-in-ib-destroy-srq-user.patch
+ApplyPatch 1556-rdma-core-fix-potential-use-after-free-in-ib-destroy-cq-user.patch
+ApplyPatch 1557-rdma-core-fix-use-after-free-in-ib-query-qp.patch
+ApplyPatch 1558-rdma-nldev-validate-dynamic-counter-attribute-length.patch
+ApplyPatch 1559-rdma-core-wait-for-rcu-callbacks-before-unloading-ib-core.patch
+ApplyPatch 1560-rdma-uverbs-add-uverbs-attr-uhw-to-uverbs-method-reg-mr.patch
+ApplyPatch 1561-rdma-ucma-lock-the-handler-in-ucma-write-cm-event.patch
+ApplyPatch 1562-rdma-ucma-lock-the-handler-in-ucma-set-ib-path.patch
+ApplyPatch 1563-ib-mad-drop-unmatched-rmpp-responses-before-reassembly.patch
+ApplyPatch 1564-rdma-core-prefer-nla-nul-string.patch
+ApplyPatch 1565-rdma-core-validate-cpu-id-against-nr-cpu-ids-in-dmah-alloc.patch
+ApplyPatch 1566-rdma-core-validate-the-passed-in-fops-for-ib-get-ucaps.patch
+ApplyPatch 1567-bluetooth-l2cap-fix-chan-mode-for-le-conn-req-ext-flowctl-pchan.patch
+ApplyPatch 1568-hid-bpf-serialize-device-reference-release-in-struct-ops-destroy-path.patch
+ApplyPatch 1569-tracing-reject-incomplete-event-filter-expressions.patch
+ApplyPatch 1570-bluetooth-hci-core-fix-uaf-in-hci-unregister-dev.patch
+ApplyPatch 1571-lib-test-hmm-evict-device-pages-on-file-close-to-avoid-use-after-free.patch
+ApplyPatch 1572-landlock-factor-out-check-access-path.patch
+ApplyPatch 1573-landlock-optimize-file-path-walks-and-prepare-for-audit-support.patch
+ApplyPatch 1574-landlock-constify-get-mode-access.patch
+ApplyPatch 1575-landlock-fix-handling-of-disconnected-directories.patch
+ApplyPatch 1576-landlock-add-errata-documentation-section.patch
+ApplyPatch 1577-landlock-require-landlock-access-fs-make-reg-for-whiteout-creation.patch
+ApplyPatch 1578-net-udp-tunnel-prevent-double-queueing-in-udp-tunnel-nic-device-sync.patch
+ApplyPatch 1579-sctp-fix-addr-wq-timer-race-in-sctp-free-addr-wq.patch
+ApplyPatch 1580-fs-fix-user-path-of-nested-backing-files.patch
+ApplyPatch 1581-selinux-preserve-user-sid-across-nested-backing-files.patch
+ApplyPatch 1582-selinux-recheck-intermediate-backing-files-on-mprotect.patch
+ApplyPatch 1583-kvm-svm-preserve-tlb-control-i-e-pending-tlb-flush-on-failed-vmrun.patch
+ApplyPatch 1584-kvm-svm-use-the-active-vmcb-s-msr-bitmap-when-checking-if-msr-is-intercepted.patch
+ApplyPatch 1585-kvm-x86-hyper-v-bound-the-bank-index-when-querying-sparse-banks.patch
+ApplyPatch 1586-kvm-nsvm-reject-kvm-set-nested-state-if-l1-has-efer-lma-1-efer-lme-0.patch
+ApplyPatch 1587-kvm-nsvm-check-validity-of-vmcs01-save-area-copied-from-smram-on-rsm.patch
+ApplyPatch 1588-kvm-x86-mmu-conditionally-resched-when-retrying-gpte-walk-on-a-d-update-failure.patch
+ApplyPatch 1589-kvm-x86-conditionally-resched-when-restarting-rep-string-emulation.patch
+ApplyPatch 1590-kvm-nvmx-process-each-host-msr-entry-at-most-once-when-unwinding-failed-vm-entry.patch
+ApplyPatch 1591-kvm-x86-mmu-cap-number-of-parent-ptes-per-sp-at-1000-the-arbitrary-rmap-limit.patch
+ApplyPatch 1592-kvm-x86-unconditionally-reset-mmu-context-when-emulating-init.patch
+ApplyPatch 1593-kvm-nvmx-ensure-kvm-req-get-nested-state-pages-is-cleared-on-vm-exit.patch
+ApplyPatch 1594-kvm-nvmx-always-flush-vpid02-on-first-use.patch
+ApplyPatch 1595-kvm-nvmx-decouple-invvpid-operand-checks-from-flushing-of-vpid02.patch
+ApplyPatch 1596-kvm-nvm-ensure-invvpid-is-emulated-on-the-correct-physical-cpu.patch
+ApplyPatch 1597-vxlan-mdb-fix-use-after-free-in-vxlan-mdb-remote-src-del.patch
+ApplyPatch 1598-smb-smbdirect-destroy-qp-before-mem-pools-on-accept-failure.patch
+ApplyPatch 1599-nvmet-rdma-reject-short-connection-requests.patch
+ApplyPatch 1600-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icmp-v6.patch
+ApplyPatch 1601-ip6-tunnel-clear-skb2-cb-in-ip6ip6-err.patch
+ApplyPatch 1602-x86-mm-pat-acquire-init-mm-write-lock-on-collapse-to-avoid-uaf.patch
+ApplyPatch 1603-x86-mm-pat-acquire-init-mm-read-lock-on-attribute-changes-to-avoid-uaf.patch
+ApplyPatch 1604-x86-mm-drop-unnecessary-pmd-page-copy-when-freeing.patch
+ApplyPatch 1605-sctp-avoid-livelock-while-updating-retransmit-path.patch
+ApplyPatch 1606-sctp-drop-a-chunk-if-its-transport-was-removed.patch
+ApplyPatch 1607-sctp-discard-the-rest-of-the-packet-on-a-stale-cookie-error.patch
+ApplyPatch 1608-sctp-fix-null-deref-on-untransmitted-reconf-completion.patch
+ApplyPatch 1609-sctp-distinguish-sequence-zero-from-wildcard-in-reconf-lookup.patch
+ApplyPatch 1610-sctp-fix-stream-outcnt-underflow-on-duplicate-reconf-responses.patch
+ApplyPatch 1611-sctp-validate-stale-cookie-cause-length-before-reading-staleness.patch
+ApplyPatch 1612-nfsd-preflight-sequence-replies-before-accepting-a-slot.patch
+ApplyPatch 1613-mptcp-avoid-unneeded-actions-on-subflow-reset.patch
+ApplyPatch 1614-vxlan-re-fetch-eth-header-after-route-shortcircuit.patch
+ApplyPatch 1615-vxlan-use-pskb-network-may-pull-in-route-shortcircuit.patch
+ApplyPatch 1616-vxlan-unclone-skb-head-before-modifying-eth-header-in-route-shortcircuit.patch
+ApplyPatch 1617-vxlan-use-neigh-ha-snapshot-in-route-shortcircuit.patch
+ApplyPatch 1618-vxlan-use-pskb-network-may-pull-for-transmit-path-header-pulls.patch
+ApplyPatch 1619-mm-gup-fix-out-of-bounds-write-for-nr-pages-0-in-gup-fast.patch
+ApplyPatch 1620-mm-khugepaged-flush-deferred-unmaps-before-dropping-a-failed-folio.patch
+ApplyPatch 1621-mm-mmu-gather-fix-flushing-ranges-with-4-gib-or-larger.patch
+ApplyPatch 1622-scsi-qla2xxx-hold-vport-reference-in-qla24xx-report-id-acquisition.patch
+ApplyPatch 1623-scsi-qla2xxx-drop-vport-reference-under-lock-in-report-id-acquisition.patch
+ApplyPatch 1624-scsi-qla2xxx-zero-init-bsg-stack-buffers-to-avoid-info-leak.patch
+ApplyPatch 1625-smb-client-fix-next-buffer-uaf-and-nextcommand-bounds-in-compound-pdus.patch
+ApplyPatch 1626-nvmet-fix-max-qid-race-between-configfs-and-controller-allocation.patch
+ApplyPatch 1627-nvmet-take-subsys-lock-while-force-reconnecting-in-nvmet-subsys-attr-qid-max-sto.patch
+ApplyPatch 1628-nfs-return-denied-in-decode-lock-denied-if-we-cannot-decode-owner.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -3037,7 +3209,6 @@ ApplyPatch 2026-drm-xe-issue-ggtt-invalidation-under-lock-in-ggtt-node-remove.pa
 ApplyPatch 2027-alsa-timer-clear-sndrv-timer-iflg-dead-once-the-close-completes.patch
 ApplyPatch 2028-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 ApplyPatch 2033-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
-ApplyPatch 2034-tunnels-load-network-headers-after-skb-cow-in-iptunnel-pmtud-build-icmp.patch
 ApplyPatch 2036-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
 ApplyPatch 2050-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
 ApplyPatch 2051-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
@@ -3051,9 +3222,6 @@ ApplyPatch 2060-tcp-restrict-so-attach-filter-to-priv-users.patch
 ApplyPatch 2061-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
 ApplyPatch 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 ApplyPatch 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
-ApplyPatch 2064-kvm-nvmx-always-flush-vpid02-on-first-use.patch
-ApplyPatch 2065-kvm-nvmx-decouple-invvpid-operand-checks-from-flushing-of-vpid02.patch
-ApplyPatch 2066-kvm-nvm-ensure-invvpid-is-emulated-on-the-correct-physical-cpu.patch
 ApplyPatch 2067-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
 
 %{log_msg "End of patch applications"}
@@ -5675,14 +5843,14 @@ fi\
 #
 #
 %changelog
-* Thu Nov 26 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.21.1
+* Tue Dec 01 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.22.1
 - Debrand for AlmaLinux OS
 - Use AlmaLinux OS secure boot cert
 
-* Thu Nov 26 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.21.1
+* Tue Dec 01 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.22.1
 - Enable Btrfs support for all kernel variants
 
-* Thu Nov 26 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.21.1
+* Tue Dec 01 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.22.1
 - can: j1939: j1939_session_new(): fix skb reference counting [RHEL-162260]
   {CVE-2024-56645}
 - wifi: mt76: mt7925: fix crash in reset link replay [RHEL-237527]
@@ -5696,8 +5864,6 @@ fi\
 - net: wwan: t7xx: fix potential skb->frags overflow in RX path [RHEL-245528]
   {CVE-2026-23172}
 - Bluetooth: fix UAF in bt_accept_dequeue() [RHEL-229761] {CVE-2026-53357}
-- tunnels: load network headers after skb_cow() in
-  iptunnel_pmtud_build_icmp[v6]() [RHEL-259564] {CVE-2026-63994}
 - Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled
   [RHEL-232645] {CVE-2026-46275}
 - ipvlan: inherit needed_headroom and needed_tailroom from phy_dev [RHEL-254268]
@@ -5723,11 +5889,6 @@ fi\
   {CVE-2026-68338}
 - KVM: s390: pci: Reject adapter interrupt forwarding if already enabled
   [RHEL-277647] {CVE-2026-74515}
-- KVM: nVMX: Always flush vpid02 on first use [RHEL-270935] {CVE-2026-89932}
-- KVM: nVMX: Decouple INVVPID operand checks from flushing of vpid02
-  [RHEL-270935] {CVE-2026-89932}
-- KVM: nVM: Ensure INVVPID is emulated on the correct physical CPU [RHEL-270935]
-  {CVE-2026-89932}
 - writeback: fix race between cgroup_writeback_umount() and inode_switch_wbs()
   [RHEL-260509] {CVE-2026-64378}
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
@@ -5745,6 +5906,94 @@ fi\
 - be2iscsi: bring back deprecated PCI ids
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
+
+* Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.22.1.el10_3]
+- NFS: return DENIED in decode_lock_denied if we cannot decode owner (Roberto Bergantinos Corpas) [RHEL-314954]
+- nvmet: take subsys->lock while force-reconnecting in nvmet_subsys_attr_qid_max_store() (Maurizio Lombardi) [RHEL-309352]
+- nvmet: fix max_qid race between configfs and controller allocation (Maurizio Lombardi) [RHEL-309352] {CVE-2026-90206}
+- smb: client: fix next_buffer UAF and NextCommand bounds in compound PDUs (Jorge San Emeterio Villalain) [RHEL-299009] {CVE-2026-98171}
+- scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak (Ewan D. Milne) [RHEL-304599] {CVE-2026-89843}
+- scsi: qla2xxx: Drop vport reference under lock in report ID acquisition (Ewan D. Milne) [RHEL-293953]
+- scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() (Ewan D. Milne) [RHEL-293953] {CVE-2026-89861}
+- mm/mmu_gather: fix flushing ranges with 4 GiB or larger (Luiz Capitulino) [RHEL-311841] {CVE-2026-99659}
+- mm/khugepaged: flush deferred unmaps before dropping a failed folio (CKI Backport Bot) [RHEL-312194] {CVE-2026-99707}
+- mm/gup: fix out-of-bounds write for nr_pages == 0 in GUP-fast (CKI Backport Bot) [RHEL-311922] {CVE-2026-99662}
+- vxlan: use pskb_network_may_pull() for transmit path header pulls (Abhishek Rawal) [RHEL-295070] {CVE-2026-74474}
+- vxlan: use neigh_ha_snapshot() in route_shortcircuit() (Abhishek Rawal) [RHEL-295070] {CVE-2026-74475}
+- vxlan: unclone skb head before modifying eth header in route_shortcircuit() (Abhishek Rawal) [RHEL-295070]
+- vxlan: use pskb_network_may_pull() in route_shortcircuit() (Abhishek Rawal) [RHEL-295525] {CVE-2026-74473}
+- vxlan: re-fetch eth header after route_shortcircuit() (Abhishek Rawal) [RHEL-295070] {CVE-2026-80681}
+- mptcp: avoid unneeded actions on subflow reset (Prasenjit Mukherjee) [RHEL-292563] {CVE-2026-97524}
+- nfsd: preflight SEQUENCE replies before accepting a slot (CKI Backport Bot) [RHEL-311252] {CVE-2026-99362}
+- sctp: validate STALE_COOKIE cause length before reading staleness (Jamie Bainbridge) [RHEL-298121] {CVE-2026-64551}
+- sctp: fix stream->outcnt underflow on duplicate RECONF responses (Jamie Bainbridge) [RHEL-295035] {CVE-2026-89476}
+- sctp: distinguish sequence zero from wildcard in reconf lookup (Jamie Bainbridge) [RHEL-295035]
+- sctp: fix NULL deref on untransmitted RECONF completion (Jamie Bainbridge) [RHEL-295027] {CVE-2026-89477}
+- sctp: discard the rest of the packet on a stale-cookie error (Jamie Bainbridge) [RHEL-295005]
+- sctp: drop a chunk if its transport was removed (Jamie Bainbridge) [RHEL-295005] {CVE-2026-89478}
+- sctp: avoid livelock while updating retransmit path (Jamie Bainbridge) [RHEL-288296] {CVE-2026-98614}
+- x86/mm: Drop unnecessary PMD page copy when freeing (Luiz Capitulino) [RHEL-292553] {CVE-2026-98939}
+- x86/mm/pat: Acquire init_mm read lock on attribute changes to avoid UAF (Luiz Capitulino) [RHEL-292553] {CVE-2026-97533}
+- x86/mm/pat: Acquire init_mm write lock on collapse to avoid UAF (Luiz Capitulino) [RHEL-292553] {CVE-2026-97943}
+- ip6_tunnel: clear skb2->cb[] in ip6ip6_err() (Paolo Abeni) [RHEL-273781] {CVE-2026-74597}
+- tunnels: load network headers after skb_cow() in iptunnel_pmtud_build_icmp[v6]() (Paolo Abeni) [RHEL-259571] {CVE-2026-63994}
+- nvmet-rdma: reject short connection requests (CKI Backport Bot) [RHEL-309409] {CVE-2026-99302}
+- smb: smbdirect: destroy QP before mem pools on accept failure (Alisher Mazhirinov) [RHEL-293691] {CVE-2026-90172}
+- vxlan: mdb: Fix use-after-free in vxlan_mdb_remote_src_del() (Abhishek Rawal) [RHEL-293625] {CVE-2026-98122}
+- KVM: nVM: Ensure INVVPID is emulated on the correct physical CPU (Arun Kumar Chengottarasappan) [RHEL-270931] {CVE-2026-89932}
+- KVM: nVMX: Decouple INVVPID operand checks from flushing of vpid02 (Arun Kumar Chengottarasappan) [RHEL-270931] {CVE-2026-89932}
+- KVM: nVMX: Always flush vpid02 on first use (Arun Kumar Chengottarasappan) [RHEL-270931] {CVE-2026-89932}
+- KVM: nVMX: Ensure KVM_REQ_GET_NESTED_STATE_PAGES is cleared on VM-Exit (Vaibhav Vishal) [RHEL-306385] {CVE-2026-89931}
+- KVM: x86: Unconditionally reset MMU context when emulating INIT (Vaibhav Vishal) [RHEL-306385]
+- KVM: x86/mmu: Cap number of parent PTEs per SP at 1000 (the arbitrary rmap limit) (Vaibhav Vishal) [RHEL-306385]
+- KVM: nVMX: Process each host MSR entry at most once when unwinding failed VM-Entry (Vaibhav Vishal) [RHEL-306385]
+- KVM: x86: Conditionally resched when restarting REP string emulation (Vaibhav Vishal) [RHEL-306385]
+- KVM: x86/mmu: Conditionally resched when retrying gPTE walk on A/D update failure (Vaibhav Vishal) [RHEL-306385]
+- KVM: nSVM: Check validity of vmcs01 save area copied from SMRAM on RSM (Vaibhav Vishal) [RHEL-306385]
+- KVM: nSVM: Reject KVM_SET_NESTED_STATE if L1 has EFER.LMA=1 && EFER.LME=0 (Vaibhav Vishal) [RHEL-306385]
+- KVM: x86: hyper-v: Bound the bank index when querying sparse banks (Vaibhav Vishal) [RHEL-306385] {CVE-2026-64247}
+- KVM: SVM: Use the active VMCB's MSR bitmap when checking if MSR is intercepted (Vaibhav Vishal) [RHEL-306385] {CVE-2026-98716}
+- KVM: SVM: Preserve TLB control (i.e. pending TLB flush) on failed VMRUN (Vaibhav Vishal) [RHEL-306385] {CVE-2026-98715}
+- selinux: recheck intermediate backing files on mprotect() (CKI Backport Bot) [RHEL-304636] {CVE-2026-98214}
+- selinux: preserve user SID across nested backing files (CKI Backport Bot) [RHEL-304636] {CVE-2026-98214}
+- fs: fix user path of nested backing files (CKI Backport Bot) [RHEL-304636] {CVE-2026-98214}
+- sctp: fix addr_wq_timer race in sctp_free_addr_wq() (CKI Backport Bot) [RHEL-296489] {CVE-2026-72383}
+- net: udp_tunnel: prevent double queueing in udp_tunnel_nic_device_sync (CKI Backport Bot) [RHEL-296463] {CVE-2026-72405}
+- landlock: Require LANDLOCK_ACCESS_FS_MAKE_REG for whiteout creation (Denis Aleksandrov) [RHEL-294923] {CVE-2026-89560}
+- landlock: Add errata documentation section (Denis Aleksandrov) [RHEL-294923]
+- landlock: Fix handling of disconnected directories (Denis Aleksandrov) [RHEL-294923] {CVE-2025-68736}
+- landlock: Constify get_mode_access() (Denis Aleksandrov) [RHEL-294923]
+- landlock: Optimize file path walks and prepare for audit support (Denis Aleksandrov) [RHEL-294923]
+- landlock: Factor out check_access_path() (Denis Aleksandrov) [RHEL-294923]
+- lib: test_hmm: evict device pages on file close to avoid use-after-free (CKI Backport Bot) [RHEL-300495] {CVE-2026-46280}
+- Bluetooth: hci_core: Fix UAF in hci_unregister_dev() (CKI Backport Bot) [RHEL-296223] {CVE-2026-74302}
+- tracing: Reject incomplete event filter expressions (CKI Backport Bot) [RHEL-300962] {CVE-2026-99236}
+- HID: bpf: serialize device reference release in struct_ops destroy path (CKI Backport Bot) [RHEL-293839] {CVE-2026-90001}
+- Bluetooth: L2CAP: fix chan mode for LE_CONN_REQ + EXT_FLOWCTL pchan (CKI Backport Bot) [RHEL-292469] {CVE-2026-98108}
+- RDMA/core: Validate the passed in fops for ib_get_ucaps() (Kamal Heib) [RHEL-270348] {CVE-2026-53188}
+- RDMA/core: Validate cpu_id against nr_cpu_ids in DMAH alloc (Kamal Heib) [RHEL-270348] {CVE-2026-53187}
+- RDMA/core: Prefer NLA_NUL_STRING (Kamal Heib) [RHEL-270348] {CVE-2026-63860}
+- IB/mad: Drop unmatched RMPP responses before reassembly (Kamal Heib) [RHEL-270348] {CVE-2026-68425}
+- RDMA/ucma: Lock the handler in ucma_set_ib_path() (Kamal Heib) [RHEL-270348] {CVE-2026-89508}
+- RDMA/ucma: Lock the handler in ucma_write_cm_event() (Kamal Heib) [RHEL-270348] {CVE-2026-89507}
+- RDMA/uverbs: Add UVERBS_ATTR_UHW to UVERBS_METHOD_REG_MR (Kamal Heib) [RHEL-270348] {CVE-2026-89506}
+- RDMA/core: Wait for RCU callbacks before unloading ib_core (Kamal Heib) [RHEL-270348] {CVE-2026-93110}
+- RDMA/nldev: validate dynamic counter attribute length (Kamal Heib) [RHEL-270348] {CVE-2026-92523}
+- RDMA/core: Fix use after free in ib_query_qp() (Kamal Heib) [RHEL-270348] {CVE-2026-92512}
+- RDMA/core: Fix potential use after free in ib_destroy_cq_user() (Kamal Heib) [RHEL-270348 RHEL-292823] {CVE-2026-92511}
+- RDMA/core: Fix potential use after free in ib_destroy_srq_user() (Kamal Heib) [RHEL-270348] {CVE-2026-92510}
+- RDMA/core: Fix potential use after free in counter_release() (Kamal Heib) [RHEL-270348] {CVE-2026-92509}
+- RDMA/core: Fix potential use after free in ib_free_cq() (Kamal Heib) [RHEL-270348 RHEL-292852] {CVE-2026-92508}
+- RDMA/core: Fix potential use after free in ib_dealloc_pd_user() (Kamal Heib) [RHEL-270348] {CVE-2026-92507}
+- RDMA/cma: Fix WARNING in res_to_rt (Kamal Heib) [RHEL-270348] {CVE-2026-90218}
+- RDMA/core: Fix potential use after free in uverbs_free_dmah() (Kamal Heib) [RHEL-270348] {CVE-2026-93267}
+- RDMA/counter: Fix num_counters leak on bind_qp failure in alloc_and_bind() (Kamal Heib) [RHEL-270348] {CVE-2026-97477}
+- RDMA/umem: Be careful about boundary conditions in ib_umem_find_best_pgsz() (Kamal Heib) [RHEL-270348] {CVE-2026-97421}
+- RDMA/core: Add rdma_restrack_begin/abort/commit_del() operations (Kamal Heib) [RHEL-270348]
+- RDMA/nldev: Fix locking when accessing mr->pd (Kamal Heib) [RHEL-270348] {CVE-2026-74334}
+- HID: intel-thc-hid: intel-quickspi: validate report size before copy (CKI Backport Bot) [RHEL-271383] {CVE-2026-89620}
+- openvswitch: only skb_tx_error() a packet we are about to drop (CKI Backport Bot) [RHEL-271044] {CVE-2026-89487}
+- serial: 8250_dw: unregister 8250 port if clk_notifier_register() fails (Aristeu Rozanski) [RHEL-227590] {CVE-2026-53384}
 
 * Wed Nov 25 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.21.1.el10_3]
 - gitlab-ci: use rhel10.3 builder image (Tales da Aparecida)
