@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.191.1.el8_10
+%define pkgrelease 553.192.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.191.1%{?dist}
+%define specrelease 553.192.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2807,7 +2807,7 @@ fi
 #
 #
 %changelog
-* Mon Nov 30 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.191.1
+* Thu Dec 03 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.192.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2819,9 +2819,29 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Mon Nov 30 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.191.1
+* Thu Dec 03 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.192.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
+
+* Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.192.1.el8_10]
+- KVM: s390: Take srcu when importing watchpoint data (CKI Backport Bot) [RHEL-293901] {CVE-2026-89922}
+- Bluetooth: RFCOMM: connect the session socket without rfcomm_mutex (CKI Backport Bot) [RHEL-298635] {CVE-2026-89569}
+- Bluetooth: RFCOMM: serialize security confirmation handling (CKI Backport Bot) [RHEL-298635] {CVE-2026-89569}
+- nvmet-rdma: reject short connection requests (CKI Backport Bot) [RHEL-309419] {CVE-2026-99302}
+- NFSv4/pnfs: key the data server cache on the NFS version (Roberto Bergantinos Corpas) [RHEL-282918] {CVE-2026-90102}
+- NFSD: Prevent client use-after-free during delegation revoke (Roberto Bergantinos Corpas) [RHEL-298535] {CVE-2026-89659}
+- sunrpc: defer rq_argp and rq_resp free until after RCU grace period (Roberto Bergantinos Corpas) [RHEL-298567] {CVE-2026-89545}
+- NFSD: check truncate permission under inode lock (Roberto Bergantinos Corpas) [RHEL-298441] {CVE-2026-89713}
+- nfsd: convert nfsd_net boolean flags to unsigned long flags word (Roberto Bergantinos Corpas) [RHEL-292590] {CVE-2026-93221}
+- nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown (Roberto Bergantinos Corpas) [RHEL-298512] {CVE-2026-89708}
+- net: openvswitch: conntrack: fix helper UAF due to extensions realloc (Timothy Redaelli) [RHEL-287328] {CVE-2026-98490}
+- net: openvswitch: conntrack: remove 'add_helper' dead code (Timothy Redaelli) [RHEL-287328] {CVE-2026-98490}
+- openvswitch: only skb_tx_error() a packet we are about to drop (Mike Pattrick) [RHEL-270977] {CVE-2026-89487}
+- ALSA: us122l: mark hwdep mappings VM_MIXEDMAP (Jaroslav Kysela) [RHEL-292542]
+- ALSA: us122l: Prevent write upgrades for read mappings (Jaroslav Kysela) [RHEL-292542] {CVE-2026-97931}
+- ALSA: virtio: reset device before deleting virtqueues (CKI Backport Bot) [RHEL-292360] {CVE-2026-98264}
+- scsi: mpi3mr: Add level check to control event logging (Laurence Oberman) [RHEL-169983]
+- scsi: mpi3mr: Event processing debug improvement (Laurence Oberman) [RHEL-169983]
 
 * Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.191.1.el8_10]
 - sctp: close UDP tunnel sockets during netns teardown (Jamie Bainbridge) [RHEL-283307] {CVE-2026-68161}
