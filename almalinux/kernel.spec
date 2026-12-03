@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.192.1.el8_10
+%define pkgrelease 553.193.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.192.1%{?dist}
+%define specrelease 553.193.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2807,7 +2807,7 @@ fi
 #
 #
 %changelog
-* Thu Dec 03 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.192.1
+* Thu Dec 03 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.193.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2819,9 +2819,13 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Thu Dec 03 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.192.1
+* Thu Dec 03 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.193.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
+
+* Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.193.1.el8_10]
+- netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset (CKI Backport Bot) [RHEL-319353] {CVE-2026-139281}
+- powerpc/iommu: Fix the overflow validation in iommu_tce_check_ioba (Mamatha Inamdar) [RHEL-316108] {CVE-2026-98282}
 
 * Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.192.1.el8_10]
 - KVM: s390: Take srcu when importing watchpoint data (CKI Backport Bot) [RHEL-293901] {CVE-2026-89922}
