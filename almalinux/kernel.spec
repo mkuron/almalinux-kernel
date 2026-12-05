@@ -179,13 +179,13 @@ Summary: The Linux kernel
 %define specrpmversion 6.12.0
 %define specversion 6.12.0
 %define patchversion 6.12
-%define pkgrelease 264.22.1
+%define pkgrelease 264.24.1
 %define kversion 6
 %define tarfile_release 6.12.0-264.9.1.el10_3
 # This is needed to do merge window version magic
 %define patchlevel 12
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 264.22.1%{?buildid}%{?dist}
+%define specrelease 264.24.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 6.12.0-264.9.1.el10_3
 
@@ -1691,6 +1691,66 @@ Patch1626: 1626-nvmet-fix-max-qid-race-between-configfs-and-controller-allocatio
 Patch1627: 1627-nvmet-take-subsys-lock-while-force-reconnecting-in-nvmet-subsys-attr-qid-max-sto.patch
 Patch1628: 1628-nfs-return-denied-in-decode-lock-denied-if-we-cannot-decode-owner.patch
 
+# Backports for 6.12.0-264.24.1.el10_3
+Patch1629: 1629-libceph-refresh-auth-authorizer-buf-len-after-authorizer-update.patch
+Patch1630: 1630-alsa-caiaq-fix-out-of-bounds-read-in-the-traktor-kontrol-s4-input-parser.patch
+Patch1631: 1631-ceph-bound-copied-dentry-name-length-in-nfs-export-get-name.patch
+Patch1632: 1632-ceph-fix-pre-auth-out-of-bounds-read-on-snaptrace-in-ceph-handle-caps.patch
+Patch1633: 1633-libceph-prevent-potential-out-of-bounds-writes-in-handle-auth-session-key.patch
+Patch1634: 1634-bluetooth-rfcomm-serialize-security-confirmation-handling.patch
+Patch1635: 1635-bluetooth-rfcomm-connect-the-session-socket-without-rfcomm-mutex.patch
+Patch1636: 1636-libceph-fix-slab-out-of-bounds-access-in-auth-message-processing.patch
+Patch1637: 1637-libceph-fix-potential-null-ptr-deref-in-decode-choose-args.patch
+Patch1638: 1638-libceph-fix-potential-out-of-bounds-access-in-ceph-x-decrypt.patch
+Patch1639: 1639-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
+Patch1640: 1640-libceph-fix-multiplication-overflow-in-decode-new-up-state-weight.patch
+Patch1641: 1641-libceph-fix-multiple-unsafe-decodes-in-decode-locker.patch
+Patch1642: 1642-libceph-avoid-using-invalid-osd-indices-from-primary-temp.patch
+Patch1643: 1643-wifi-rtl8xxxu-fix-use-after-free-from-rx-urb-wq-on-stop.patch
+Patch1644: 1644-wifi-ath12k-fix-inconsistent-arvif-state-in-vdev-create-error-paths.patch
+Patch1645: 1645-wifi-ath12k-fix-dp-link-peer-dangling-references-on-ap-vdev-rollback.patch
+Patch1646: 1646-wifi-mwifiex-detach-sync-cmd-buffer-on-interrupted-wait.patch
+Patch1647: 1647-wifi-ath12k-fix-overreads-in-ath12k-wmi-process-csa-switch-count-event.patch
+Patch1648: 1648-wifi-ath11k-fix-overreads-in-ath11k-wmi-process-csa-switch-count-event.patch
+Patch1649: 1649-wifi-rtlwifi-pci-fix-error-path-in-rtl-pci-probe.patch
+Patch1650: 1650-bus-mhi-host-fix-controller-cleanup-on-edl-sysfs-failure.patch
+Patch1651: 1651-wifi-ath12k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+Patch1652: 1652-wifi-ath11k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+Patch1653: 1653-wifi-mt76-fix-handling-channel-context-with-different-bands-in-mt76-switch-vif-c.patch
+Patch1654: 1654-wifi-mt76-mt7925-cancel-pending-mlo-pm-work.patch
+Patch1655: 1655-wifi-mt76-mt7925-cancel-mlo-pm-work-on-stop.patch
+Patch1656: 1656-wifi-mt76-mt792x-fix-use-after-free-in-mt76-rx-poll-complete.patch
+Patch1657: 1657-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-prevent-system-crash.patch
+Patch1658: 1658-wifi-mt76-fix-rxdmad-c-buffer-recycling-race.patch
+Patch1659: 1659-wifi-cfg80211-stop-pmsr-before-p2p-and-nan-teardown.patch
+Patch1660: 1660-wifi-mwifiex-prevent-authentication-frame-length-truncation.patch
+Patch1661: 1661-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch
+Patch1662: 1662-wifi-cfg80211-don-t-filter-by-bss-type-when-removing-stale-entries.patch
+Patch1663: 1663-wifi-mac80211-unlist-vifs-when-their-netdev-is-unregistered.patch
+Patch1664: 1664-wifi-cfg80211-restore-netns-immutable-on-failures.patch
+Patch1665: 1665-wifi-cfg80211-undo-netns-switch-if-renaming-the-wiphy-fails.patch
+Patch1666: 1666-wifi-cfg80211-get-the-wiphy-out-of-a-dying-network-namespace.patch
+Patch1667: 1667-wifi-mac80211-count-only-matching-reservations-in-reserved-switch.patch
+Patch1668: 1668-wifi-mt76-fix-out-of-bounds-access-in-mmio-copy-helpers.patch
+Patch1669: 1669-mac802154-fix-netdev-use-after-free-in-beacon-worker.patch
+Patch1670: 1670-ieee802154-admin-gate-legacy-llsec-dump-operations.patch
+Patch1671: 1671-mac802154-llsec-reject-frames-shorter-than-the-authentication-tag.patch
+Patch1672: 1672-net-usb-qmi-wwan-initialize-mac-header-offset-in-qmimux-rx-fixup.patch
+Patch1673: 1673-ceph-only-d-add-negative-dentries-when-they-are-unhashed.patch
+Patch1674: 1674-tracing-save-the-event-file-instead-of-the-compatible-histogram.patch
+Patch1675: 1675-ceph-fix-memory-leak-in-ceph-mds-auth-match.patch
+Patch1676: 1676-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
+Patch1677: 1677-tcp-restrict-so-attach-filter-to-priv-users.patch
+Patch1678: 1678-net-skbuff-don-t-skb-tx-error-the-source-skb-in-skb-zerocopy.patch
+Patch1679: 1679-ethtool-tsconfig-fix-missing-ethnl-ops-complete.patch
+Patch1680: 1680-s390-vfio-ap-fix-hot-unplug-skipped-when-last-ap-adapter-or-domain-removed.patch
+Patch1681: 1681-veth-convert-frag-list-skbs-before-running-xdp.patch
+Patch1682: 1682-mlxsw-spectrum-ptp-fix-napi-gro-receive-call-from-gc-workqueue-context.patch
+Patch1683: 1683-kvm-s390-take-srcu-when-importing-watchpoint-data.patch
+Patch1684: 1684-net-iucv-take-a-reference-on-the-socket-found-in-afiucv-hs-rcv.patch
+Patch1685: 1685-powerpc-iommu-fix-the-overflow-validation-in-iommu-tce-check-ioba.patch
+Patch1686: 1686-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -1706,7 +1766,6 @@ Patch2015: 2015-CVE-2026-43419-ceph-fix-memory-leaks-in-ceph_mdsc_build.patch
 Patch2016: 2016-CVE-2026-43408-ceph-add-a-bunch-of-missing-ceph_path_in.patch
 Patch2018: 2018-ceph-pass-cred-pointer-to-ceph_mds_auth_match.patch
 Patch2019: 2019-CVE-2024-56563-ceph-fix-cred-leak-in-ceph_mds_check_acc.patch
-Patch2020: 2020-CVE-2025-21737-ceph-fix-memory-leak-in-ceph_mds_auth_mat.patch
 Patch2021: 2021-net-lock-the-socket-in-sock_gettstamp.patch
 Patch2022: 2022-can-j1939-j1939-session-new-fix-skb-reference-counting.patch
 Patch2023: 2023-wifi-mt76-mt7925-fix-crash-in-reset-link-replay.patch
@@ -1717,18 +1776,17 @@ Patch2028: 2028-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 Patch2033: 2033-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
 Patch2036: 2036-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
 Patch2050: 2050-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
-Patch2051: 2051-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
 Patch2052: 2052-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
 Patch2054: 2054-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-drained.patch
 Patch2055: 2055-net-iucv-fix-use-after-free-of-a-severed-iucv-path.patch
 Patch2056: 2056-net-smc-reject-chid-0-accept-that-matches-an-empty-ism-dev-slot.patch
 Patch2057: 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 Patch2059: 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
-Patch2060: 2060-tcp-restrict-so-attach-filter-to-priv-users.patch
-Patch2061: 2061-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
 Patch2062: 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 Patch2063: 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
 Patch2067: 2067-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
+Patch2079: 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
+Patch2080: 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
 
 # END OF PATCH DEFINITIONS
 
@@ -3185,6 +3243,66 @@ ApplyPatch 1626-nvmet-fix-max-qid-race-between-configfs-and-controller-allocatio
 ApplyPatch 1627-nvmet-take-subsys-lock-while-force-reconnecting-in-nvmet-subsys-attr-qid-max-sto.patch
 ApplyPatch 1628-nfs-return-denied-in-decode-lock-denied-if-we-cannot-decode-owner.patch
 
+# Applying backports for 6.12.0-264.24.1.el10_3
+ApplyPatch 1629-libceph-refresh-auth-authorizer-buf-len-after-authorizer-update.patch
+ApplyPatch 1630-alsa-caiaq-fix-out-of-bounds-read-in-the-traktor-kontrol-s4-input-parser.patch
+ApplyPatch 1631-ceph-bound-copied-dentry-name-length-in-nfs-export-get-name.patch
+ApplyPatch 1632-ceph-fix-pre-auth-out-of-bounds-read-on-snaptrace-in-ceph-handle-caps.patch
+ApplyPatch 1633-libceph-prevent-potential-out-of-bounds-writes-in-handle-auth-session-key.patch
+ApplyPatch 1634-bluetooth-rfcomm-serialize-security-confirmation-handling.patch
+ApplyPatch 1635-bluetooth-rfcomm-connect-the-session-socket-without-rfcomm-mutex.patch
+ApplyPatch 1636-libceph-fix-slab-out-of-bounds-access-in-auth-message-processing.patch
+ApplyPatch 1637-libceph-fix-potential-null-ptr-deref-in-decode-choose-args.patch
+ApplyPatch 1638-libceph-fix-potential-out-of-bounds-access-in-ceph-x-decrypt.patch
+ApplyPatch 1639-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
+ApplyPatch 1640-libceph-fix-multiplication-overflow-in-decode-new-up-state-weight.patch
+ApplyPatch 1641-libceph-fix-multiple-unsafe-decodes-in-decode-locker.patch
+ApplyPatch 1642-libceph-avoid-using-invalid-osd-indices-from-primary-temp.patch
+ApplyPatch 1643-wifi-rtl8xxxu-fix-use-after-free-from-rx-urb-wq-on-stop.patch
+ApplyPatch 1644-wifi-ath12k-fix-inconsistent-arvif-state-in-vdev-create-error-paths.patch
+ApplyPatch 1645-wifi-ath12k-fix-dp-link-peer-dangling-references-on-ap-vdev-rollback.patch
+ApplyPatch 1646-wifi-mwifiex-detach-sync-cmd-buffer-on-interrupted-wait.patch
+ApplyPatch 1647-wifi-ath12k-fix-overreads-in-ath12k-wmi-process-csa-switch-count-event.patch
+ApplyPatch 1648-wifi-ath11k-fix-overreads-in-ath11k-wmi-process-csa-switch-count-event.patch
+ApplyPatch 1649-wifi-rtlwifi-pci-fix-error-path-in-rtl-pci-probe.patch
+ApplyPatch 1650-bus-mhi-host-fix-controller-cleanup-on-edl-sysfs-failure.patch
+ApplyPatch 1651-wifi-ath12k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+ApplyPatch 1652-wifi-ath11k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+ApplyPatch 1653-wifi-mt76-fix-handling-channel-context-with-different-bands-in-mt76-switch-vif-c.patch
+ApplyPatch 1654-wifi-mt76-mt7925-cancel-pending-mlo-pm-work.patch
+ApplyPatch 1655-wifi-mt76-mt7925-cancel-mlo-pm-work-on-stop.patch
+ApplyPatch 1656-wifi-mt76-mt792x-fix-use-after-free-in-mt76-rx-poll-complete.patch
+ApplyPatch 1657-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-prevent-system-crash.patch
+ApplyPatch 1658-wifi-mt76-fix-rxdmad-c-buffer-recycling-race.patch
+ApplyPatch 1659-wifi-cfg80211-stop-pmsr-before-p2p-and-nan-teardown.patch
+ApplyPatch 1660-wifi-mwifiex-prevent-authentication-frame-length-truncation.patch
+ApplyPatch 1661-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch
+ApplyPatch 1662-wifi-cfg80211-don-t-filter-by-bss-type-when-removing-stale-entries.patch
+ApplyPatch 1663-wifi-mac80211-unlist-vifs-when-their-netdev-is-unregistered.patch
+ApplyPatch 1664-wifi-cfg80211-restore-netns-immutable-on-failures.patch
+ApplyPatch 1665-wifi-cfg80211-undo-netns-switch-if-renaming-the-wiphy-fails.patch
+ApplyPatch 1666-wifi-cfg80211-get-the-wiphy-out-of-a-dying-network-namespace.patch
+ApplyPatch 1667-wifi-mac80211-count-only-matching-reservations-in-reserved-switch.patch
+ApplyPatch 1668-wifi-mt76-fix-out-of-bounds-access-in-mmio-copy-helpers.patch
+ApplyPatch 1669-mac802154-fix-netdev-use-after-free-in-beacon-worker.patch
+ApplyPatch 1670-ieee802154-admin-gate-legacy-llsec-dump-operations.patch
+ApplyPatch 1671-mac802154-llsec-reject-frames-shorter-than-the-authentication-tag.patch
+ApplyPatch 1672-net-usb-qmi-wwan-initialize-mac-header-offset-in-qmimux-rx-fixup.patch
+ApplyPatch 1673-ceph-only-d-add-negative-dentries-when-they-are-unhashed.patch
+ApplyPatch 1674-tracing-save-the-event-file-instead-of-the-compatible-histogram.patch
+ApplyPatch 1675-ceph-fix-memory-leak-in-ceph-mds-auth-match.patch
+ApplyPatch 1676-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
+ApplyPatch 1677-tcp-restrict-so-attach-filter-to-priv-users.patch
+ApplyPatch 1678-net-skbuff-don-t-skb-tx-error-the-source-skb-in-skb-zerocopy.patch
+ApplyPatch 1679-ethtool-tsconfig-fix-missing-ethnl-ops-complete.patch
+ApplyPatch 1680-s390-vfio-ap-fix-hot-unplug-skipped-when-last-ap-adapter-or-domain-removed.patch
+ApplyPatch 1681-veth-convert-frag-list-skbs-before-running-xdp.patch
+ApplyPatch 1682-mlxsw-spectrum-ptp-fix-napi-gro-receive-call-from-gc-workqueue-context.patch
+ApplyPatch 1683-kvm-s390-take-srcu-when-importing-watchpoint-data.patch
+ApplyPatch 1684-net-iucv-take-a-reference-on-the-socket-found-in-afiucv-hs-rcv.patch
+ApplyPatch 1685-powerpc-iommu-fix-the-overflow-validation-in-iommu-tce-check-ioba.patch
+ApplyPatch 1686-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -3200,7 +3318,6 @@ ApplyPatch 2015-CVE-2026-43419-ceph-fix-memory-leaks-in-ceph_mdsc_build.patch
 ApplyPatch 2016-CVE-2026-43408-ceph-add-a-bunch-of-missing-ceph_path_in.patch
 ApplyPatch 2018-ceph-pass-cred-pointer-to-ceph_mds_auth_match.patch
 ApplyPatch 2019-CVE-2024-56563-ceph-fix-cred-leak-in-ceph_mds_check_acc.patch
-ApplyPatch 2020-CVE-2025-21737-ceph-fix-memory-leak-in-ceph_mds_auth_mat.patch
 ApplyPatch 2021-net-lock-the-socket-in-sock_gettstamp.patch
 ApplyPatch 2022-can-j1939-j1939-session-new-fix-skb-reference-counting.patch
 ApplyPatch 2023-wifi-mt76-mt7925-fix-crash-in-reset-link-replay.patch
@@ -3211,18 +3328,17 @@ ApplyPatch 2028-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 ApplyPatch 2033-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
 ApplyPatch 2036-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
 ApplyPatch 2050-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
-ApplyPatch 2051-macvlan-inherit-needed-headroom-and-needed-tailroom-from-lowerdev.patch
 ApplyPatch 2052-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
 ApplyPatch 2054-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-drained.patch
 ApplyPatch 2055-net-iucv-fix-use-after-free-of-a-severed-iucv-path.patch
 ApplyPatch 2056-net-smc-reject-chid-0-accept-that-matches-an-empty-ism-dev-slot.patch
 ApplyPatch 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 ApplyPatch 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
-ApplyPatch 2060-tcp-restrict-so-attach-filter-to-priv-users.patch
-ApplyPatch 2061-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
 ApplyPatch 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 ApplyPatch 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
 ApplyPatch 2067-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
+ApplyPatch 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
+ApplyPatch 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
 
 %{log_msg "End of patch applications"}
 # END OF PATCH APPLICATIONS
@@ -5843,14 +5959,14 @@ fi\
 #
 #
 %changelog
-* Tue Dec 01 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.22.1
+* Sat Dec 05 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.24.1
 - Debrand for AlmaLinux OS
 - Use AlmaLinux OS secure boot cert
 
-* Tue Dec 01 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.22.1
+* Sat Dec 05 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.24.1
 - Enable Btrfs support for all kernel variants
 
-* Tue Dec 01 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.22.1
+* Sat Dec 05 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.24.1
 - can: j1939: j1939_session_new(): fix skb reference counting [RHEL-162260]
   {CVE-2024-56645}
 - wifi: mt76: mt7925: fix crash in reset link replay [RHEL-237527]
@@ -5868,8 +5984,6 @@ fi\
   [RHEL-232645] {CVE-2026-46275}
 - ipvlan: inherit needed_headroom and needed_tailroom from phy_dev [RHEL-254268]
   {CVE-2026-74744}
-- macvlan: inherit needed_headroom and needed_tailroom from lowerdev
-  [RHEL-254268]
 - vlan: fix skb_under_panic and races when toggling HW VLAN offload
   [RHEL-254268]
 - Bluetooth: hci_core: Fix queuing tx_work after workqueue is drained
@@ -5882,9 +5996,6 @@ fi\
   {CVE-2026-80590}
 - net: smc: fix splice entry lifetime imbalance in smc_rx_splice [RHEL-253457]
   {CVE-2026-74631}
-- tcp: restrict SO_ATTACH_FILTER to priv users [RHEL-257741] {CVE-2026-53236}
-- net: gro: fix double aggregation of flush-marked skbs [RHEL-242620]
-  {CVE-2026-68136}
 - net/packet: avoid fanout hook re-registration after unregister [RHEL-246967]
   {CVE-2026-68338}
 - KVM: s390: pci: Reject adapter interrupt forwarding if already enabled
@@ -5894,10 +6005,12 @@ fi\
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - ceph: pass cred pointer to ceph_mds_auth_match()
 - ceph: fix cred leak in ceph_mds_check_access() {CVE-2024-56563}
-- ceph: fix memory leak in ceph_mds_auth_match() {CVE-2025-21737}
 - ceph: give up on paths longer than PATH_MAX {CVE-2024-53685}
 - ceph: fix memory leaks in ceph_mdsc_build_path() {CVE-2026-43419}
 - ceph: add a bunch of missing ceph_path_info initializers {CVE-2026-43408}
+- rqspinlock: Fix TAS fallback lock entry creation [RHEL-139988]
+- rqspinlock: Reset tail when preserving queue on deadlock [RHEL-139999]
+  {CVE-2026-74686}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
 - megaraid_sas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -5906,6 +6019,68 @@ fi\
 - be2iscsi: bring back deprecated PCI ids
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
+
+* Thu Dec 03 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.24.1.el10_3]
+- netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset (CKI Backport Bot) [RHEL-319341] {CVE-2026-139281}
+- powerpc/iommu: Fix the overflow validation in iommu_tce_check_ioba (Mamatha Inamdar) [RHEL-316107] {CVE-2026-98282}
+- net/iucv: take a reference on the socket found in afiucv_hs_rcv() (CKI Backport Bot) [RHEL-315657] {CVE-2026-68397}
+- KVM: s390: Take srcu when importing watchpoint data (CKI Backport Bot) [RHEL-293910] {CVE-2026-89922}
+- mlxsw: spectrum_ptp: Fix napi_gro_receive() call from GC workqueue context (CKI Backport Bot) [RHEL-316897] {CVE-2026-98050}
+- veth: convert frag_list skbs before running XDP (CKI Backport Bot) [RHEL-273810] {CVE-2026-74476}
+
+* Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.23.1.el10_3]
+- s390/vfio-ap: Fix hot-unplug skipped when last AP adapter or domain removed (CKI Backport Bot) [RHEL-315363] {CVE-2026-89957}
+- ethtool: tsconfig: fix missing ethnl_ops_complete() (Íñigo Huguet) [RHEL-277081 RHEL-284703] {CVE-2026-64526}
+- net: skbuff: don't skb_tx_error() the source skb in skb_zerocopy() (Íñigo Huguet) [RHEL-270952 RHEL-277081] {CVE-2026-90049}
+- tcp: restrict SO_ATTACH_FILTER to priv users (Íñigo Huguet) [RHEL-257745 RHEL-277081] {CVE-2026-53236}
+- net: gro: fix double aggregation of flush-marked skbs (Íñigo Huguet) [RHEL-242618 RHEL-277081] {CVE-2026-68136}
+- ceph: fix memory leak in ceph_mds_auth_match() (CKI Backport Bot) [RHEL-315354] {CVE-2025-21737}
+- tracing: Save the event file instead of the compatible histogram (Jerome Marchand) [RHEL-299205] {CVE-2026-99235}
+- ceph: only d_add() negative dentries when they are unhashed (CKI Backport Bot) [RHEL-312753] {CVE-2026-46052}
+- net: usb: qmi_wwan: initialize MAC header offset in qmimux_rx_fixup (Jose Ignacio Tornos Martinez) [RHEL-299956 RHEL-305275] {CVE-2025-68192}
+- mac802154: llsec: reject frames shorter than the authentication tag (Jose Ignacio Tornos Martinez) [RHEL-298066 RHEL-305275] {CVE-2026-68125}
+- ieee802154: admin-gate legacy LLSEC dump operations (Jose Ignacio Tornos Martinez) [RHEL-283530 RHEL-305275] {CVE-2026-72049}
+- mac802154: fix netdev use-after-free in beacon worker (Jose Ignacio Tornos Martinez) [RHEL-295228 RHEL-305275] {CVE-2026-74661}
+- wifi: mt76: fix out-of-bounds access in mmio copy helpers (Jose Ignacio Tornos Martinez) [RHEL-293113 RHEL-305275] {CVE-2026-90369}
+- wifi: mac80211: count only matching reservations in reserved switch (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98709}
+- wifi: cfg80211: get the wiphy out of a dying network namespace (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98330}
+- wifi: cfg80211: undo netns switch if renaming the wiphy fails (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98330}
+- wifi: cfg80211: restore netns_immutable on failures (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98330}
+- wifi: mac80211: unlist vifs when their netdev is unregistered (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98331}
+- wifi: cfg80211: don't filter by BSS type when removing stale entries (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98339}
+- wifi: cfg80211: don't free driver-owned scan requests (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98341}
+- wifi: mwifiex: prevent authentication frame length truncation (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-98184}
+- wifi: cfg80211: stop PMSR before P2P and NAN teardown (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90343}
+- wifi: mt76: fix RXDMAD_C buffer recycling race (Jose Ignacio Tornos Martinez) [RHEL-293094 RHEL-305275] {CVE-2026-90371}
+- wifi: mt76: mt7921: Add PCIe AER handler support to prevent system crash (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90379}
+- wifi: mt76: mt792x: fix use-after-free in mt76_rx_poll_complete (Jose Ignacio Tornos Martinez) [RHEL-293065 RHEL-305275] {CVE-2026-90380}
+- wifi: mt76: mt7925: cancel mlo_pm_work on stop (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-80936}
+- wifi: mt76: mt7925: cancel pending mlo_pm_work (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-89523}
+- wifi: mt76: fix handling channel context with different bands in mt76_switch_vif_chanctx() (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90381}
+- wifi: ath11k: fix stride mismatch in mac_phy_caps_parse() (Jose Ignacio Tornos Martinez) [RHEL-293775 RHEL-305275] {CVE-2026-90398}
+- wifi: ath12k: fix stride mismatch in mac_phy_caps_parse() (Jose Ignacio Tornos Martinez) [RHEL-292994 RHEL-305275] {CVE-2026-90399}
+- bus: mhi: host: Fix controller cleanup on EDL sysfs failure (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90402}
+- wifi: rtlwifi: pci: fix error path in rtl_pci_probe() (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90403}
+- wifi: ath11k: fix overreads in ath11k_wmi_process_csa_switch_count_event() (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90407}
+- wifi: ath12k: fix overreads in ath12k_wmi_process_csa_switch_count_event() (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-90408}
+- wifi: mwifiex: Detach sync cmd buffer on interrupted wait (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-80944}
+- wifi: ath12k: fix dp_link_peer dangling references on AP vdev rollback (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-93094}
+- wifi: ath12k: fix inconsistent arvif state in vdev_create error paths (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-93094}
+- wifi: rtl8xxxu: fix use-after-free from rx_urb_wq on stop (Jose Ignacio Tornos Martinez) [RHEL-305275] {CVE-2026-80947}
+- libceph: Avoid using invalid osd indices from primary_temp (CKI Backport Bot) [RHEL-295160] {CVE-2026-80558}
+- libceph: fix multiple unsafe decodes in decode_locker() (CKI Backport Bot) [RHEL-295137] {CVE-2026-80561}
+- libceph: Fix multiplication overflow in decode_new_up_state_weight() (CKI Backport Bot) [RHEL-236752] {CVE-2026-68158}
+- macvlan: inherit needed_headroom and needed_tailroom from lowerdev (CKI Backport Bot) [RHEL-301891] {CVE-2026-74743}
+- libceph: Fix potential out-of-bounds access in __ceph_x_decrypt() (CKI Backport Bot) [RHEL-226274] {CVE-2026-52956}
+- libceph: Fix potential null-ptr-deref in decode_choose_args() (CKI Backport Bot) [RHEL-227877] {CVE-2026-52957}
+- libceph: Fix slab-out-of-bounds access in auth message processing (CKI Backport Bot) [RHEL-227084] {CVE-2026-46119}
+- Bluetooth: RFCOMM: connect the session socket without rfcomm_mutex (CKI Backport Bot) [RHEL-298650] {CVE-2026-89569}
+- Bluetooth: RFCOMM: serialize security confirmation handling (CKI Backport Bot) [RHEL-298650] {CVE-2026-89569}
+- libceph: prevent potential out-of-bounds writes in handle_auth_session_key() (CKI Backport Bot) [RHEL-300024] {CVE-2025-68284}
+- ceph: fix pre-auth out-of-bounds read on snaptrace in ceph_handle_caps() (Alex Markuze) [RHEL-263810] {CVE-2026-68160}
+- ceph: bound copied dentry name length in NFS export get_name (Alex Markuze) [RHEL-264073] {CVE-2026-89652}
+- ALSA: caiaq: fix out-of-bounds read in the Traktor Kontrol S4 input parser (CKI Backport Bot) [RHEL-284717] {CVE-2026-64487}
+- libceph: refresh auth->authorizer_buf{,_len} after authorizer update (CKI Backport Bot) [RHEL-270691] {CVE-2026-68156}
 
 * Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.22.1.el10_3]
 - NFS: return DENIED in decode_lock_denied if we cannot decode owner (Roberto Bergantinos Corpas) [RHEL-314954]
