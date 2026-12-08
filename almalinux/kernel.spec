@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.29.1
+%define pkgrelease 741.31.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.29.1%{?buildid}%{?dist}
+%define specrelease 741.31.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -784,7 +784,7 @@ BuildRequires: lvm2
 # For systemd-stub
 BuildRequires: systemd-boot-unsigned
 # For systemd-pcrphase
-BuildRequires: systemd-udev >= 252-1
+BuildRequires: systemd-udev >= 252-79.el9_9.1
 # For systemd-repart
 BuildRequires: xfsprogs e2fsprogs dosfstools
 # For UKI kernel cmdline addons
@@ -907,6 +907,8 @@ Source83: kernel.sbat.template
 
 Source84: mod-internal.list
 Source85: mod-partner.list
+
+Source88: uki.cmdline
 
 Source105: nvidiagpuoot001.x509
 Source106: nvidiajetsonsoc.x509
@@ -1616,6 +1618,90 @@ Patch1718: 1718-sctp-fix-null-deref-on-untransmitted-reconf-completion.patch
 Patch1719: 1719-sctp-distinguish-sequence-zero-from-wildcard-in-reconf-lookup.patch
 Patch1720: 1720-sctp-fix-stream-outcnt-underflow-on-duplicate-reconf-responses.patch
 Patch1721: 1721-sctp-fix-addr-wq-timer-race-in-sctp-free-addr-wq.patch
+
+# Backports for 5.14.0-741.31.1.el9_9
+Patch1722: 1722-netfilter-xt-physdev-masks-are-not-c-strings.patch
+Patch1723: 1723-alsa-usx2y-us144mkii-fix-work-uaf-on-disconnect.patch
+Patch1724: 1724-alsa-caiaq-fix-out-of-bounds-read-in-the-traktor-kontrol-s4-input-parser.patch
+Patch1725: 1725-scsi-target-iscsi-fix-hang-for-aborted-write-pending-commands.patch
+Patch1726: 1726-ceph-bound-copied-dentry-name-length-in-nfs-export-get-name.patch
+Patch1727: 1727-ceph-fix-pre-auth-out-of-bounds-read-on-snaptrace-in-ceph-handle-caps.patch
+Patch1728: 1728-libceph-prevent-potential-out-of-bounds-writes-in-handle-auth-session-key.patch
+Patch1729: 1729-libceph-fix-slab-out-of-bounds-access-in-auth-message-processing.patch
+Patch1730: 1730-libceph-fix-potential-null-ptr-deref-in-decode-choose-args.patch
+Patch1731: 1731-libceph-fix-potential-out-of-bounds-access-in-ceph-x-decrypt.patch
+Patch1732: 1732-libceph-fix-multiplication-overflow-in-decode-new-up-state-weight.patch
+Patch1733: 1733-libceph-fix-multiple-unsafe-decodes-in-decode-locker.patch
+Patch1734: 1734-wifi-rtl8xxxu-fix-use-after-free-from-rx-urb-wq-on-stop.patch
+Patch1735: 1735-wifi-ath12k-fix-inconsistent-arvif-state-in-vdev-create-error-paths.patch
+Patch1736: 1736-wifi-ath12k-fix-dp-link-peer-dangling-references-on-ap-vdev-rollback.patch
+Patch1737: 1737-wifi-mwifiex-detach-sync-cmd-buffer-on-interrupted-wait.patch
+Patch1738: 1738-wifi-ath12k-fix-overreads-in-ath12k-wmi-process-csa-switch-count-event.patch
+Patch1739: 1739-wifi-ath11k-fix-overreads-in-ath11k-wmi-process-csa-switch-count-event.patch
+Patch1740: 1740-wifi-rtlwifi-pci-fix-error-path-in-rtl-pci-probe.patch
+Patch1741: 1741-bus-mhi-host-fix-controller-cleanup-on-edl-sysfs-failure.patch
+Patch1742: 1742-wifi-ath12k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+Patch1743: 1743-wifi-ath11k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+Patch1744: 1744-wifi-mt76-fix-handling-channel-context-with-different-bands-in-mt76-switch-vif-c.patch
+Patch1745: 1745-wifi-mt76-mt7925-cancel-pending-mlo-pm-work.patch
+Patch1746: 1746-wifi-mt76-mt7925-cancel-mlo-pm-work-on-stop.patch
+Patch1747: 1747-wifi-mt76-mt792x-fix-use-after-free-in-mt76-rx-poll-complete.patch
+Patch1748: 1748-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-prevent-system-crash.patch
+Patch1749: 1749-wifi-mt76-fix-rxdmad-c-buffer-recycling-race.patch
+Patch1750: 1750-wifi-cfg80211-stop-pmsr-before-p2p-and-nan-teardown.patch
+Patch1751: 1751-wifi-mwifiex-prevent-authentication-frame-length-truncation.patch
+Patch1752: 1752-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch
+Patch1753: 1753-wifi-cfg80211-don-t-filter-by-bss-type-when-removing-stale-entries.patch
+Patch1754: 1754-wifi-mac80211-unlist-vifs-when-their-netdev-is-unregistered.patch
+Patch1755: 1755-wifi-cfg80211-restore-netns-immutable-on-failures.patch
+Patch1756: 1756-wifi-cfg80211-undo-netns-switch-if-renaming-the-wiphy-fails.patch
+Patch1757: 1757-wifi-cfg80211-get-the-wiphy-out-of-a-dying-network-namespace.patch
+Patch1758: 1758-wifi-mac80211-count-only-matching-reservations-in-reserved-switch.patch
+Patch1759: 1759-net-usb-qmi-wwan-initialize-mac-header-offset-in-qmimux-rx-fixup.patch
+Patch1760: 1760-ieee802154-admin-gate-legacy-llsec-dump-operations.patch
+Patch1761: 1761-net-wwan-iosm-bound-device-offsets-in-the-mux-downlink-decoder.patch
+Patch1762: 1762-mac802154-llsec-reject-frames-shorter-than-the-authentication-tag.patch
+Patch1763: 1763-mm-mmu-gather-fix-flushing-ranges-with-4-gib-or-larger.patch
+Patch1764: 1764-tracing-save-the-event-file-instead-of-the-compatible-histogram.patch
+Patch1765: 1765-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
+Patch1766: 1766-tcp-restrict-so-attach-filter-to-priv-users.patch
+Patch1767: 1767-net-skbuff-don-t-skb-tx-error-the-source-skb-in-skb-zerocopy.patch
+Patch1768: 1768-net-gro-properly-validate-big-tcp-aggregation-criteria.patch
+Patch1769: 1769-ethtool-tsconfig-fix-missing-ethnl-ops-complete.patch
+Patch1770: 1770-kvm-nvmx-treat-vpid01-as-current-if-l2-is-active-but-with-vpid-disabled.patch
+Patch1771: 1771-kvm-nvmx-always-flush-vpid02-on-first-use.patch
+Patch1772: 1772-kvm-nvmx-decouple-invvpid-operand-checks-from-flushing-of-vpid02.patch
+Patch1773: 1773-kvm-nvm-ensure-invvpid-is-emulated-on-the-correct-physical-cpu.patch
+Patch1774: 1774-s390-vfio-ap-fix-hot-unplug-skipped-when-last-ap-adapter-or-domain-removed.patch
+Patch1775: 1775-s390-vfio-ap-fix-stale-pqap-hook-pointer-on-error-in-vfio-ap-mdev-set-kvm.patch
+Patch1776: 1776-sctp-validate-stale-cookie-cause-length-before-reading-staleness.patch
+Patch1777: 1777-ovl-set-ovl-whiteouts-before-publishing-the-upper-dir.patch
+Patch1778: 1778-selinux-reject-a-permission-value-exceeding-the-class-permission-count.patch
+Patch1779: 1779-mm-swapfile-really-fix-integer-overflow-in-swap-show-and-swapon.patch
+Patch1780: 1780-mlxsw-spectrum-ptp-fix-napi-gro-receive-call-from-gc-workqueue-context.patch
+Patch1781: 1781-kvm-reject-wrapped-offset-in-kvm-reset-dirty-gfn.patch
+Patch1782: 1782-kvm-don-t-warn-if-memory-is-dirtied-without-a-vcpu-when-the-vm-is-dying.patch
+Patch1783: 1783-kvm-replace-guest-triggerable-bug-on-in-ioeventfd-datamatch-with-get-unaligned.patch
+Patch1784: 1784-kvm-move-kvm-io-bus-get-dev-locking-responsibilities-to-callers.patch
+Patch1785: 1785-kvm-arm64-vgic-fix-race-between-lpi-release-and-re-registration.patch
+Patch1786: 1786-kvm-arm64-vgic-stop-the-target-vcpu-when-disabling-lpis.patch
+Patch1787: 1787-kvm-arm64-vgic-v3-take-an-lpi-reference-in-vgic-v3-save-pending-tables.patch
+Patch1788: 1788-kvm-arm64-vgic-its-don-t-dereference-a-null-collection-on-itt-save.patch
+Patch1789: 1789-kvm-arm64-fix-spurious-warning-for-benign-stage-2-teardown-race.patch
+Patch1790: 1790-kvm-s390-take-srcu-when-importing-watchpoint-data.patch
+Patch1791: 1791-i40e-skip-unnecessary-vf-reset-when-setting-trust.patch
+Patch1792: 1792-ice-skip-unnecessary-vf-reset-when-setting-trust.patch
+Patch1793: 1793-smb-client-validate-the-data-area-in-smb2-read.patch
+Patch1794: 1794-hwmon-w83791d-remove-fan-pwm-4-5-sysfs-group-on-remove.patch
+Patch1795: 1795-s390-dasd-fix-undersized-format-check-buffer.patch
+Patch1796: 1796-net-iucv-take-a-reference-on-the-socket-found-in-afiucv-hs-rcv.patch
+Patch1797: 1797-mm-memory-constrain-generic-access-phys-to-page-boundary.patch
+Patch1798: 1798-powerpc-iommu-fix-the-overflow-validation-in-iommu-tce-check-ioba.patch
+Patch1799: 1799-net-smc-hold-a-reference-on-net-device-returned-by-pnet-find-base-ndev.patch
+Patch1800: 1800-nvmet-don-t-return-memory-contents-beyond-valid-data-when-reading-ana-log-page.patch
+Patch1801: 1801-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
+Patch1802: 1802-scsi-qla2xxx-derive-physical-port-from-real-intx-pin-on-hyper-v-dda-guests.patch
+Patch1803: 1803-ovl-do-not-copy-up-a-dentry-that-was-removed.patch
 
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -3079,6 +3165,90 @@ ApplyPatch 1719-sctp-distinguish-sequence-zero-from-wildcard-in-reconf-lookup.pa
 ApplyPatch 1720-sctp-fix-stream-outcnt-underflow-on-duplicate-reconf-responses.patch
 ApplyPatch 1721-sctp-fix-addr-wq-timer-race-in-sctp-free-addr-wq.patch
 
+# Applying backports for 5.14.0-741.31.1.el9_9
+ApplyPatch 1722-netfilter-xt-physdev-masks-are-not-c-strings.patch
+ApplyPatch 1723-alsa-usx2y-us144mkii-fix-work-uaf-on-disconnect.patch
+ApplyPatch 1724-alsa-caiaq-fix-out-of-bounds-read-in-the-traktor-kontrol-s4-input-parser.patch
+ApplyPatch 1725-scsi-target-iscsi-fix-hang-for-aborted-write-pending-commands.patch
+ApplyPatch 1726-ceph-bound-copied-dentry-name-length-in-nfs-export-get-name.patch
+ApplyPatch 1727-ceph-fix-pre-auth-out-of-bounds-read-on-snaptrace-in-ceph-handle-caps.patch
+ApplyPatch 1728-libceph-prevent-potential-out-of-bounds-writes-in-handle-auth-session-key.patch
+ApplyPatch 1729-libceph-fix-slab-out-of-bounds-access-in-auth-message-processing.patch
+ApplyPatch 1730-libceph-fix-potential-null-ptr-deref-in-decode-choose-args.patch
+ApplyPatch 1731-libceph-fix-potential-out-of-bounds-access-in-ceph-x-decrypt.patch
+ApplyPatch 1732-libceph-fix-multiplication-overflow-in-decode-new-up-state-weight.patch
+ApplyPatch 1733-libceph-fix-multiple-unsafe-decodes-in-decode-locker.patch
+ApplyPatch 1734-wifi-rtl8xxxu-fix-use-after-free-from-rx-urb-wq-on-stop.patch
+ApplyPatch 1735-wifi-ath12k-fix-inconsistent-arvif-state-in-vdev-create-error-paths.patch
+ApplyPatch 1736-wifi-ath12k-fix-dp-link-peer-dangling-references-on-ap-vdev-rollback.patch
+ApplyPatch 1737-wifi-mwifiex-detach-sync-cmd-buffer-on-interrupted-wait.patch
+ApplyPatch 1738-wifi-ath12k-fix-overreads-in-ath12k-wmi-process-csa-switch-count-event.patch
+ApplyPatch 1739-wifi-ath11k-fix-overreads-in-ath11k-wmi-process-csa-switch-count-event.patch
+ApplyPatch 1740-wifi-rtlwifi-pci-fix-error-path-in-rtl-pci-probe.patch
+ApplyPatch 1741-bus-mhi-host-fix-controller-cleanup-on-edl-sysfs-failure.patch
+ApplyPatch 1742-wifi-ath12k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+ApplyPatch 1743-wifi-ath11k-fix-stride-mismatch-in-mac-phy-caps-parse.patch
+ApplyPatch 1744-wifi-mt76-fix-handling-channel-context-with-different-bands-in-mt76-switch-vif-c.patch
+ApplyPatch 1745-wifi-mt76-mt7925-cancel-pending-mlo-pm-work.patch
+ApplyPatch 1746-wifi-mt76-mt7925-cancel-mlo-pm-work-on-stop.patch
+ApplyPatch 1747-wifi-mt76-mt792x-fix-use-after-free-in-mt76-rx-poll-complete.patch
+ApplyPatch 1748-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-prevent-system-crash.patch
+ApplyPatch 1749-wifi-mt76-fix-rxdmad-c-buffer-recycling-race.patch
+ApplyPatch 1750-wifi-cfg80211-stop-pmsr-before-p2p-and-nan-teardown.patch
+ApplyPatch 1751-wifi-mwifiex-prevent-authentication-frame-length-truncation.patch
+ApplyPatch 1752-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch
+ApplyPatch 1753-wifi-cfg80211-don-t-filter-by-bss-type-when-removing-stale-entries.patch
+ApplyPatch 1754-wifi-mac80211-unlist-vifs-when-their-netdev-is-unregistered.patch
+ApplyPatch 1755-wifi-cfg80211-restore-netns-immutable-on-failures.patch
+ApplyPatch 1756-wifi-cfg80211-undo-netns-switch-if-renaming-the-wiphy-fails.patch
+ApplyPatch 1757-wifi-cfg80211-get-the-wiphy-out-of-a-dying-network-namespace.patch
+ApplyPatch 1758-wifi-mac80211-count-only-matching-reservations-in-reserved-switch.patch
+ApplyPatch 1759-net-usb-qmi-wwan-initialize-mac-header-offset-in-qmimux-rx-fixup.patch
+ApplyPatch 1760-ieee802154-admin-gate-legacy-llsec-dump-operations.patch
+ApplyPatch 1761-net-wwan-iosm-bound-device-offsets-in-the-mux-downlink-decoder.patch
+ApplyPatch 1762-mac802154-llsec-reject-frames-shorter-than-the-authentication-tag.patch
+ApplyPatch 1763-mm-mmu-gather-fix-flushing-ranges-with-4-gib-or-larger.patch
+ApplyPatch 1764-tracing-save-the-event-file-instead-of-the-compatible-histogram.patch
+ApplyPatch 1765-net-gro-fix-double-aggregation-of-flush-marked-skbs.patch
+ApplyPatch 1766-tcp-restrict-so-attach-filter-to-priv-users.patch
+ApplyPatch 1767-net-skbuff-don-t-skb-tx-error-the-source-skb-in-skb-zerocopy.patch
+ApplyPatch 1768-net-gro-properly-validate-big-tcp-aggregation-criteria.patch
+ApplyPatch 1769-ethtool-tsconfig-fix-missing-ethnl-ops-complete.patch
+ApplyPatch 1770-kvm-nvmx-treat-vpid01-as-current-if-l2-is-active-but-with-vpid-disabled.patch
+ApplyPatch 1771-kvm-nvmx-always-flush-vpid02-on-first-use.patch
+ApplyPatch 1772-kvm-nvmx-decouple-invvpid-operand-checks-from-flushing-of-vpid02.patch
+ApplyPatch 1773-kvm-nvm-ensure-invvpid-is-emulated-on-the-correct-physical-cpu.patch
+ApplyPatch 1774-s390-vfio-ap-fix-hot-unplug-skipped-when-last-ap-adapter-or-domain-removed.patch
+ApplyPatch 1775-s390-vfio-ap-fix-stale-pqap-hook-pointer-on-error-in-vfio-ap-mdev-set-kvm.patch
+ApplyPatch 1776-sctp-validate-stale-cookie-cause-length-before-reading-staleness.patch
+ApplyPatch 1777-ovl-set-ovl-whiteouts-before-publishing-the-upper-dir.patch
+ApplyPatch 1778-selinux-reject-a-permission-value-exceeding-the-class-permission-count.patch
+ApplyPatch 1779-mm-swapfile-really-fix-integer-overflow-in-swap-show-and-swapon.patch
+ApplyPatch 1780-mlxsw-spectrum-ptp-fix-napi-gro-receive-call-from-gc-workqueue-context.patch
+ApplyPatch 1781-kvm-reject-wrapped-offset-in-kvm-reset-dirty-gfn.patch
+ApplyPatch 1782-kvm-don-t-warn-if-memory-is-dirtied-without-a-vcpu-when-the-vm-is-dying.patch
+ApplyPatch 1783-kvm-replace-guest-triggerable-bug-on-in-ioeventfd-datamatch-with-get-unaligned.patch
+ApplyPatch 1784-kvm-move-kvm-io-bus-get-dev-locking-responsibilities-to-callers.patch
+ApplyPatch 1785-kvm-arm64-vgic-fix-race-between-lpi-release-and-re-registration.patch
+ApplyPatch 1786-kvm-arm64-vgic-stop-the-target-vcpu-when-disabling-lpis.patch
+ApplyPatch 1787-kvm-arm64-vgic-v3-take-an-lpi-reference-in-vgic-v3-save-pending-tables.patch
+ApplyPatch 1788-kvm-arm64-vgic-its-don-t-dereference-a-null-collection-on-itt-save.patch
+ApplyPatch 1789-kvm-arm64-fix-spurious-warning-for-benign-stage-2-teardown-race.patch
+ApplyPatch 1790-kvm-s390-take-srcu-when-importing-watchpoint-data.patch
+ApplyPatch 1791-i40e-skip-unnecessary-vf-reset-when-setting-trust.patch
+ApplyPatch 1792-ice-skip-unnecessary-vf-reset-when-setting-trust.patch
+ApplyPatch 1793-smb-client-validate-the-data-area-in-smb2-read.patch
+ApplyPatch 1794-hwmon-w83791d-remove-fan-pwm-4-5-sysfs-group-on-remove.patch
+ApplyPatch 1795-s390-dasd-fix-undersized-format-check-buffer.patch
+ApplyPatch 1796-net-iucv-take-a-reference-on-the-socket-found-in-afiucv-hs-rcv.patch
+ApplyPatch 1797-mm-memory-constrain-generic-access-phys-to-page-boundary.patch
+ApplyPatch 1798-powerpc-iommu-fix-the-overflow-validation-in-iommu-tce-check-ioba.patch
+ApplyPatch 1799-net-smc-hold-a-reference-on-net-device-returned-by-pnet-find-base-ndev.patch
+ApplyPatch 1800-nvmet-don-t-return-memory-contents-beyond-valid-data-when-reading-ana-log-page.patch
+ApplyPatch 1801-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
+ApplyPatch 1802-scsi-qla2xxx-derive-physical-port-from-real-intx-pin-on-hyper-v-dda-guests.patch
+ApplyPatch 1803-ovl-do-not-copy-up-a-dentry-that-was-removed.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -3860,8 +4030,8 @@ BuildKernel() {
 	linux,1,AlmaLinux,linux,$KernelVer,mailto:security@almalinux.org
 	linux.%{sbat_suffix},1,Red Hat,linux,$KernelVer,mailto:secalert@redhat.com
 	linux.almalinux,1,AlmaLinux,linux,$KernelVer,mailto:security@almalinux.org
-	kernel-uki-virt.%{sbat_suffix},1,Red Hat,kernel-uki-virt,$KernelVer,mailto:secalert@redhat.com
-	kernel-uki-virt.almalinux,1,AlmaLinux,kernel-uki-virt,$KernelVer,mailto:security@almalinux.org
+	kernel-uki-virt.%{sbat_suffix},2,Red Hat,kernel-uki-virt,$KernelVer,mailto:secalert@redhat.com
+	kernel-uki-virt.almalinux,2,AlmaLinux,kernel-uki-virt,$KernelVer,mailto:security@almalinux.org
 	EOF
 	)
 
@@ -3885,7 +4055,7 @@ BuildKernel() {
                --uefi \
                --sbat "$SBAT" \
                --kernel-image $(realpath $KernelUnifiedVmlinuz) \
-               --kernel-cmdline 'console=tty0 console=ttyS0' \
+               --kernel-cmdline "$(cat %{SOURCE88})" \
     	   $KernelUnifiedImage
 
         KernelAddonsDirOut="$KernelUnifiedImage.extra.d"
@@ -5292,7 +5462,7 @@ fi
 #
 #
 %changelog
-* Tue Dec 01 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.29.1
+* Tue Dec 08 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.31.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
@@ -5352,11 +5522,101 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Tue Dec 01 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.29.1
+* Tue Dec 08 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.31.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Fri Dec 04 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.31.1.el9_9]
+- ovl: do not copy up a dentry that was removed (Miklos Szeredi) [RHEL-311391] {CVE-2026-99419}
+- scsi: qla2xxx: Derive physical port from real INTx pin on Hyper-V DDA guests (Laurence Oberman) [RHEL-307269]
+- netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset (CKI Backport Bot) [RHEL-319396] {CVE-2026-139281}
+- nvmet: don't return memory contents beyond valid data when reading ANA log page (CKI Backport Bot) [RHEL-295355]
+- net/smc: hold a reference on net_device returned by pnet_find_base_ndev() (CKI Backport Bot) [RHEL-318773] {CVE-2026-139348}
+- powerpc/iommu: Fix the overflow validation in iommu_tce_check_ioba (Mamatha Inamdar) [RHEL-316119] {CVE-2026-98282}
+- mm/memory: constrain generic_access_phys() to page boundary (CKI Backport Bot) [RHEL-318140] {CVE-2026-138867}
+- net/iucv: take a reference on the socket found in afiucv_hs_rcv() (CKI Backport Bot) [RHEL-315655] {CVE-2026-68397}
+- s390/dasd: Fix undersized format-check buffer (CKI Backport Bot) [RHEL-315459] {CVE-2026-80710}
+- hwmon: (w83791d) remove fan/pwm 4-5 sysfs group on remove (CKI Backport Bot) [RHEL-315262] {CVE-2026-98197}
+- smb: client: validate the data area in SMB2_read() (Alisher Mazhirinov) [RHEL-303307] {CVE-2026-99272}
+- ice: skip unnecessary VF reset when setting trust (Jakub Ramaseuski) [RHEL-309230]
+- i40e: skip unnecessary VF reset when setting trust (Jakub Ramaseuski) [RHEL-309230]
+- KVM: s390: Take srcu when importing watchpoint data (CKI Backport Bot) [RHEL-293906] {CVE-2026-89922}
+- KVM: arm64: Fix spurious warning for benign stage 2 teardown race (Alexander Lougovski) [RHEL-316021] {CVE-2026-98468}
+- KVM: arm64: vgic-its: Don't dereference a NULL collection on ITT save (Alexander Lougovski) [RHEL-316021] {CVE-2026-89912}
+- KVM: arm64: vgic-v3: take an LPI reference in vgic_v3_save_pending_tables (Alexander Lougovski) [RHEL-316021] {CVE-2026-89913}
+- KVM: arm64: vgic: Stop the target vcpu when disabling LPIs (Alexander Lougovski) [RHEL-316021] {CVE-2026-99573}
+- KVM: arm64: vgic: Fix race between LPI release and re-registration (Alexander Lougovski) [RHEL-316021] {CVE-2026-74568}
+- KVM: Move kvm_io_bus_get_dev() locking responsibilities to callers (Alexander Lougovski) [RHEL-297624 RHEL-316021] {CVE-2026-72282}
+- KVM: Replace guest-triggerable BUG_ON() in ioeventfd datamatch with get_unaligned() (Alexander Lougovski) [RHEL-316021] {CVE-2026-63806}
+- KVM: Don't WARN if memory is dirtied without a vCPU when the VM is dying (Alexander Lougovski) [RHEL-316021] {CVE-2026-53345}
+- KVM: Reject wrapped offset in kvm_reset_dirty_gfn() (Alexander Lougovski) [RHEL-316021] {CVE-2026-52969}
+- mlxsw: spectrum_ptp: Fix napi_gro_receive() call from GC workqueue context (CKI Backport Bot) [RHEL-316898] {CVE-2026-98050}
+- mm/swapfile: really fix integer overflow in swap_show() and swapon() (Oleksandr Natalenko) [RHEL-313269]
+- selinux: reject a permission value exceeding the class permission count (CKI Backport Bot) [RHEL-294855] {CVE-2026-80755}
+- ovl: set OVL_WHITEOUTS before publishing the upper dir (CKI Backport Bot) [RHEL-311419] {CVE-2026-99424}
+- redhat: Bump SBAT generation on the UKI (Vitaly Kuznetsov) [RHEL-302668] {CVE-2026-121876}
+- redhat: Tighten the default image policy in the UKI (Vitaly Kuznetsov) [RHEL-302668] {CVE-2026-121876}
+- redhat: Disable emergency console by default in the UKI (Vitaly Kuznetsov) [RHEL-302668] {CVE-2026-121876}
+- redhat: Move UKI cmdline to a separate file (Vitaly Kuznetsov) [RHEL-302668] {CVE-2026-121876}
+- sctp: validate STALE_COOKIE cause length before reading staleness (CKI Backport Bot) [RHEL-298126] {CVE-2026-64551}
+
+* Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.30.1.el9_9]
+- s390/vfio-ap: fix stale pqap_hook pointer on error in vfio_ap_mdev_set_kvm() (CKI Backport Bot) [RHEL-316091] {CVE-2026-89960}
+- s390/vfio-ap: Fix hot-unplug skipped when last AP adapter or domain removed (CKI Backport Bot) [RHEL-315358] {CVE-2026-89957}
+- KVM: nVM: Ensure INVVPID is emulated on the correct physical CPU (Arun Kumar Chengottarasappan) [RHEL-298419] {CVE-2026-89932}
+- KVM: nVMX: Decouple INVVPID operand checks from flushing of vpid02 (Arun Kumar Chengottarasappan) [RHEL-298419] {CVE-2026-89932}
+- KVM: nVMX: Always flush vpid02 on first use (Arun Kumar Chengottarasappan) [RHEL-298419] {CVE-2026-89932}
+- KVM: nVMX: Treat vpid01 as current if L2 is active, but with VPID disabled (Arun Kumar Chengottarasappan) [RHEL-298419]
+- ethtool: tsconfig: fix missing ethnl_ops_complete() (Íñigo Huguet) [RHEL-277109 RHEL-284685] {CVE-2026-64526}
+- net: gro: properly validate BIG TCP aggregation criteria (Íñigo Huguet) [RHEL-275182 RHEL-277109] {CVE-2026-80725}
+- net: skbuff: don't skb_tx_error() the source skb in skb_zerocopy() (Íñigo Huguet) [RHEL-270909 RHEL-277109] {CVE-2026-90049}
+- tcp: restrict SO_ATTACH_FILTER to priv users (Íñigo Huguet) [RHEL-257735 RHEL-277109] {CVE-2026-53236}
+- net: gro: fix double aggregation of flush-marked skbs (Íñigo Huguet) [RHEL-242617 RHEL-277109] {CVE-2026-68136}
+- tracing: Save the event file instead of the compatible histogram (Jerome Marchand) [RHEL-299241] {CVE-2026-99235}
+- mm/mmu_gather: fix flushing ranges with 4 GiB or larger (CKI Backport Bot) [RHEL-311903] {CVE-2026-99659}
+- mac802154: llsec: reject frames shorter than the authentication tag (Jose Ignacio Tornos Martinez) [RHEL-298064 RHEL-305273] {CVE-2026-68125}
+- net: wwan: iosm: bound device offsets in the MUX downlink decoder (Jose Ignacio Tornos Martinez) [RHEL-297824 RHEL-305273] {CVE-2026-72029}
+- ieee802154: admin-gate legacy LLSEC dump operations (Jose Ignacio Tornos Martinez) [RHEL-283516 RHEL-305273] {CVE-2026-72049}
+- net: usb: qmi_wwan: initialize MAC header offset in qmimux_rx_fixup (Jose Ignacio Tornos Martinez) [RHEL-299950 RHEL-305273] {CVE-2025-68192}
+- wifi: mac80211: count only matching reservations in reserved switch (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98709}
+- wifi: cfg80211: get the wiphy out of a dying network namespace (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98330}
+- wifi: cfg80211: undo netns switch if renaming the wiphy fails (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98330}
+- wifi: cfg80211: restore netns_immutable on failures (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98330}
+- wifi: mac80211: unlist vifs when their netdev is unregistered (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98331}
+- wifi: cfg80211: don't filter by BSS type when removing stale entries (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98339}
+- wifi: cfg80211: don't free driver-owned scan requests (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98341}
+- wifi: mwifiex: prevent authentication frame length truncation (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-98184}
+- wifi: cfg80211: stop PMSR before P2P and NAN teardown (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90343}
+- wifi: mt76: fix RXDMAD_C buffer recycling race (Jose Ignacio Tornos Martinez) [RHEL-293091 RHEL-305273] {CVE-2026-90371}
+- wifi: mt76: mt7921: Add PCIe AER handler support to prevent system crash (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90379}
+- wifi: mt76: mt792x: fix use-after-free in mt76_rx_poll_complete (Jose Ignacio Tornos Martinez) [RHEL-293075 RHEL-305273] {CVE-2026-90380}
+- wifi: mt76: mt7925: cancel mlo_pm_work on stop (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-80936}
+- wifi: mt76: mt7925: cancel pending mlo_pm_work (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-89523}
+- wifi: mt76: fix handling channel context with different bands in mt76_switch_vif_chanctx() (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90381}
+- wifi: ath11k: fix stride mismatch in mac_phy_caps_parse() (Jose Ignacio Tornos Martinez) [RHEL-293015 RHEL-305273] {CVE-2026-90398}
+- wifi: ath12k: fix stride mismatch in mac_phy_caps_parse() (Jose Ignacio Tornos Martinez) [RHEL-292980 RHEL-305273] {CVE-2026-90399}
+- bus: mhi: host: Fix controller cleanup on EDL sysfs failure (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90402}
+- wifi: rtlwifi: pci: fix error path in rtl_pci_probe() (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90403}
+- wifi: ath11k: fix overreads in ath11k_wmi_process_csa_switch_count_event() (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90407}
+- wifi: ath12k: fix overreads in ath12k_wmi_process_csa_switch_count_event() (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-90408}
+- wifi: mwifiex: Detach sync cmd buffer on interrupted wait (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-80944}
+- wifi: ath12k: fix dp_link_peer dangling references on AP vdev rollback (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-93094}
+- wifi: ath12k: fix inconsistent arvif state in vdev_create error paths (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-93094}
+- wifi: rtl8xxxu: fix use-after-free from rx_urb_wq on stop (Jose Ignacio Tornos Martinez) [RHEL-305273] {CVE-2026-80947}
+- libceph: fix multiple unsafe decodes in decode_locker() (CKI Backport Bot) [RHEL-295134] {CVE-2026-80561}
+- libceph: Fix multiplication overflow in decode_new_up_state_weight() (CKI Backport Bot) [RHEL-236748] {CVE-2026-68158}
+- libceph: Fix potential out-of-bounds access in __ceph_x_decrypt() (CKI Backport Bot) [RHEL-226267] {CVE-2026-52956}
+- libceph: Fix potential null-ptr-deref in decode_choose_args() (CKI Backport Bot) [RHEL-231966] {CVE-2026-52957}
+- libceph: Fix slab-out-of-bounds access in auth message processing (CKI Backport Bot) [RHEL-227080] {CVE-2026-46119}
+- libceph: prevent potential out-of-bounds writes in handle_auth_session_key() (CKI Backport Bot) [RHEL-300021] {CVE-2025-68284}
+- ceph: fix pre-auth out-of-bounds read on snaptrace in ceph_handle_caps() (Alex Markuze) [RHEL-263841] {CVE-2026-68160}
+- ceph: bound copied dentry name length in NFS export get_name (Alex Markuze) [RHEL-264103] {CVE-2026-89652}
+- scsi: target: iscsi: Fix hang for aborted WRITE_PENDING commands (Maurizio Lombardi) [RHEL-268235]
+- ALSA: caiaq: fix out-of-bounds read in the Traktor Kontrol S4 input parser (CKI Backport Bot) [RHEL-284753] {CVE-2026-64487}
+- ALSA: usx2y: us144mkii: fix work UAF on disconnect (CKI Backport Bot) [RHEL-284653] {CVE-2026-64491}
+- netfilter: xt_physdev: masks are not c-strings (CKI Backport Bot) [RHEL-246486]
 
 * Mon Nov 30 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.29.1.el9_9]
 - sctp: fix addr_wq_timer race in sctp_free_addr_wq() (Jamie Bainbridge) [RHEL-296479] {CVE-2026-72383}
