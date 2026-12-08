@@ -1,3 +1,32 @@
+* Mon Dec 07 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.32.1.el9_9]
+- ovl: reject different lower idmaps on the same fs (CKI Backport Bot) [RHEL-321838] {CVE-2026-143050}
+- scsi: devinfo: Add BLIST_SKIP_IO_HINTS for EMC Symmetrix (Ewan D. Milne) [RHEL-280974]
+- mm/page_vma_mapped: continue past nonmatching huge PMDs (CKI Backport Bot) [RHEL-318233] {CVE-2026-99915}
+- fork: Let nobody keep a task that may not come to life (CKI Backport Bot) [RHEL-318953] {CVE-2026-139131}
+- mm/gup: honour FOLL_PIN in NOMMU __get_user_pages_locked() (CKI Backport Bot) [RHEL-318749] {CVE-2026-139657}
+- mm/vma: fix expansion of VMA_MIXEDMAP_BIT VMAs (Luiz Capitulino) [RHEL-316465]
+- RDMA/core: Validate cpu_id against nr_cpu_ids in DMAH alloc (Kamal Heib) [RHEL-275133] {CVE-2026-53187}
+- RDMA/core: Prefer NLA_NUL_STRING (Kamal Heib) [RHEL-275133] {CVE-2026-63860}
+- IB/mad: Drop unmatched RMPP responses before reassembly (Kamal Heib) [RHEL-275133] {CVE-2026-68425}
+- RDMA/ucma: Lock the handler in ucma_set_ib_path() (Kamal Heib) [RHEL-275133] {CVE-2026-89508}
+- RDMA/uverbs: Add UVERBS_ATTR_UHW to UVERBS_METHOD_REG_MR (Kamal Heib) [RHEL-275133] {CVE-2026-89506}
+- RDMA/core: Wait for RCU callbacks before unloading ib_core (Kamal Heib) [RHEL-275133] {CVE-2026-93110}
+- RDMA/nldev: validate dynamic counter attribute length (Kamal Heib) [RHEL-275133] {CVE-2026-92523}
+- RDMA/core: Fix use after free in ib_query_qp() (Kamal Heib) [RHEL-275133] {CVE-2026-92512}
+- RDMA/core: Fix potential use after free in ib_destroy_cq_user() (Kamal Heib) [RHEL-275133 RHEL-292809] {CVE-2026-92511}
+- RDMA/core: Fix potential use after free in ib_destroy_srq_user() (Kamal Heib) [RHEL-275133] {CVE-2026-92510}
+- RDMA/core: Fix potential use after free in counter_release() (Kamal Heib) [RHEL-275133] {CVE-2026-92509}
+- RDMA/core: Fix potential use after free in ib_free_cq() (Kamal Heib) [RHEL-275133 RHEL-292854] {CVE-2026-92508}
+- RDMA/core: Fix potential use after free in ib_dealloc_pd_user() (Kamal Heib) [RHEL-275133] {CVE-2026-92507}
+- RDMA/cma: Fix WARNING in res_to_rt (Kamal Heib) [RHEL-275133] {CVE-2026-90218}
+- RDMA/core: Fix potential use after free in uverbs_free_dmah() (Kamal Heib) [RHEL-275133] {CVE-2026-93267}
+- RDMA/counter: Fix num_counters leak on bind_qp failure in alloc_and_bind() (Kamal Heib) [RHEL-275133] {CVE-2026-97477}
+- RDMA/umem: Be careful about boundary conditions in ib_umem_find_best_pgsz() (Kamal Heib) [RHEL-275133] {CVE-2026-97421}
+- RDMA/core: Add rdma_restrack_begin/abort/commit_del() operations (Kamal Heib) [RHEL-275133]
+- RDMA/nldev: Fix locking when accessing mr->pd (Kamal Heib) [RHEL-275133] {CVE-2026-74334}
+- RDMA/restrack: Fix typos in the comments (Kamal Heib) [RHEL-275133]
+Resolves: RHEL-275133, RHEL-280974, RHEL-292809, RHEL-292854, RHEL-316465, RHEL-318233, RHEL-318749, RHEL-318953, RHEL-321838
+
 * Fri Dec 04 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.31.1.el9_9]
 - ovl: do not copy up a dentry that was removed (Miklos Szeredi) [RHEL-311391] {CVE-2026-99419}
 - scsi: qla2xxx: Derive physical port from real INTx pin on Hyper-V DDA guests (Laurence Oberman) [RHEL-307269]

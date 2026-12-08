@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.31.1
+%define pkgrelease 741.32.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.31.1%{?buildid}%{?dist}
+%define specrelease 741.32.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -1702,6 +1702,34 @@ Patch1800: 1800-nvmet-don-t-return-memory-contents-beyond-valid-data-when-readin
 Patch1801: 1801-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
 Patch1802: 1802-scsi-qla2xxx-derive-physical-port-from-real-intx-pin-on-hyper-v-dda-guests.patch
 Patch1803: 1803-ovl-do-not-copy-up-a-dentry-that-was-removed.patch
+
+# Backports for 5.14.0-741.32.1.el9_9
+Patch1804: 1804-rdma-restrack-fix-typos-in-the-comments.patch
+Patch1805: 1805-rdma-nldev-fix-locking-when-accessing-mr-pd.patch
+Patch1806: 1806-rdma-core-add-rdma-restrack-begin-abort-commit-del-operations.patch
+Patch1807: 1807-rdma-umem-be-careful-about-boundary-conditions-in-ib-umem-find-best-pgsz.patch
+Patch1808: 1808-rdma-counter-fix-num-counters-leak-on-bind-qp-failure-in-alloc-and-bind.patch
+Patch1809: 1809-rdma-core-fix-potential-use-after-free-in-uverbs-free-dmah.patch
+Patch1810: 1810-rdma-cma-fix-warning-in-res-to-rt.patch
+Patch1811: 1811-rdma-core-fix-potential-use-after-free-in-ib-dealloc-pd-user.patch
+Patch1812: 1812-rdma-core-fix-potential-use-after-free-in-ib-free-cq.patch
+Patch1813: 1813-rdma-core-fix-potential-use-after-free-in-counter-release.patch
+Patch1814: 1814-rdma-core-fix-potential-use-after-free-in-ib-destroy-srq-user.patch
+Patch1815: 1815-rdma-core-fix-potential-use-after-free-in-ib-destroy-cq-user.patch
+Patch1816: 1816-rdma-core-fix-use-after-free-in-ib-query-qp.patch
+Patch1817: 1817-rdma-nldev-validate-dynamic-counter-attribute-length.patch
+Patch1818: 1818-rdma-core-wait-for-rcu-callbacks-before-unloading-ib-core.patch
+Patch1819: 1819-rdma-uverbs-add-uverbs-attr-uhw-to-uverbs-method-reg-mr.patch
+Patch1820: 1820-rdma-ucma-lock-the-handler-in-ucma-set-ib-path.patch
+Patch1821: 1821-ib-mad-drop-unmatched-rmpp-responses-before-reassembly.patch
+Patch1822: 1822-rdma-core-prefer-nla-nul-string.patch
+Patch1823: 1823-rdma-core-validate-cpu-id-against-nr-cpu-ids-in-dmah-alloc.patch
+Patch1824: 1824-mm-vma-fix-expansion-of-vma-mixedmap-bit-vmas.patch
+Patch1825: 1825-mm-gup-honour-foll-pin-in-nommu-get-user-pages-locked.patch
+Patch1826: 1826-fork-let-nobody-keep-a-task-that-may-not-come-to-life.patch
+Patch1827: 1827-mm-page-vma-mapped-continue-past-nonmatching-huge-pmds.patch
+Patch1828: 1828-scsi-devinfo-add-blist-skip-io-hints-for-emc-symmetrix.patch
+Patch1829: 1829-ovl-reject-different-lower-idmaps-on-the-same-fs.patch
 
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -3248,6 +3276,34 @@ ApplyPatch 1800-nvmet-don-t-return-memory-contents-beyond-valid-data-when-readin
 ApplyPatch 1801-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
 ApplyPatch 1802-scsi-qla2xxx-derive-physical-port-from-real-intx-pin-on-hyper-v-dda-guests.patch
 ApplyPatch 1803-ovl-do-not-copy-up-a-dentry-that-was-removed.patch
+
+# Applying backports for 5.14.0-741.32.1.el9_9
+ApplyPatch 1804-rdma-restrack-fix-typos-in-the-comments.patch
+ApplyPatch 1805-rdma-nldev-fix-locking-when-accessing-mr-pd.patch
+ApplyPatch 1806-rdma-core-add-rdma-restrack-begin-abort-commit-del-operations.patch
+ApplyPatch 1807-rdma-umem-be-careful-about-boundary-conditions-in-ib-umem-find-best-pgsz.patch
+ApplyPatch 1808-rdma-counter-fix-num-counters-leak-on-bind-qp-failure-in-alloc-and-bind.patch
+ApplyPatch 1809-rdma-core-fix-potential-use-after-free-in-uverbs-free-dmah.patch
+ApplyPatch 1810-rdma-cma-fix-warning-in-res-to-rt.patch
+ApplyPatch 1811-rdma-core-fix-potential-use-after-free-in-ib-dealloc-pd-user.patch
+ApplyPatch 1812-rdma-core-fix-potential-use-after-free-in-ib-free-cq.patch
+ApplyPatch 1813-rdma-core-fix-potential-use-after-free-in-counter-release.patch
+ApplyPatch 1814-rdma-core-fix-potential-use-after-free-in-ib-destroy-srq-user.patch
+ApplyPatch 1815-rdma-core-fix-potential-use-after-free-in-ib-destroy-cq-user.patch
+ApplyPatch 1816-rdma-core-fix-use-after-free-in-ib-query-qp.patch
+ApplyPatch 1817-rdma-nldev-validate-dynamic-counter-attribute-length.patch
+ApplyPatch 1818-rdma-core-wait-for-rcu-callbacks-before-unloading-ib-core.patch
+ApplyPatch 1819-rdma-uverbs-add-uverbs-attr-uhw-to-uverbs-method-reg-mr.patch
+ApplyPatch 1820-rdma-ucma-lock-the-handler-in-ucma-set-ib-path.patch
+ApplyPatch 1821-ib-mad-drop-unmatched-rmpp-responses-before-reassembly.patch
+ApplyPatch 1822-rdma-core-prefer-nla-nul-string.patch
+ApplyPatch 1823-rdma-core-validate-cpu-id-against-nr-cpu-ids-in-dmah-alloc.patch
+ApplyPatch 1824-mm-vma-fix-expansion-of-vma-mixedmap-bit-vmas.patch
+ApplyPatch 1825-mm-gup-honour-foll-pin-in-nommu-get-user-pages-locked.patch
+ApplyPatch 1826-fork-let-nobody-keep-a-task-that-may-not-come-to-life.patch
+ApplyPatch 1827-mm-page-vma-mapped-continue-past-nonmatching-huge-pmds.patch
+ApplyPatch 1828-scsi-devinfo-add-blist-skip-io-hints-for-emc-symmetrix.patch
+ApplyPatch 1829-ovl-reject-different-lower-idmaps-on-the-same-fs.patch
 
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -5462,7 +5518,7 @@ fi
 #
 #
 %changelog
-* Tue Dec 08 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.31.1
+* Tue Dec 08 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.32.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
@@ -5522,11 +5578,39 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Tue Dec 08 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.31.1
+* Tue Dec 08 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.32.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Mon Dec 07 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.32.1.el9_9]
+- ovl: reject different lower idmaps on the same fs (CKI Backport Bot) [RHEL-321838] {CVE-2026-143050}
+- scsi: devinfo: Add BLIST_SKIP_IO_HINTS for EMC Symmetrix (Ewan D. Milne) [RHEL-280974]
+- mm/page_vma_mapped: continue past nonmatching huge PMDs (CKI Backport Bot) [RHEL-318233] {CVE-2026-99915}
+- fork: Let nobody keep a task that may not come to life (CKI Backport Bot) [RHEL-318953] {CVE-2026-139131}
+- mm/gup: honour FOLL_PIN in NOMMU __get_user_pages_locked() (CKI Backport Bot) [RHEL-318749] {CVE-2026-139657}
+- mm/vma: fix expansion of VMA_MIXEDMAP_BIT VMAs (Luiz Capitulino) [RHEL-316465]
+- RDMA/core: Validate cpu_id against nr_cpu_ids in DMAH alloc (Kamal Heib) [RHEL-275133] {CVE-2026-53187}
+- RDMA/core: Prefer NLA_NUL_STRING (Kamal Heib) [RHEL-275133] {CVE-2026-63860}
+- IB/mad: Drop unmatched RMPP responses before reassembly (Kamal Heib) [RHEL-275133] {CVE-2026-68425}
+- RDMA/ucma: Lock the handler in ucma_set_ib_path() (Kamal Heib) [RHEL-275133] {CVE-2026-89508}
+- RDMA/uverbs: Add UVERBS_ATTR_UHW to UVERBS_METHOD_REG_MR (Kamal Heib) [RHEL-275133] {CVE-2026-89506}
+- RDMA/core: Wait for RCU callbacks before unloading ib_core (Kamal Heib) [RHEL-275133] {CVE-2026-93110}
+- RDMA/nldev: validate dynamic counter attribute length (Kamal Heib) [RHEL-275133] {CVE-2026-92523}
+- RDMA/core: Fix use after free in ib_query_qp() (Kamal Heib) [RHEL-275133] {CVE-2026-92512}
+- RDMA/core: Fix potential use after free in ib_destroy_cq_user() (Kamal Heib) [RHEL-275133 RHEL-292809] {CVE-2026-92511}
+- RDMA/core: Fix potential use after free in ib_destroy_srq_user() (Kamal Heib) [RHEL-275133] {CVE-2026-92510}
+- RDMA/core: Fix potential use after free in counter_release() (Kamal Heib) [RHEL-275133] {CVE-2026-92509}
+- RDMA/core: Fix potential use after free in ib_free_cq() (Kamal Heib) [RHEL-275133 RHEL-292854] {CVE-2026-92508}
+- RDMA/core: Fix potential use after free in ib_dealloc_pd_user() (Kamal Heib) [RHEL-275133] {CVE-2026-92507}
+- RDMA/cma: Fix WARNING in res_to_rt (Kamal Heib) [RHEL-275133] {CVE-2026-90218}
+- RDMA/core: Fix potential use after free in uverbs_free_dmah() (Kamal Heib) [RHEL-275133] {CVE-2026-93267}
+- RDMA/counter: Fix num_counters leak on bind_qp failure in alloc_and_bind() (Kamal Heib) [RHEL-275133] {CVE-2026-97477}
+- RDMA/umem: Be careful about boundary conditions in ib_umem_find_best_pgsz() (Kamal Heib) [RHEL-275133] {CVE-2026-97421}
+- RDMA/core: Add rdma_restrack_begin/abort/commit_del() operations (Kamal Heib) [RHEL-275133]
+- RDMA/nldev: Fix locking when accessing mr->pd (Kamal Heib) [RHEL-275133] {CVE-2026-74334}
+- RDMA/restrack: Fix typos in the comments (Kamal Heib) [RHEL-275133]
 
 * Fri Dec 04 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.31.1.el9_9]
 - ovl: do not copy up a dentry that was removed (Miklos Szeredi) [RHEL-311391] {CVE-2026-99419}
