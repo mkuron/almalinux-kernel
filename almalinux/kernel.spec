@@ -179,13 +179,13 @@ Summary: The Linux kernel
 %define specrpmversion 6.12.0
 %define specversion 6.12.0
 %define patchversion 6.12
-%define pkgrelease 264.24.1
+%define pkgrelease 264.25.1
 %define kversion 6
 %define tarfile_release 6.12.0-264.9.1.el10_3
 # This is needed to do merge window version magic
 %define patchlevel 12
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 264.24.1%{?buildid}%{?dist}
+%define specrelease 264.25.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 6.12.0-264.9.1.el10_3
 
@@ -1751,6 +1751,124 @@ Patch1684: 1684-net-iucv-take-a-reference-on-the-socket-found-in-afiucv-hs-rcv.p
 Patch1685: 1685-powerpc-iommu-fix-the-overflow-validation-in-iommu-tce-check-ioba.patch
 Patch1686: 1686-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
 
+# Backports for 6.12.0-264.25.1.el10_3
+Patch1687: 1687-hid-wacom-fix-slab-out-of-bounds-write-in-wacom-wac-queue-insert.patch
+Patch1688: 1688-net-lan743x-fix-rx-checksum-use-after-free.patch
+Patch1689: 1689-nvmet-fix-heap-out-of-bounds-read-in-nvmet-auth-negotiate.patch
+Patch1690: 1690-nvme-add-the-dhchap-maximum-hd-ids.patch
+Patch1691: 1691-ip-orphan-prefetched-skbs-before-multicast-forwarding.patch
+Patch1692: 1692-btrfs-don-t-propagate-extent-flag-logging-to-split-extent-maps.patch
+Patch1693: 1693-rbd-reset-positive-result-codes-to-zero-in-object-map-update-path.patch
+Patch1694: 1694-bpf-sockmap-fix-sk-msg-reset-curr.patch
+Patch1695: 1695-bpf-sockmap-several-fixes-to-bpf-msg-pop-data.patch
+Patch1696: 1696-bpf-sockmap-several-fixes-to-bpf-msg-push-data.patch
+Patch1697: 1697-net-skmsg-preserve-sg-copy-across-sg-transforms.patch
+Patch1698: 1698-bpf-sockmap-fix-ring-capacity-invariant-break-in-bpf-msg-push-data.patch
+Patch1699: 1699-selftests-bpf-fix-sendpage-data-logic-in-test-sockmap.patch
+Patch1700: 1700-selftests-bpf-fix-total-bytes-in-msg-loop-rx-in-test-sockmap.patch
+Patch1701: 1701-btrfs-fix-xattr-replace-when-multiple-xattrs-are-packed-in-the-same-item.patch
+Patch1702: 1702-rdma-mlx5-fix-stack-out-of-bounds-read-in-cc-params-debugfs.patch
+Patch1703: 1703-rdma-mlx5-fix-integer-overflow-of-user-qp-buffer-size.patch
+Patch1704: 1704-ib-mlx5-properly-support-implicit-odp-rereg-mr.patch
+Patch1705: 1705-rdma-mlx5-release-the-hw-provided-uar-index-rather-than-the-sw-one.patch
+Patch1706: 1706-rdma-mlx5-fix-undefined-shift-of-user-rq-wqe-size.patch
+Patch1707: 1707-rdma-mlx5-fix-devx-subscribe-event-unwind-null-dereference.patch
+Patch1708: 1708-rdma-mlx5-fix-umr-xlt-cleanup-on-odp-populate-failure.patch
+Patch1709: 1709-ib-mlx5-fix-transport-domain-rollback-and-initialize-lb-mutex-earlier.patch
+Patch1710: 1710-rdma-mlx5-fix-memory-leak-in-get-data-direct-sysfs-path-handler.patch
+Patch1711: 1711-rdma-mlx5-fix-umr-hang-in-lag-error-state-unload.patch
+Patch1712: 1712-net-mlx5e-prevent-stale-xsk-buffer-release-on-mpwqe-refill-retry.patch
+Patch1713: 1713-net-mlx5e-prevent-stale-xsk-buffer-release-on-refill-retry.patch
+Patch1714: 1714-net-mlx5-hws-handle-destroying-table-that-has-a-miss-table.patch
+Patch1715: 1715-net-mlx5e-fix-af-xdp-tx-timestamp-teardown-null-dereference.patch
+Patch1716: 1716-net-mlx5-fix-slab-out-of-bounds-when-handling-team-device-events.patch
+Patch1717: 1717-net-mlx5e-fix-swapped-ipv6-ipsec-policy-masks.patch
+Patch1718: 1718-net-mlx5-fix-rev-entry-reference-leak-in-mlx5-tc-ct-shared-counter-get.patch
+Patch1719: 1719-net-mlx5-e-switch-prevent-mc-list-repopulation-during-vport-disable.patch
+Patch1720: 1720-net-mlx5-e-switch-fix-use-after-free-in-mlx5-eswitch-termtbl-put.patch
+Patch1721: 1721-net-mlx5e-fix-use-after-free-race-in-sample-restore-put.patch
+Patch1722: 1722-net-mlx5e-tc-check-if-flow-is-peer-before-acquiring-devcom-lock.patch
+Patch1723: 1723-net-mlx5-lag-mpesw-fix-missing-complete-on-devcom-error.patch
+Patch1724: 1724-net-mlx5e-fix-bql-reset-on-sq-re-activation.patch
+Patch1725: 1725-net-mlx5-fw-tracer-return-null-on-create-error.patch
+Patch1726: 1726-net-mlx5-hws-fix-matcher-leak-on-resize-target-setup-failure.patch
+Patch1727: 1727-net-mlx5e-macsec-fix-use-after-free-of-metadata-dst-on-rx-sc-delete.patch
+Patch1728: 1728-net-mlx5e-fix-publication-race-for-priv-channel-stats.patch
+Patch1729: 1729-net-mlx5e-fix-hv-vhca-stats-zero-sized-buffer-allocation.patch
+Patch1730: 1730-net-mlx5e-fix-hv-vhca-stats-agent-registration-race.patch
+Patch1731: 1731-net-mlx5e-use-sender-devcom-for-mpv-master-up.patch
+Patch1732: 1732-net-mlx5e-fix-eswitch-mode-block-underflow-on-ipsec-acquire-sa.patch
+Patch1733: 1733-net-mlx5e-xsk-fix-dma-and-xdp-frame-leak-on-xdp-tx-xmit-failure.patch
+Patch1734: 1734-net-mlx5e-fix-deadlocks-between-devlink-and-netdev-instance-locks.patch
+Patch1735: 1735-net-mlx5e-rx-fix-xdp-multi-buf-frag-counting-for-legacy-rq.patch
+Patch1736: 1736-net-mlx5e-rx-fix-xdp-multi-buf-frag-counting-for-striding-rq.patch
+Patch1737: 1737-net-mlx5e-fix-dma-fifo-desync-on-error-cqe-sq-recovery.patch
+Patch1738: 1738-net-mlx5-fix-crash-when-moving-to-switchdev-mode.patch
+Patch1739: 1739-net-mlx5-fix-deadlock-between-devlink-lock-and-esw-wq.patch
+Patch1740: 1740-net-mlx5e-fix-scheduling-while-atomic-in-ipsec-mac-address-query.patch
+Patch1741: 1741-net-mlx5-fix-switchdev-mode-rollback-in-case-of-failure.patch
+Patch1742: 1742-net-mlx5-lag-check-for-lag-device-before-creating-debugfs.patch
+Patch1743: 1743-net-mlx5e-prevent-concurrent-access-to-ipsec-aso-context.patch
+Patch1744: 1744-net-mlx5e-fix-race-condition-during-ipsec-esn-update.patch
+Patch1745: 1745-net-mlx5e-fix-use-after-free-in-mlx5e-tx-reporter-timeout-recover.patch
+Patch1746: 1746-ovl-set-ovl-whiteouts-before-publishing-the-upper-dir.patch
+Patch1747: 1747-ceph-clamp-the-inline-data-length-in-ceph-fill-inline-data.patch
+Patch1748: 1748-selinux-reject-a-permission-value-exceeding-the-class-permission-count.patch
+Patch1749: 1749-kvm-s390-pci-fix-handling-of-aif-enable-without-aisb.patch
+Patch1750: 1750-mm-vma-fix-expansion-of-vma-mixedmap-bit-vmas.patch
+Patch1751: 1751-mm-shmem-fix-thp-allocation-and-fallback-loop.patch
+Patch1752: 1752-mm-swapfile-really-fix-integer-overflow-in-swap-show-and-swapon.patch
+Patch1753: 1753-hwmon-w83791d-remove-fan-pwm-4-5-sysfs-group-on-remove.patch
+Patch1754: 1754-mm-page-vma-mapped-continue-past-nonmatching-huge-pmds.patch
+Patch1755: 1755-mm-gup-honour-foll-pin-in-nommu-get-user-pages-locked.patch
+Patch1756: 1756-net-smc-hold-a-reference-on-net-device-returned-by-pnet-find-base-ndev.patch
+Patch1757: 1757-fork-let-nobody-keep-a-task-that-may-not-come-to-life.patch
+Patch1758: 1758-nvmet-don-t-return-memory-contents-beyond-valid-data-when-reading-ana-log-page.patch
+Patch1759: 1759-mm-shmem-hold-off-eviction-in-shmem-writeout.patch
+Patch1760: 1760-scsi-devinfo-add-blist-skip-io-hints-for-emc-symmetrix.patch
+Patch1761: 1761-md-reject-v0-90-arrays-with-too-many-devices.patch
+Patch1762: 1762-ovl-do-not-copy-up-a-dentry-that-was-removed.patch
+Patch1763: 1763-cpufreq-cppc-set-cppc-enable-register-in-cpu-init.patch
+Patch1764: 1764-ovl-reject-different-lower-idmaps-on-the-same-fs.patch
+Patch1765: 1765-lib-assoc-array-replace-kmalloc-with-kmalloc-obj-for-non-scalar-types.patch
+Patch1766: 1766-assoc-array-move-in-place-insertion-into-a-function-of-its-own.patch
+Patch1767: 1767-assoc-array-fill-the-segment-cache-in-one-place.patch
+Patch1768: 1768-assoc-array-move-node-splitting-into-a-function-of-its-own.patch
+Patch1769: 1769-assoc-array-move-shortcut-creation-into-a-function-of-its-own.patch
+Patch1770: 1770-assoc-array-choose-between-splitting-a-node-and-a-shortcut-without-gotos.patch
+Patch1771: 1771-assoc-array-don-t-chain-a-new-shortcut-onto-an-existing-one.patch
+Patch1772: 1772-net-smc-unregister-the-connection-before-draining-the-rx-tasklet.patch
+Patch1773: 1773-net-smc-fix-lgr-lnk-lifetime-vs-diag-reader-race.patch
+Patch1774: 1774-calipso-do-not-charge-request-socket-options-to-the-listener.patch
+Patch1775: 1775-nfsd-don-t-modify-a-session-slot-when-replaying-its-cached-reply.patch
+Patch1776: 1776-nfsd-hold-cl-lock-in-client-has-openowners.patch
+Patch1777: 1777-sunrpc-copy-the-deferred-rpc-call-from-the-head-buffer.patch
+Patch1778: 1778-sunrpc-fix-oversized-gss-proxy-token-copy.patch
+Patch1779: 1779-sunrpc-fix-tcp-with-tls-transport-class-identification.patch
+Patch1780: 1780-xprtrdma-prevent-disconnect-feedback-during-endpoint-teardown.patch
+Patch1781: 1781-xprtrdma-serialize-unmap-sync-with-xprt-disconnect.patch
+Patch1782: 1782-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
+Patch1783: 1783-kvm-x86-mmu-flush-tlbs-if-child-spte-is-zapped-when-splitting-a-huge-spte.patch
+Patch1784: 1784-kvm-x86-mmu-propagate-the-return-from-kvm-zap-all-rmap-sptes-out-of-rmap-add.patch
+Patch1785: 1785-kvm-x86-disable-hypervisor-vmx-preemption-timer-if-tsc-deadline-wraps.patch
+Patch1786: 1786-kvm-x86-reset-local-apic-timer-metadata-on-reset-init-and-kvm-set-lapic.patch
+Patch1787: 1787-kvm-x86-mmu-flush-all-tlb-entries-not-a-precise-range-when-yielding.patch
+Patch1788: 1788-kvm-x86-mmu-flush-tlbs-in-kvm-unmap-gfn-range-if-the-unmap-may-block-yield.patch
+Patch1789: 1789-kvm-x86-xen-pin-kvm-mm-prior-to-borrowing-mm-when-setting-event-channel.patch
+Patch1790: 1790-kvm-fold-kvm-flush-shadow-all-into-kvm-mmu-notifier-release.patch
+Patch1791: 1791-kvm-warn-if-there-are-in-flight-memslot-updates-when-a-vm-s-process-exits.patch
+Patch1792: 1792-kvm-set-mn-active-invalidate-count-when-the-vm-s-mm-is-released.patch
+Patch1793: 1793-kvm-invalidate-all-gfn-pfn-caches-when-vm-and-or-its-process-is-dying.patch
+Patch1794: 1794-x86-fpu-bail-early-from-guest-xfd-update-if-xfd-isn-t-supported.patch
+Patch1795: 1795-x86-fpu-clear-xstate-bv-i-in-guest-xsave-state-if-guest-fpu-isn-t-in-use.patch
+Patch1796: 1796-x86-fpu-ensure-guest-fpu-is-resident-in-hardware-when-updating-actual-xfd-msr.patch
+Patch1797: 1797-kvm-vmx-ensure-pcpu-is-valid-before-sending-ipi-to-deliver-posted-irq.patch
+Patch1798: 1798-kvm-arm64-vgic-its-stop-the-vm-when-handling-movall.patch
+Patch1799: 1799-kvm-arm64-vgic-its-bound-pintid-during-ite-table-restore.patch
+Patch1800: 1800-irqchip-gic-v4-contain-vmapti-vintid-to-the-expected-boundaries.patch
+Patch1801: 1801-kvm-arm64-vgic-its-add-signal-checks-in-scan-its-table.patch
+Patch1802: 1802-kvm-arm64-vgic-linearise-ap-list-pruning-process.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -1784,7 +1902,6 @@ Patch2057: 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patc
 Patch2059: 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
 Patch2062: 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 Patch2063: 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
-Patch2067: 2067-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
 Patch2079: 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 Patch2080: 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
 
@@ -3303,6 +3420,124 @@ ApplyPatch 1684-net-iucv-take-a-reference-on-the-socket-found-in-afiucv-hs-rcv.p
 ApplyPatch 1685-powerpc-iommu-fix-the-overflow-validation-in-iommu-tce-check-ioba.patch
 ApplyPatch 1686-netfilter-nf-conntrack-avoid-truncating-ipv6-nexthdr-offset.patch
 
+# Applying backports for 6.12.0-264.25.1.el10_3
+ApplyPatch 1687-hid-wacom-fix-slab-out-of-bounds-write-in-wacom-wac-queue-insert.patch
+ApplyPatch 1688-net-lan743x-fix-rx-checksum-use-after-free.patch
+ApplyPatch 1689-nvmet-fix-heap-out-of-bounds-read-in-nvmet-auth-negotiate.patch
+ApplyPatch 1690-nvme-add-the-dhchap-maximum-hd-ids.patch
+ApplyPatch 1691-ip-orphan-prefetched-skbs-before-multicast-forwarding.patch
+ApplyPatch 1692-btrfs-don-t-propagate-extent-flag-logging-to-split-extent-maps.patch
+ApplyPatch 1693-rbd-reset-positive-result-codes-to-zero-in-object-map-update-path.patch
+ApplyPatch 1694-bpf-sockmap-fix-sk-msg-reset-curr.patch
+ApplyPatch 1695-bpf-sockmap-several-fixes-to-bpf-msg-pop-data.patch
+ApplyPatch 1696-bpf-sockmap-several-fixes-to-bpf-msg-push-data.patch
+ApplyPatch 1697-net-skmsg-preserve-sg-copy-across-sg-transforms.patch
+ApplyPatch 1698-bpf-sockmap-fix-ring-capacity-invariant-break-in-bpf-msg-push-data.patch
+ApplyPatch 1699-selftests-bpf-fix-sendpage-data-logic-in-test-sockmap.patch
+ApplyPatch 1700-selftests-bpf-fix-total-bytes-in-msg-loop-rx-in-test-sockmap.patch
+ApplyPatch 1701-btrfs-fix-xattr-replace-when-multiple-xattrs-are-packed-in-the-same-item.patch
+ApplyPatch 1702-rdma-mlx5-fix-stack-out-of-bounds-read-in-cc-params-debugfs.patch
+ApplyPatch 1703-rdma-mlx5-fix-integer-overflow-of-user-qp-buffer-size.patch
+ApplyPatch 1704-ib-mlx5-properly-support-implicit-odp-rereg-mr.patch
+ApplyPatch 1705-rdma-mlx5-release-the-hw-provided-uar-index-rather-than-the-sw-one.patch
+ApplyPatch 1706-rdma-mlx5-fix-undefined-shift-of-user-rq-wqe-size.patch
+ApplyPatch 1707-rdma-mlx5-fix-devx-subscribe-event-unwind-null-dereference.patch
+ApplyPatch 1708-rdma-mlx5-fix-umr-xlt-cleanup-on-odp-populate-failure.patch
+ApplyPatch 1709-ib-mlx5-fix-transport-domain-rollback-and-initialize-lb-mutex-earlier.patch
+ApplyPatch 1710-rdma-mlx5-fix-memory-leak-in-get-data-direct-sysfs-path-handler.patch
+ApplyPatch 1711-rdma-mlx5-fix-umr-hang-in-lag-error-state-unload.patch
+ApplyPatch 1712-net-mlx5e-prevent-stale-xsk-buffer-release-on-mpwqe-refill-retry.patch
+ApplyPatch 1713-net-mlx5e-prevent-stale-xsk-buffer-release-on-refill-retry.patch
+ApplyPatch 1714-net-mlx5-hws-handle-destroying-table-that-has-a-miss-table.patch
+ApplyPatch 1715-net-mlx5e-fix-af-xdp-tx-timestamp-teardown-null-dereference.patch
+ApplyPatch 1716-net-mlx5-fix-slab-out-of-bounds-when-handling-team-device-events.patch
+ApplyPatch 1717-net-mlx5e-fix-swapped-ipv6-ipsec-policy-masks.patch
+ApplyPatch 1718-net-mlx5-fix-rev-entry-reference-leak-in-mlx5-tc-ct-shared-counter-get.patch
+ApplyPatch 1719-net-mlx5-e-switch-prevent-mc-list-repopulation-during-vport-disable.patch
+ApplyPatch 1720-net-mlx5-e-switch-fix-use-after-free-in-mlx5-eswitch-termtbl-put.patch
+ApplyPatch 1721-net-mlx5e-fix-use-after-free-race-in-sample-restore-put.patch
+ApplyPatch 1722-net-mlx5e-tc-check-if-flow-is-peer-before-acquiring-devcom-lock.patch
+ApplyPatch 1723-net-mlx5-lag-mpesw-fix-missing-complete-on-devcom-error.patch
+ApplyPatch 1724-net-mlx5e-fix-bql-reset-on-sq-re-activation.patch
+ApplyPatch 1725-net-mlx5-fw-tracer-return-null-on-create-error.patch
+ApplyPatch 1726-net-mlx5-hws-fix-matcher-leak-on-resize-target-setup-failure.patch
+ApplyPatch 1727-net-mlx5e-macsec-fix-use-after-free-of-metadata-dst-on-rx-sc-delete.patch
+ApplyPatch 1728-net-mlx5e-fix-publication-race-for-priv-channel-stats.patch
+ApplyPatch 1729-net-mlx5e-fix-hv-vhca-stats-zero-sized-buffer-allocation.patch
+ApplyPatch 1730-net-mlx5e-fix-hv-vhca-stats-agent-registration-race.patch
+ApplyPatch 1731-net-mlx5e-use-sender-devcom-for-mpv-master-up.patch
+ApplyPatch 1732-net-mlx5e-fix-eswitch-mode-block-underflow-on-ipsec-acquire-sa.patch
+ApplyPatch 1733-net-mlx5e-xsk-fix-dma-and-xdp-frame-leak-on-xdp-tx-xmit-failure.patch
+ApplyPatch 1734-net-mlx5e-fix-deadlocks-between-devlink-and-netdev-instance-locks.patch
+ApplyPatch 1735-net-mlx5e-rx-fix-xdp-multi-buf-frag-counting-for-legacy-rq.patch
+ApplyPatch 1736-net-mlx5e-rx-fix-xdp-multi-buf-frag-counting-for-striding-rq.patch
+ApplyPatch 1737-net-mlx5e-fix-dma-fifo-desync-on-error-cqe-sq-recovery.patch
+ApplyPatch 1738-net-mlx5-fix-crash-when-moving-to-switchdev-mode.patch
+ApplyPatch 1739-net-mlx5-fix-deadlock-between-devlink-lock-and-esw-wq.patch
+ApplyPatch 1740-net-mlx5e-fix-scheduling-while-atomic-in-ipsec-mac-address-query.patch
+ApplyPatch 1741-net-mlx5-fix-switchdev-mode-rollback-in-case-of-failure.patch
+ApplyPatch 1742-net-mlx5-lag-check-for-lag-device-before-creating-debugfs.patch
+ApplyPatch 1743-net-mlx5e-prevent-concurrent-access-to-ipsec-aso-context.patch
+ApplyPatch 1744-net-mlx5e-fix-race-condition-during-ipsec-esn-update.patch
+ApplyPatch 1745-net-mlx5e-fix-use-after-free-in-mlx5e-tx-reporter-timeout-recover.patch
+ApplyPatch 1746-ovl-set-ovl-whiteouts-before-publishing-the-upper-dir.patch
+ApplyPatch 1747-ceph-clamp-the-inline-data-length-in-ceph-fill-inline-data.patch
+ApplyPatch 1748-selinux-reject-a-permission-value-exceeding-the-class-permission-count.patch
+ApplyPatch 1749-kvm-s390-pci-fix-handling-of-aif-enable-without-aisb.patch
+ApplyPatch 1750-mm-vma-fix-expansion-of-vma-mixedmap-bit-vmas.patch
+ApplyPatch 1751-mm-shmem-fix-thp-allocation-and-fallback-loop.patch
+ApplyPatch 1752-mm-swapfile-really-fix-integer-overflow-in-swap-show-and-swapon.patch
+ApplyPatch 1753-hwmon-w83791d-remove-fan-pwm-4-5-sysfs-group-on-remove.patch
+ApplyPatch 1754-mm-page-vma-mapped-continue-past-nonmatching-huge-pmds.patch
+ApplyPatch 1755-mm-gup-honour-foll-pin-in-nommu-get-user-pages-locked.patch
+ApplyPatch 1756-net-smc-hold-a-reference-on-net-device-returned-by-pnet-find-base-ndev.patch
+ApplyPatch 1757-fork-let-nobody-keep-a-task-that-may-not-come-to-life.patch
+ApplyPatch 1758-nvmet-don-t-return-memory-contents-beyond-valid-data-when-reading-ana-log-page.patch
+ApplyPatch 1759-mm-shmem-hold-off-eviction-in-shmem-writeout.patch
+ApplyPatch 1760-scsi-devinfo-add-blist-skip-io-hints-for-emc-symmetrix.patch
+ApplyPatch 1761-md-reject-v0-90-arrays-with-too-many-devices.patch
+ApplyPatch 1762-ovl-do-not-copy-up-a-dentry-that-was-removed.patch
+ApplyPatch 1763-cpufreq-cppc-set-cppc-enable-register-in-cpu-init.patch
+ApplyPatch 1764-ovl-reject-different-lower-idmaps-on-the-same-fs.patch
+ApplyPatch 1765-lib-assoc-array-replace-kmalloc-with-kmalloc-obj-for-non-scalar-types.patch
+ApplyPatch 1766-assoc-array-move-in-place-insertion-into-a-function-of-its-own.patch
+ApplyPatch 1767-assoc-array-fill-the-segment-cache-in-one-place.patch
+ApplyPatch 1768-assoc-array-move-node-splitting-into-a-function-of-its-own.patch
+ApplyPatch 1769-assoc-array-move-shortcut-creation-into-a-function-of-its-own.patch
+ApplyPatch 1770-assoc-array-choose-between-splitting-a-node-and-a-shortcut-without-gotos.patch
+ApplyPatch 1771-assoc-array-don-t-chain-a-new-shortcut-onto-an-existing-one.patch
+ApplyPatch 1772-net-smc-unregister-the-connection-before-draining-the-rx-tasklet.patch
+ApplyPatch 1773-net-smc-fix-lgr-lnk-lifetime-vs-diag-reader-race.patch
+ApplyPatch 1774-calipso-do-not-charge-request-socket-options-to-the-listener.patch
+ApplyPatch 1775-nfsd-don-t-modify-a-session-slot-when-replaying-its-cached-reply.patch
+ApplyPatch 1776-nfsd-hold-cl-lock-in-client-has-openowners.patch
+ApplyPatch 1777-sunrpc-copy-the-deferred-rpc-call-from-the-head-buffer.patch
+ApplyPatch 1778-sunrpc-fix-oversized-gss-proxy-token-copy.patch
+ApplyPatch 1779-sunrpc-fix-tcp-with-tls-transport-class-identification.patch
+ApplyPatch 1780-xprtrdma-prevent-disconnect-feedback-during-endpoint-teardown.patch
+ApplyPatch 1781-xprtrdma-serialize-unmap-sync-with-xprt-disconnect.patch
+ApplyPatch 1782-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
+ApplyPatch 1783-kvm-x86-mmu-flush-tlbs-if-child-spte-is-zapped-when-splitting-a-huge-spte.patch
+ApplyPatch 1784-kvm-x86-mmu-propagate-the-return-from-kvm-zap-all-rmap-sptes-out-of-rmap-add.patch
+ApplyPatch 1785-kvm-x86-disable-hypervisor-vmx-preemption-timer-if-tsc-deadline-wraps.patch
+ApplyPatch 1786-kvm-x86-reset-local-apic-timer-metadata-on-reset-init-and-kvm-set-lapic.patch
+ApplyPatch 1787-kvm-x86-mmu-flush-all-tlb-entries-not-a-precise-range-when-yielding.patch
+ApplyPatch 1788-kvm-x86-mmu-flush-tlbs-in-kvm-unmap-gfn-range-if-the-unmap-may-block-yield.patch
+ApplyPatch 1789-kvm-x86-xen-pin-kvm-mm-prior-to-borrowing-mm-when-setting-event-channel.patch
+ApplyPatch 1790-kvm-fold-kvm-flush-shadow-all-into-kvm-mmu-notifier-release.patch
+ApplyPatch 1791-kvm-warn-if-there-are-in-flight-memslot-updates-when-a-vm-s-process-exits.patch
+ApplyPatch 1792-kvm-set-mn-active-invalidate-count-when-the-vm-s-mm-is-released.patch
+ApplyPatch 1793-kvm-invalidate-all-gfn-pfn-caches-when-vm-and-or-its-process-is-dying.patch
+ApplyPatch 1794-x86-fpu-bail-early-from-guest-xfd-update-if-xfd-isn-t-supported.patch
+ApplyPatch 1795-x86-fpu-clear-xstate-bv-i-in-guest-xsave-state-if-guest-fpu-isn-t-in-use.patch
+ApplyPatch 1796-x86-fpu-ensure-guest-fpu-is-resident-in-hardware-when-updating-actual-xfd-msr.patch
+ApplyPatch 1797-kvm-vmx-ensure-pcpu-is-valid-before-sending-ipi-to-deliver-posted-irq.patch
+ApplyPatch 1798-kvm-arm64-vgic-its-stop-the-vm-when-handling-movall.patch
+ApplyPatch 1799-kvm-arm64-vgic-its-bound-pintid-during-ite-table-restore.patch
+ApplyPatch 1800-irqchip-gic-v4-contain-vmapti-vintid-to-the-expected-boundaries.patch
+ApplyPatch 1801-kvm-arm64-vgic-its-add-signal-checks-in-scan-its-table.patch
+ApplyPatch 1802-kvm-arm64-vgic-linearise-ap-list-pruning-process.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -3336,7 +3571,6 @@ ApplyPatch 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patc
 ApplyPatch 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
 ApplyPatch 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 ApplyPatch 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
-ApplyPatch 2067-writeback-fix-race-between-cgroup-writeback-umount-and-inode-switch-wbs.patch
 ApplyPatch 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 ApplyPatch 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
 
@@ -5959,14 +6193,14 @@ fi\
 #
 #
 %changelog
-* Sat Dec 05 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.24.1
+* Fri Dec 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.25.1
 - Debrand for AlmaLinux OS
 - Use AlmaLinux OS secure boot cert
 
-* Sat Dec 05 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.24.1
+* Fri Dec 11 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.25.1
 - Enable Btrfs support for all kernel variants
 
-* Sat Dec 05 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.24.1
+* Fri Dec 11 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.25.1
 - can: j1939: j1939_session_new(): fix skb reference counting [RHEL-162260]
   {CVE-2024-56645}
 - wifi: mt76: mt7925: fix crash in reset link replay [RHEL-237527]
@@ -6000,8 +6234,6 @@ fi\
   {CVE-2026-68338}
 - KVM: s390: pci: Reject adapter interrupt forwarding if already enabled
   [RHEL-277647] {CVE-2026-74515}
-- writeback: fix race between cgroup_writeback_umount() and inode_switch_wbs()
-  [RHEL-260509] {CVE-2026-64378}
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - ceph: pass cred pointer to ceph_mds_auth_match()
 - ceph: fix cred leak in ceph_mds_check_access() {CVE-2024-56563}
@@ -6019,6 +6251,124 @@ fi\
 - be2iscsi: bring back deprecated PCI ids
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
+
+* Tue Dec 08 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.25.1.el10_3]
+- KVM: arm64: vgic: Linearise AP list pruning process (Eric Auger) [RHEL-324939]
+- KVM: arm64: vgic-its: Add signal checks in scan_its_table() (Eric Auger) [RHEL-324939]
+- irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries (Eric Auger) [RHEL-324939]
+- KVM: arm64: vgic-its: Bound PINTID during ITE table restore (Eric Auger) [RHEL-324939]
+- KVM: arm64: vgic-its: Stop the VM when handling MOVALL (Eric Auger) [RHEL-324939]
+- KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ (Maxim Levitsky) [RHEL-323715]
+- x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR (Maxim Levitsky) [RHEL-323715]
+- x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't in-use (Maxim Levitsky) [RHEL-323715]
+- x86/fpu: Bail early from guest XFD update if XFD isn't supported (Maxim Levitsky) [RHEL-323715]
+- KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying (Maxim Levitsky) [RHEL-323715]
+- KVM: Set mn_active_invalidate_count when the VM's mm is released (Maxim Levitsky) [RHEL-323715]
+- KVM: WARN if there are in-flight memslot updates when a VM's process exits (Maxim Levitsky) [RHEL-323715]
+- KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release() (Maxim Levitsky) [RHEL-323715]
+- KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel (Maxim Levitsky) [RHEL-323715]
+- KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield (Maxim Levitsky) [RHEL-323715]
+- KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding (Maxim Levitsky) [RHEL-323715]
+- KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC (Maxim Levitsky) [RHEL-323715]
+- KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps (Maxim Levitsky) [RHEL-323715]
+- KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add() (Maxim Levitsky) [RHEL-323715]
+- KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE (Maxim Levitsky) [RHEL-323715]
+- writeback: fix race between cgroup_writeback_umount() and inode_switch_wbs() (Ian Kent) [RHEL-260539] {CVE-2026-64378}
+- xprtrdma: serialize unmap_sync with xprt_disconnect (Olga Kornievskaia) [RHEL-322257] {CVE-2026-143156}
+- xprtrdma: prevent disconnect feedback during endpoint teardown (Olga Kornievskaia) [RHEL-322257]
+- SUNRPC: Fix TCP-with-TLS transport class identification (Olga Kornievskaia) [RHEL-321525] {CVE-2026-143099}
+- SUNRPC: fix oversized GSS proxy token copy (Olga Kornievskaia) [RHEL-310987] {CVE-2026-99355}
+- SUNRPC: Copy the deferred RPC Call from the head buffer (Olga Kornievskaia) [RHEL-311306] {CVE-2026-99357}
+- nfsd: hold cl_lock in client_has_openowners() (Olga Kornievskaia) [RHEL-307625] {CVE-2026-99310}
+- nfsd: don't modify a session slot when replaying its cached reply (Olga Kornievskaia) [RHEL-311118] {CVE-2026-99366}
+- calipso: do not charge request socket options to the listener (CKI Backport Bot) [RHEL-322914] {CVE-2026-143254}
+- net/smc: fix lgr/lnk lifetime vs diag reader race (CKI Backport Bot) [RHEL-322716] {CVE-2026-143160}
+- net/smc: unregister the connection before draining the rx tasklet (CKI Backport Bot) [RHEL-322716] {CVE-2026-143160}
+- assoc_array: don't chain a new shortcut onto an existing one (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- assoc_array: choose between splitting a node and a shortcut without gotos (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- assoc_array: move shortcut creation into a function of its own (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- assoc_array: move node splitting into a function of its own (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- assoc_array: fill the segment cache in one place (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- assoc_array: move in-place insertion into a function of its own (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- lib/assoc_array: Replace kmalloc with kmalloc_obj for non-scalar types (Rafael Aquini) [RHEL-321621] {CVE-2026-99567}
+- ovl: reject different lower idmaps on the same fs (CKI Backport Bot) [RHEL-321830] {CVE-2026-143050}
+- cpufreq: CPPC: Set CPPC Enable register in cpu_init() (CKI Backport Bot) [RHEL-321603]
+- ovl: do not copy up a dentry that was removed (Miklos Szeredi) [RHEL-311369] {CVE-2026-99419}
+- md: reject v0.90 arrays with too many devices (CKI Backport Bot) [RHEL-319461] {CVE-2026-139683}
+- scsi: devinfo: Add BLIST_SKIP_IO_HINTS for EMC Symmetrix (Ewan D. Milne) [RHEL-280982]
+- mm/shmem: hold off eviction in shmem_writeout() (CKI Backport Bot) [RHEL-319282] {CVE-2026-139799}
+- nvmet: don't return memory contents beyond valid data when reading ANA log page (CKI Backport Bot) [RHEL-295326]
+- fork: Let nobody keep a task that may not come to life (CKI Backport Bot) [RHEL-318944] {CVE-2026-139131}
+- net/smc: hold a reference on net_device returned by pnet_find_base_ndev() (CKI Backport Bot) [RHEL-318753] {CVE-2026-139348}
+- mm/gup: honour FOLL_PIN in NOMMU __get_user_pages_locked() (CKI Backport Bot) [RHEL-318736] {CVE-2026-139657}
+- mm/page_vma_mapped: continue past nonmatching huge PMDs (CKI Backport Bot) [RHEL-318208] {CVE-2026-99915}
+- hwmon: (w83791d) remove fan/pwm 4-5 sysfs group on remove (CKI Backport Bot) [RHEL-315252] {CVE-2026-98197}
+- mm/swapfile: really fix integer overflow in swap_show() and swapon() (Oleksandr Natalenko) [RHEL-313271]
+- mm/shmem: fix THP allocation and fallback loop (CKI Backport Bot) [RHEL-315310]
+- mm/vma: fix expansion of VMA_MIXEDMAP_BIT VMAs (Luiz Capitulino) [RHEL-316721]
+- KVM: s390: pci: Fix handling of AIF enable without AISB (CKI Backport Bot) [RHEL-298235] {CVE-2026-68454}
+- selinux: reject a permission value exceeding the class permission count (CKI Backport Bot) [RHEL-294857] {CVE-2026-80755}
+- ceph: clamp the inline data length in ceph_fill_inline_data() (CKI Backport Bot) [RHEL-312370] {CVE-2026-99590}
+- ovl: set OVL_WHITEOUTS before publishing the upper dir (CKI Backport Bot) [RHEL-311397] {CVE-2026-99424}
+- net/mlx5e: Fix use-after-free in mlx5e_tx_reporter_timeout_recover (Kamal Heib) [RHEL-304447]
+- net/mlx5e: Fix race condition during IPSec ESN update (Kamal Heib) [RHEL-304447] {CVE-2026-23440}
+- net/mlx5e: Prevent concurrent access to IPSec ASO context (Kamal Heib) [RHEL-304447]
+- net/mlx5: lag: Check for LAG device before creating debugfs (Kamal Heib) [RHEL-304447] {CVE-2026-43013}
+- net/mlx5: Fix switchdev mode rollback in case of failure (Kamal Heib) [RHEL-304447] {CVE-2026-43012}
+- net/mlx5e: Fix "scheduling while atomic" in IPsec MAC address query (Kamal Heib) [RHEL-304447] {CVE-2026-43199}
+- net/mlx5: Fix deadlock between devlink lock and esw->wq (Kamal Heib) [RHEL-304447] {CVE-2026-43468}
+- net/mlx5: Fix crash when moving to switchdev mode (Kamal Heib) [RHEL-304447] {CVE-2026-43467}
+- net/mlx5e: Fix DMA FIFO desync on error CQE SQ recovery (Kamal Heib) [RHEL-304447] {CVE-2026-43466}
+- net/mlx5e: RX, Fix XDP multi-buf frag counting for striding RQ (Kamal Heib) [RHEL-304447] {CVE-2026-43465}
+- net/mlx5e: RX, Fix XDP multi-buf frag counting for legacy RQ (Kamal Heib) [RHEL-304447] {CVE-2026-43464}
+- net/mlx5e: Fix deadlocks between devlink and netdev instance locks (Kamal Heib) [RHEL-304447] {CVE-2026-45907}
+- net/mlx5e: xsk: Fix DMA and xdp_frame leak on XDP_TX xmit failure (Kamal Heib) [RHEL-304447] {CVE-2026-53229}
+- net/mlx5e: Fix eswitch mode block underflow on IPsec acquire SA (Kamal Heib) [RHEL-304447] {CVE-2026-64522}
+- net/mlx5e: Use sender devcom for MPV master-up (Kamal Heib) [RHEL-304447] {CVE-2026-68139}
+- net/mlx5e: Fix HV VHCA stats agent registration race (Kamal Heib) [RHEL-304447] {CVE-2026-72342}
+- net/mlx5e: Fix HV VHCA stats zero-sized buffer allocation (Kamal Heib) [RHEL-304447] {CVE-2026-72343}
+- net/mlx5e: Fix publication race for priv->channel_stats[] (Kamal Heib) [RHEL-304447] {CVE-2026-72341}
+- net/mlx5e: macsec: fix use-after-free of metadata_dst on RX SC delete (Kamal Heib) [RHEL-296719 RHEL-304447] {CVE-2026-72072}
+- net/mlx5: HWS, fix matcher leak on resize target setup failure (Kamal Heib) [RHEL-304447] {CVE-2026-72032}
+- net/mlx5: fw_tracer, return NULL on create error (Kamal Heib) [RHEL-304447] {CVE-2026-74717}
+- net/mlx5e: fix BQL reset on SQ re-activation (Kamal Heib) [RHEL-304447] {CVE-2026-74698}
+- net/mlx5: LAG, MPESW, Fix missing complete() on devcom error (Kamal Heib) [RHEL-304447] {CVE-2026-80667}
+- net/mlx5e: TC, Check if flow is PEER before acquiring devcom lock (Kamal Heib) [RHEL-304447] {CVE-2026-80739}
+- net/mlx5e: Fix use-after-free race in sample_restore_put() (Kamal Heib) [RHEL-304447] {CVE-2026-98016}
+- net/mlx5: E-Switch: fix use-after-free in mlx5_eswitch_termtbl_put (Kamal Heib) [RHEL-293633 RHEL-304447] {CVE-2026-98015}
+- net/mlx5: E-Switch, prevent mc_list repopulation during vport disable (Kamal Heib) [RHEL-304447] {CVE-2026-98014}
+- net/mlx5: Fix rev_entry reference leak in mlx5_tc_ct_shared_counter_get() (Kamal Heib) [RHEL-304447] {CVE-2026-98498}
+- net/mlx5e: fix swapped IPv6 IPsec policy masks (Kamal Heib) [RHEL-304447] {CVE-2026-98497}
+- net/mlx5: Fix slab-out-of-bounds when handling team device events (Kamal Heib) [RHEL-304447] {CVE-2026-98807}
+- net/mlx5e: Fix AF_XDP TX timestamp teardown NULL dereference (Kamal Heib) [RHEL-304447] {CVE-2026-98791}
+- net/mlx5: HWS, Handle destroying table that has a miss table (Kamal Heib) [RHEL-304447] {CVE-2026-98895}
+- net/mlx5e: Prevent stale XSK buffer release on refill retry (Kamal Heib) [RHEL-304447] {CVE-2026-99079}
+- net/mlx5e: Prevent stale XSK buffer release on MPWQE refill retry (Kamal Heib) [RHEL-304447] {CVE-2026-99078}
+- RDMA/mlx5: Fix UMR hang in LAG error state unload (Kamal Heib) [RHEL-304417] {CVE-2026-45973}
+- RDMA/mlx5: Fix memory leak in GET_DATA_DIRECT_SYSFS_PATH handler (Kamal Heib) [RHEL-304417] {CVE-2026-45922}
+- IB/mlx5: Fix transport-domain rollback and initialize lb mutex earlier (Kamal Heib) [RHEL-304417] {CVE-2026-74397}
+- RDMA/mlx5: Fix UMR XLT cleanup on ODP populate failure (Kamal Heib) [RHEL-304417] {CVE-2026-74396}
+- RDMA/mlx5: Fix devx subscribe-event unwind NULL dereference (Kamal Heib) [RHEL-304417] {CVE-2026-74395}
+- RDMA/mlx5: Fix undefined shift of user RQ WQE size (Kamal Heib) [RHEL-304417] {CVE-2026-74297}
+- RDMA/mlx5: Release the HW‑provided UAR index rather than the SW one (Kamal Heib) [RHEL-304417] {CVE-2026-74296}
+- IB/mlx5: Properly support implicit ODP rereg_mr (Kamal Heib) [RHEL-304417] {CVE-2026-80880}
+- RDMA/mlx5: Fix integer overflow of user QP buffer size (Kamal Heib) [RHEL-293753 RHEL-304417] {CVE-2026-90435}
+- RDMA/mlx5: Fix stack out-of-bounds read in cc_params debugfs (Kamal Heib) [RHEL-304417] {CVE-2026-90416}
+- btrfs: fix xattr replace when multiple xattrs are packed in the same item (CKI Backport Bot) [RHEL-304078] {CVE-2026-98959}
+- selftests/bpf: Fix total_bytes in msg_loop_rx in test_sockmap (Davide Caratti) [RHEL-259277]
+- selftests/bpf: Fix SENDPAGE data logic in test_sockmap (Davide Caratti) [RHEL-259277]
+- bpf, sockmap: Fix ring capacity invariant break in bpf_msg_push_data() (Davide Caratti) [RHEL-259277] {CVE-2026-63830}
+- net: skmsg: preserve sg.copy across SG transforms (Davide Caratti) [RHEL-259277] {CVE-2026-63830}
+- bpf, sockmap: Several fixes to bpf_msg_push_data (Davide Caratti) [RHEL-259277] {CVE-2026-63830}
+- bpf, sockmap: Several fixes to bpf_msg_pop_data (Davide Caratti) [RHEL-259277] {CVE-2026-63830}
+- bpf, sockmap: Fix sk_msg_reset_curr (Davide Caratti) [RHEL-259277] {CVE-2026-63830}
+- rbd: Reset positive result codes to zero in object map update path (CKI Backport Bot) [RHEL-242349] {CVE-2026-68131}
+- btrfs: don't propagate EXTENT_FLAG_LOGGING to split extent maps (CKI Backport Bot) [RHEL-297869] {CVE-2026-68442}
+- ip: orphan prefetched skbs before multicast forwarding (CKI Backport Bot) [RHEL-298625] {CVE-2026-89564}
+- nvme: Add the DHCHAP maximum HD IDs (CKI Backport Bot) [RHEL-293219] {CVE-2026-90230}
+- nvmet: fix heap out-of-bounds read in nvmet_auth_negotiate() (CKI Backport Bot) [RHEL-293219] {CVE-2026-90230}
+- net: lan743x: fix RX checksum use-after-free (CKI Backport Bot) [RHEL-292389] {CVE-2026-98239}
+- HID: wacom: fix slab-out-of-bounds write in wacom_wac_queue_insert (CKI Backport Bot) [RHEL-226649] {CVE-2026-64366}
 
 * Thu Dec 03 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.24.1.el10_3]
 - netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset (CKI Backport Bot) [RHEL-319341] {CVE-2026-139281}
