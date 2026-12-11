@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.33.1
+%define pkgrelease 741.34.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.33.1%{?buildid}%{?dist}
+%define specrelease 741.34.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -1762,6 +1762,134 @@ Patch1856: 1856-assoc-array-move-shortcut-creation-into-a-function-of-its-own.pa
 Patch1857: 1857-assoc-array-choose-between-splitting-a-node-and-a-shortcut-without-gotos.patch
 Patch1858: 1858-assoc-array-don-t-chain-a-new-shortcut-onto-an-existing-one.patch
 Patch1859: 1859-serial-8250-dw-unregister-8250-port-if-clk-notifier-register-fails.patch
+
+# Backports for 5.14.0-741.34.1.el9_9
+Patch1860: 1860-ipv6-prevent-in6-dev-get-from-resurrecting-inet6-dev.patch
+Patch1861: 1861-net-bcmgenet-keep-rbuf-eee-pm-disabled.patch
+Patch1862: 1862-rbd-reset-positive-result-codes-to-zero-in-object-map-update-path.patch
+Patch1863: 1863-crypto-algif-skcipher-force-synchronous-processing-on-trees-without-ctx-state.patch
+Patch1864: 1864-tracing-histograms-verify-event-call-identity-when-updating-synth-event-refcount.patch
+Patch1865: 1865-scsi-mpi3mr-fix-buffer-overflow-in-bsg-passthrough-request-copy.patch
+Patch1866: 1866-scsi-revert-scsi-target-iscsi-fix-hang-for-aborted-write-pending-commands.patch
+Patch1867: 1867-scsi-target-iscsi-fix-hanging-write-pending-commands.patch
+Patch1868: 1868-x86-fpu-ensure-shadow-stack-is-active-before-getting-registers.patch
+Patch1869: 1869-x86-fpu-fix-potential-underflow-in-xstate-calculate-size.patch
+Patch1870: 1870-tcp-fastopen-note-that-a-child-socket-was-created.patch
+Patch1871: 1871-tcp-fix-request-sock-use-after-free-during-fast-open-accept.patch
+Patch1872: 1872-hv-netvsc-stop-ppi-parsing-on-invalid-metadata.patch
+Patch1873: 1873-net-smc-unregister-the-connection-before-draining-the-rx-tasklet.patch
+Patch1874: 1874-net-smc-fix-lgr-lnk-lifetime-vs-diag-reader-race.patch
+Patch1875: 1875-net-smc-fix-link-group-ownership-in-handshake-abort.patch
+Patch1876: 1876-scsi-revert-scsi-fix-sas-user-scan-to-handle-wildcard-and-multi-channel-scans.patch
+Patch1877: 1877-scsi-smartpqi-use-shost-to-hba-in-pqi-scan-finished.patch
+Patch1878: 1878-cifs-fix-copy-offload-to-flush-destination-region.patch
+Patch1879: 1879-cifs-open-files-should-not-hold-ref-on-superblock.patch
+Patch1880: 1880-cifs-fix-busy-dentry-used-after-unmounting.patch
+Patch1881: 1881-cifs-remove-all-cifs-files-before-kill-super.patch
+Patch1882: 1882-smb-client-fix-busy-dentry-warning-on-unmount-after-dio.patch
+Patch1883: 1883-revert-cifs-remove-all-cifs-files-before-kill-super.patch
+Patch1884: 1884-smb-client-use-finish-no-open-for-non-regular-inodes.patch
+Patch1885: 1885-smb-client-clear-post-eof-pagecache-when-extending-a-file-via-truncate.patch
+Patch1886: 1886-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-zero-range.patch
+Patch1887: 1887-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-copy-range.patch
+Patch1888: 1888-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-clone-range.patch
+Patch1889: 1889-smb-client-flush-and-commit-data-before-querying-allocated-ranges.patch
+Patch1890: 1890-smb-client-flush-dirty-data-before-zeroing-a-range.patch
+Patch1891: 1891-smb-client-drain-and-invalidate-before-server-side-copy-clone.patch
+Patch1892: 1892-smb-client-only-require-read-lease-for-size-extending-zero-range.patch
+Patch1893: 1893-smb-client-only-require-read-lease-for-size-extending-preallocate.patch
+Patch1894: 1894-smb-client-fast-fail-sends-if-need-to-reconnect.patch
+Patch1895: 1895-smb-client-fix-use-after-free-in-cifs-ses-add-channel.patch
+Patch1896: 1896-smb-client-fix-use-after-free-infoleak-via-the-readdir-resume-name.patch
+Patch1897: 1897-smb-client-fix-oob-last-entry-pointer-from-unbounded-lastnameoffset.patch
+Patch1898: 1898-smb-client-fix-oob-read-of-the-resume-name-sent-in-trans2-find-next2.patch
+Patch1899: 1899-smb-client-fix-oob-read-in-the-smb-find-file-unix-name-scan.patch
+Patch1900: 1900-smb-client-reject-find-data-areas-that-run-past-the-received-response.patch
+Patch1901: 1901-smb-client-reject-short-or-out-of-range-find-response-parameters.patch
+Patch1902: 1902-smb-client-drop-the-redundant-name-bounds-in-cifs-filldir.patch
+Patch1903: 1903-smb-client-rename-mfsymlink-helpers-to-the-smb2-prefix.patch
+Patch1904: 1904-smb-client-set-lease-granted-before-revalidating-inode-in-cifs-nt-open.patch
+Patch1905: 1905-smb-client-avoid-breaking-the-file-lease-when-probing-mfsymlinks.patch
+Patch1906: 1906-smb-client-log-the-selected-security-type-on-session-setup-failure.patch
+Patch1907: 1907-smb-client-remove-commented-out-ntlmv2-support-definition.patch
+Patch1908: 1908-smb-client-remove-commented-out-i-flags-assignment.patch
+Patch1909: 1909-smb-client-remove-commented-out-cancel-requests-calls.patch
+Patch1910: 1910-smb-client-remove-commented-out-oplock-assignment.patch
+Patch1911: 1911-smb-client-remove-commented-out-write-debug-message.patch
+Patch1912: 1912-smb-client-remove-commented-out-lock-rsp-declaration.patch
+Patch1913: 1913-smb-client-remove-commented-out-qpathinfo-debug-message.patch
+Patch1914: 1914-smb-client-remove-commented-out-cifssmbwinsetperms-call.patch
+Patch1915: 1915-smb-client-remove-commented-out-time-conversion-debug-message.patch
+Patch1916: 1916-smb-client-remove-commented-out-unix-caps-assignment.patch
+Patch1917: 1917-smb-client-clean-up-cifs-buf-release.patch
+Patch1918: 1918-smb-client-remove-the-internal-cifs-version-number.patch
+Patch1919: 1919-smb-client-remove-unused-overridesecflg-from-struct-cifs-ses.patch
+Patch1920: 1920-smb-client-remove-write-only-max-rw-from-tcp-server-info.patch
+Patch1921: 1921-smb-client-remove-write-only-sec-kerberosu2u-from-tcp-server-info.patch
+Patch1922: 1922-smb-client-remove-write-only-signing-negotiated-from-tcp-server-info.patch
+Patch1923: 1923-smb-client-remove-unused-num-acl-set-stat-from-cifs-tcon.patch
+Patch1924: 1924-smb-client-size-smb2-compound-vars-qi-iov-for-the-padding-iov.patch
+Patch1925: 1925-smb-client-drop-redundant-nls-table-arg-from-smbsetinformation.patch
+Patch1926: 1926-smb-client-drop-redundant-nls-table-arg-from-cifssmbsetpathinfo.patch
+Patch1927: 1927-smb-client-drop-redundant-nls-table-arg-from-set-ea.patch
+Patch1928: 1928-smb-client-drop-redundant-nls-table-arg-from-build-avpair-blob.patch
+Patch1929: 1929-smb-client-drop-redundant-nls-table-arg-from-calc-ntlmv2-hash.patch
+Patch1930: 1930-smb-client-drop-redundant-nls-table-arg-from-setup-ntlmv2-rsp.patch
+Patch1931: 1931-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-negotiate-blob.patch
+Patch1932: 1932-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-smb3-negotiate-blob.patch
+Patch1933: 1933-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-auth-blob.patch
+Patch1934: 1934-smb-client-drop-unused-nls-table-arg-from-ascii-oslm-strings.patch
+Patch1935: 1935-smb-client-drop-redundant-nls-table-arg-from-unicode-domain-string.patch
+Patch1936: 1936-smb-client-drop-unused-nls-table-arg-from-ascii-domain-string.patch
+Patch1937: 1937-smb-client-drop-redundant-nls-table-arg-from-unicode-ssetup-strings.patch
+Patch1938: 1938-smb-client-drop-unused-nls-table-arg-from-ascii-ssetup-strings.patch
+Patch1939: 1939-smb-client-drop-redundant-nls-table-arg-from-decode-unicode-ssetup.patch
+Patch1940: 1940-smb-client-drop-unused-nls-table-arg-from-decode-ascii-ssetup.patch
+Patch1941: 1941-smb-client-drop-redundant-nls-table-arg-from-sess-setup.patch
+Patch1942: 1942-smb-client-drop-redundant-nls-table-arg-from-cifs-setup-session.patch
+Patch1943: 1943-smb-client-drop-redundant-nls-table-arg-from-tree-connect.patch
+Patch1944: 1944-smb-client-drop-redundant-nls-table-arg-from-cifsposixdelfile.patch
+Patch1945: 1945-smb-client-drop-redundant-nls-table-arg-from-cifsposixcreate.patch
+Patch1946: 1946-smb-client-drop-redundant-nls-table-arg-from-smblegacyopen.patch
+Patch1947: 1947-smb-client-drop-redundant-nls-table-arg-from-cifssmbrenameopenfile.patch
+Patch1948: 1948-smb-client-allocate-struct-sess-data-on-the-stack.patch
+Patch1949: 1949-smb-client-do-not-pass-a-null-buf-to-is-oplock-break.patch
+Patch1950: 1950-smb-client-reclaim-credits-for-decrypted-reads-with-no-matching-mid.patch
+Patch1951: 1951-smb-client-bound-posix-lock-data-area-by-response-length.patch
+Patch1952: 1952-smb-client-validate-nt-transaction-response-layout-and-offsets.patch
+Patch1953: 1953-smb-client-fix-buffer-overflow-in-smb2-tcon.patch
+Patch1954: 1954-smb-client-reject-short-session-setup-responses.patch
+Patch1955: 1955-smb-client-fix-fiemap-wild-read-on-empty-truncated-response.patch
+Patch1956: 1956-smb-client-hold-server-info-until-cifsd-exits.patch
+Patch1957: 1957-smb-client-fix-slab-out-of-bounds-write-in-id-mode-to-cifs-acl.patch
+Patch1958: 1958-smb-client-fix-early-procfs-exposure-race.patch
+Patch1959: 1959-smb-client-don-t-resurrect-an-exiting-tcon-from-cached-dir-workers.patch
+Patch1960: 1960-smb-client-validate-smb1-ea-list-bounds-before-parsing.patch
+Patch1961: 1961-smb-client-bound-invalid-ntlmssp-signature-diagnostic.patch
+Patch1962: 1962-smb-client-skip-null-channel-in-cifs-put-smb-ses.patch
+Patch1963: 1963-smb-client-fix-oob-write-when-compounding-smb2-ioctl-with-encryption.patch
+Patch1964: 1964-smb-client-validate-descriptor-headers-before-query-result-allocation.patch
+Patch1965: 1965-smb-client-compare-owner-and-group-sids-using-their-encoded-lengths.patch
+Patch1966: 1966-smb-client-fix-out-of-bounds-read-in-dfs-parse-target-referral.patch
+Patch1967: 1967-smb-client-fix-double-conversion-of-dfs-path-in-setup-dfs-ref.patch
+Patch1968: 1968-smb-client-hold-server-ref-while-queueing-reconnect-work.patch
+Patch1969: 1969-smb-client-hold-the-inode-across-cifs-oplock-break.patch
+Patch1970: 1970-smb-client-flush-deferred-handles-of-other-names-before-a-hard-link-open.patch
+Patch1971: 1971-smb-client-convert-path-consumed-to-mount-charset-units.patch
+Patch1972: 1972-smb-client-fix-negative-timestamps-being-read-from-smb.patch
+Patch1973: 1973-smb-client-fix-times-assignments-in-cifs-posix-to-fattr.patch
+Patch1974: 1974-smb-client-fail-smb2-responses-with-a-bad-signature.patch
+Patch1975: 1975-smb-client-fix-busy-dentry-and-inode-on-unmount-from-late-oplock-break.patch
+Patch1976: 1976-smb-client-fix-busy-dentry-on-unmount-from-persistent-handle-reopen.patch
+Patch1977: 1977-smb-client-convert-dfs-prefix-from-cache-charset-on-reconnect.patch
+Patch1978: 1978-smb-client-convert-dfs-target-node-name-from-cache-charset-on-mount.patch
+Patch1979: 1979-smb-client-fix-little-endian-values-in-diagnostic-messages.patch
+Patch1980: 1980-smb-client-fix-file-name-conversion-on-big-endian-systems.patch
+Patch1981: 1981-smb-client-unlock-reconnect-mutex-before-putting-session-on-terminate.patch
+Patch1982: 1982-smb-client-use-clear-and-wake-up-bit-for-the-inode-flag-bits.patch
+Patch1983: 1983-smb-client-handle-zero-dataoffset-in-cifssmbread.patch
+Patch1984: 1984-smb-client-fix-shift-of-sid-authority-0-in-sid-to-key-str.patch
+Patch1985: 1985-smb-client-don-t-let-the-mfsymlinks-probe-overwrite-an-earlier-error.patch
 
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -3368,6 +3496,134 @@ ApplyPatch 1856-assoc-array-move-shortcut-creation-into-a-function-of-its-own.pa
 ApplyPatch 1857-assoc-array-choose-between-splitting-a-node-and-a-shortcut-without-gotos.patch
 ApplyPatch 1858-assoc-array-don-t-chain-a-new-shortcut-onto-an-existing-one.patch
 ApplyPatch 1859-serial-8250-dw-unregister-8250-port-if-clk-notifier-register-fails.patch
+
+# Applying backports for 5.14.0-741.34.1.el9_9
+ApplyPatch 1860-ipv6-prevent-in6-dev-get-from-resurrecting-inet6-dev.patch
+ApplyPatch 1861-net-bcmgenet-keep-rbuf-eee-pm-disabled.patch
+ApplyPatch 1862-rbd-reset-positive-result-codes-to-zero-in-object-map-update-path.patch
+ApplyPatch 1863-crypto-algif-skcipher-force-synchronous-processing-on-trees-without-ctx-state.patch
+ApplyPatch 1864-tracing-histograms-verify-event-call-identity-when-updating-synth-event-refcount.patch
+ApplyPatch 1865-scsi-mpi3mr-fix-buffer-overflow-in-bsg-passthrough-request-copy.patch
+ApplyPatch 1866-scsi-revert-scsi-target-iscsi-fix-hang-for-aborted-write-pending-commands.patch
+ApplyPatch 1867-scsi-target-iscsi-fix-hanging-write-pending-commands.patch
+ApplyPatch 1868-x86-fpu-ensure-shadow-stack-is-active-before-getting-registers.patch
+ApplyPatch 1869-x86-fpu-fix-potential-underflow-in-xstate-calculate-size.patch
+ApplyPatch 1870-tcp-fastopen-note-that-a-child-socket-was-created.patch
+ApplyPatch 1871-tcp-fix-request-sock-use-after-free-during-fast-open-accept.patch
+ApplyPatch 1872-hv-netvsc-stop-ppi-parsing-on-invalid-metadata.patch
+ApplyPatch 1873-net-smc-unregister-the-connection-before-draining-the-rx-tasklet.patch
+ApplyPatch 1874-net-smc-fix-lgr-lnk-lifetime-vs-diag-reader-race.patch
+ApplyPatch 1875-net-smc-fix-link-group-ownership-in-handshake-abort.patch
+ApplyPatch 1876-scsi-revert-scsi-fix-sas-user-scan-to-handle-wildcard-and-multi-channel-scans.patch
+ApplyPatch 1877-scsi-smartpqi-use-shost-to-hba-in-pqi-scan-finished.patch
+ApplyPatch 1878-cifs-fix-copy-offload-to-flush-destination-region.patch
+ApplyPatch 1879-cifs-open-files-should-not-hold-ref-on-superblock.patch
+ApplyPatch 1880-cifs-fix-busy-dentry-used-after-unmounting.patch
+ApplyPatch 1881-cifs-remove-all-cifs-files-before-kill-super.patch
+ApplyPatch 1882-smb-client-fix-busy-dentry-warning-on-unmount-after-dio.patch
+ApplyPatch 1883-revert-cifs-remove-all-cifs-files-before-kill-super.patch
+ApplyPatch 1884-smb-client-use-finish-no-open-for-non-regular-inodes.patch
+ApplyPatch 1885-smb-client-clear-post-eof-pagecache-when-extending-a-file-via-truncate.patch
+ApplyPatch 1886-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-zero-range.patch
+ApplyPatch 1887-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-copy-range.patch
+ApplyPatch 1888-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-clone-range.patch
+ApplyPatch 1889-smb-client-flush-and-commit-data-before-querying-allocated-ranges.patch
+ApplyPatch 1890-smb-client-flush-dirty-data-before-zeroing-a-range.patch
+ApplyPatch 1891-smb-client-drain-and-invalidate-before-server-side-copy-clone.patch
+ApplyPatch 1892-smb-client-only-require-read-lease-for-size-extending-zero-range.patch
+ApplyPatch 1893-smb-client-only-require-read-lease-for-size-extending-preallocate.patch
+ApplyPatch 1894-smb-client-fast-fail-sends-if-need-to-reconnect.patch
+ApplyPatch 1895-smb-client-fix-use-after-free-in-cifs-ses-add-channel.patch
+ApplyPatch 1896-smb-client-fix-use-after-free-infoleak-via-the-readdir-resume-name.patch
+ApplyPatch 1897-smb-client-fix-oob-last-entry-pointer-from-unbounded-lastnameoffset.patch
+ApplyPatch 1898-smb-client-fix-oob-read-of-the-resume-name-sent-in-trans2-find-next2.patch
+ApplyPatch 1899-smb-client-fix-oob-read-in-the-smb-find-file-unix-name-scan.patch
+ApplyPatch 1900-smb-client-reject-find-data-areas-that-run-past-the-received-response.patch
+ApplyPatch 1901-smb-client-reject-short-or-out-of-range-find-response-parameters.patch
+ApplyPatch 1902-smb-client-drop-the-redundant-name-bounds-in-cifs-filldir.patch
+ApplyPatch 1903-smb-client-rename-mfsymlink-helpers-to-the-smb2-prefix.patch
+ApplyPatch 1904-smb-client-set-lease-granted-before-revalidating-inode-in-cifs-nt-open.patch
+ApplyPatch 1905-smb-client-avoid-breaking-the-file-lease-when-probing-mfsymlinks.patch
+ApplyPatch 1906-smb-client-log-the-selected-security-type-on-session-setup-failure.patch
+ApplyPatch 1907-smb-client-remove-commented-out-ntlmv2-support-definition.patch
+ApplyPatch 1908-smb-client-remove-commented-out-i-flags-assignment.patch
+ApplyPatch 1909-smb-client-remove-commented-out-cancel-requests-calls.patch
+ApplyPatch 1910-smb-client-remove-commented-out-oplock-assignment.patch
+ApplyPatch 1911-smb-client-remove-commented-out-write-debug-message.patch
+ApplyPatch 1912-smb-client-remove-commented-out-lock-rsp-declaration.patch
+ApplyPatch 1913-smb-client-remove-commented-out-qpathinfo-debug-message.patch
+ApplyPatch 1914-smb-client-remove-commented-out-cifssmbwinsetperms-call.patch
+ApplyPatch 1915-smb-client-remove-commented-out-time-conversion-debug-message.patch
+ApplyPatch 1916-smb-client-remove-commented-out-unix-caps-assignment.patch
+ApplyPatch 1917-smb-client-clean-up-cifs-buf-release.patch
+ApplyPatch 1918-smb-client-remove-the-internal-cifs-version-number.patch
+ApplyPatch 1919-smb-client-remove-unused-overridesecflg-from-struct-cifs-ses.patch
+ApplyPatch 1920-smb-client-remove-write-only-max-rw-from-tcp-server-info.patch
+ApplyPatch 1921-smb-client-remove-write-only-sec-kerberosu2u-from-tcp-server-info.patch
+ApplyPatch 1922-smb-client-remove-write-only-signing-negotiated-from-tcp-server-info.patch
+ApplyPatch 1923-smb-client-remove-unused-num-acl-set-stat-from-cifs-tcon.patch
+ApplyPatch 1924-smb-client-size-smb2-compound-vars-qi-iov-for-the-padding-iov.patch
+ApplyPatch 1925-smb-client-drop-redundant-nls-table-arg-from-smbsetinformation.patch
+ApplyPatch 1926-smb-client-drop-redundant-nls-table-arg-from-cifssmbsetpathinfo.patch
+ApplyPatch 1927-smb-client-drop-redundant-nls-table-arg-from-set-ea.patch
+ApplyPatch 1928-smb-client-drop-redundant-nls-table-arg-from-build-avpair-blob.patch
+ApplyPatch 1929-smb-client-drop-redundant-nls-table-arg-from-calc-ntlmv2-hash.patch
+ApplyPatch 1930-smb-client-drop-redundant-nls-table-arg-from-setup-ntlmv2-rsp.patch
+ApplyPatch 1931-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-negotiate-blob.patch
+ApplyPatch 1932-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-smb3-negotiate-blob.patch
+ApplyPatch 1933-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-auth-blob.patch
+ApplyPatch 1934-smb-client-drop-unused-nls-table-arg-from-ascii-oslm-strings.patch
+ApplyPatch 1935-smb-client-drop-redundant-nls-table-arg-from-unicode-domain-string.patch
+ApplyPatch 1936-smb-client-drop-unused-nls-table-arg-from-ascii-domain-string.patch
+ApplyPatch 1937-smb-client-drop-redundant-nls-table-arg-from-unicode-ssetup-strings.patch
+ApplyPatch 1938-smb-client-drop-unused-nls-table-arg-from-ascii-ssetup-strings.patch
+ApplyPatch 1939-smb-client-drop-redundant-nls-table-arg-from-decode-unicode-ssetup.patch
+ApplyPatch 1940-smb-client-drop-unused-nls-table-arg-from-decode-ascii-ssetup.patch
+ApplyPatch 1941-smb-client-drop-redundant-nls-table-arg-from-sess-setup.patch
+ApplyPatch 1942-smb-client-drop-redundant-nls-table-arg-from-cifs-setup-session.patch
+ApplyPatch 1943-smb-client-drop-redundant-nls-table-arg-from-tree-connect.patch
+ApplyPatch 1944-smb-client-drop-redundant-nls-table-arg-from-cifsposixdelfile.patch
+ApplyPatch 1945-smb-client-drop-redundant-nls-table-arg-from-cifsposixcreate.patch
+ApplyPatch 1946-smb-client-drop-redundant-nls-table-arg-from-smblegacyopen.patch
+ApplyPatch 1947-smb-client-drop-redundant-nls-table-arg-from-cifssmbrenameopenfile.patch
+ApplyPatch 1948-smb-client-allocate-struct-sess-data-on-the-stack.patch
+ApplyPatch 1949-smb-client-do-not-pass-a-null-buf-to-is-oplock-break.patch
+ApplyPatch 1950-smb-client-reclaim-credits-for-decrypted-reads-with-no-matching-mid.patch
+ApplyPatch 1951-smb-client-bound-posix-lock-data-area-by-response-length.patch
+ApplyPatch 1952-smb-client-validate-nt-transaction-response-layout-and-offsets.patch
+ApplyPatch 1953-smb-client-fix-buffer-overflow-in-smb2-tcon.patch
+ApplyPatch 1954-smb-client-reject-short-session-setup-responses.patch
+ApplyPatch 1955-smb-client-fix-fiemap-wild-read-on-empty-truncated-response.patch
+ApplyPatch 1956-smb-client-hold-server-info-until-cifsd-exits.patch
+ApplyPatch 1957-smb-client-fix-slab-out-of-bounds-write-in-id-mode-to-cifs-acl.patch
+ApplyPatch 1958-smb-client-fix-early-procfs-exposure-race.patch
+ApplyPatch 1959-smb-client-don-t-resurrect-an-exiting-tcon-from-cached-dir-workers.patch
+ApplyPatch 1960-smb-client-validate-smb1-ea-list-bounds-before-parsing.patch
+ApplyPatch 1961-smb-client-bound-invalid-ntlmssp-signature-diagnostic.patch
+ApplyPatch 1962-smb-client-skip-null-channel-in-cifs-put-smb-ses.patch
+ApplyPatch 1963-smb-client-fix-oob-write-when-compounding-smb2-ioctl-with-encryption.patch
+ApplyPatch 1964-smb-client-validate-descriptor-headers-before-query-result-allocation.patch
+ApplyPatch 1965-smb-client-compare-owner-and-group-sids-using-their-encoded-lengths.patch
+ApplyPatch 1966-smb-client-fix-out-of-bounds-read-in-dfs-parse-target-referral.patch
+ApplyPatch 1967-smb-client-fix-double-conversion-of-dfs-path-in-setup-dfs-ref.patch
+ApplyPatch 1968-smb-client-hold-server-ref-while-queueing-reconnect-work.patch
+ApplyPatch 1969-smb-client-hold-the-inode-across-cifs-oplock-break.patch
+ApplyPatch 1970-smb-client-flush-deferred-handles-of-other-names-before-a-hard-link-open.patch
+ApplyPatch 1971-smb-client-convert-path-consumed-to-mount-charset-units.patch
+ApplyPatch 1972-smb-client-fix-negative-timestamps-being-read-from-smb.patch
+ApplyPatch 1973-smb-client-fix-times-assignments-in-cifs-posix-to-fattr.patch
+ApplyPatch 1974-smb-client-fail-smb2-responses-with-a-bad-signature.patch
+ApplyPatch 1975-smb-client-fix-busy-dentry-and-inode-on-unmount-from-late-oplock-break.patch
+ApplyPatch 1976-smb-client-fix-busy-dentry-on-unmount-from-persistent-handle-reopen.patch
+ApplyPatch 1977-smb-client-convert-dfs-prefix-from-cache-charset-on-reconnect.patch
+ApplyPatch 1978-smb-client-convert-dfs-target-node-name-from-cache-charset-on-mount.patch
+ApplyPatch 1979-smb-client-fix-little-endian-values-in-diagnostic-messages.patch
+ApplyPatch 1980-smb-client-fix-file-name-conversion-on-big-endian-systems.patch
+ApplyPatch 1981-smb-client-unlock-reconnect-mutex-before-putting-session-on-terminate.patch
+ApplyPatch 1982-smb-client-use-clear-and-wake-up-bit-for-the-inode-flag-bits.patch
+ApplyPatch 1983-smb-client-handle-zero-dataoffset-in-cifssmbread.patch
+ApplyPatch 1984-smb-client-fix-shift-of-sid-authority-0-in-sid-to-key-str.patch
+ApplyPatch 1985-smb-client-don-t-let-the-mfsymlinks-probe-overwrite-an-earlier-error.patch
 
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -5582,7 +5838,7 @@ fi
 #
 #
 %changelog
-* Wed Dec 09 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.33.1
+* Fri Dec 11 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.34.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
@@ -5642,11 +5898,139 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Wed Dec 09 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.33.1
+* Fri Dec 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.34.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Wed Dec 09 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.34.1.el9_9]
+- smb: client: don't let the mfsymlinks probe overwrite an earlier error (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix shift of SID authority[0] in sid_to_key_str() (Paulo Alcantara) [RHEL-321286]
+- smb: client: handle zero DataOffset in CIFSSMBRead() (Paulo Alcantara) [RHEL-321286]
+- smb: client: use clear_and_wake_up_bit() for the inode flag bits (Paulo Alcantara) [RHEL-321286]
+- smb: client: unlock reconnect_mutex before putting session on terminate (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix file name conversion on big-endian systems (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix little-endian values in diagnostic messages (Paulo Alcantara) [RHEL-321286]
+- smb: client: convert DFS target node name from cache charset on mount (Paulo Alcantara) [RHEL-321286]
+- smb: client: convert DFS prefix from cache charset on reconnect (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix busy dentry on unmount from persistent handle reopen (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix busy dentry and inode on unmount from late oplock break (Paulo Alcantara) [RHEL-321286]
+- smb: client: fail SMB2 responses with a bad signature (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix times assignments in cifs_posix_to_fattr() (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix negative timestamps being read from smb (Paulo Alcantara) [RHEL-321286]
+- smb: client: convert path_consumed to mount charset units (Paulo Alcantara) [RHEL-321286]
+- smb: client: flush deferred handles of other names before a hard link open (Paulo Alcantara) [RHEL-321286]
+- smb: client: hold the inode across cifs_oplock_break() (Paulo Alcantara) [RHEL-321286] {CVE-2026-143041}
+- smb: client: hold server ref while queueing reconnect work (Paulo Alcantara) [RHEL-321286] {CVE-2026-143042}
+- smb: client: fix double conversion of DFS path in setup_dfs_ref() (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix out-of-bounds read in dfs_parse_target_referral() (Paulo Alcantara) [RHEL-321286] {CVE-2026-143043}
+- smb: client: compare owner and group SIDs using their encoded lengths (Paulo Alcantara) [RHEL-321286] {CVE-2026-143046}
+- smb: client: validate descriptor headers before query result allocation (Paulo Alcantara) [RHEL-321286] {CVE-2026-143035}
+- smb: client: fix OOB write when compounding SMB2_IOCTL with encryption (Paulo Alcantara) [RHEL-321286] {CVE-2026-143044}
+- smb: client: skip NULL channel in __cifs_put_smb_ses() (Paulo Alcantara) [RHEL-321286] {CVE-2026-143036}
+- smb: client: bound invalid NTLMSSP signature diagnostic (Paulo Alcantara) [RHEL-321286] {CVE-2026-143047}
+- smb: client: validate SMB1 EA list bounds before parsing (Paulo Alcantara) [RHEL-321286] {CVE-2026-99379}
+- smb: client: don't resurrect an exiting tcon from cached dir workers (Paulo Alcantara) [RHEL-321286] {CVE-2026-99386}
+- smb: client: fix early procfs exposure race (Paulo Alcantara) [RHEL-321286] {CVE-2026-99548}
+- smb: client: fix slab-out-of-bounds write in id_mode_to_cifs_acl() (Paulo Alcantara) [RHEL-321286] {CVE-2026-99292}
+- smb: client: hold server info until cifsd exits (Paulo Alcantara) [RHEL-321286] {CVE-2026-99426}
+- smb: client: fix fiemap wild read on empty truncated response (Paulo Alcantara) [RHEL-321286] {CVE-2026-99274}
+- smb: client: reject short SESSION_SETUP responses (Paulo Alcantara) [RHEL-321286] {CVE-2026-99275}
+- smb: client: fix buffer overflow in SMB2_tcon() (Paulo Alcantara) [RHEL-321286] {CVE-2026-99385}
+- smb: client: validate NT transaction response layout and offsets (Paulo Alcantara) [RHEL-321286] {CVE-2026-99380}
+- smb: client: bound POSIX lock data area by response length (Paulo Alcantara) [RHEL-321286] {CVE-2026-99387}
+- smb: client: reclaim credits for decrypted reads with no matching mid (Paulo Alcantara) [RHEL-321286] {CVE-2026-99383}
+- smb: client: do not pass a NULL buf to is_oplock_break() (Paulo Alcantara) [RHEL-321286] {CVE-2026-99549}
+- smb: client: allocate struct sess_data on the stack (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from CIFSSMBRenameOpenFile() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from SMBLegacyOpen() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from CIFSPOSIXCreate() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from CIFSPOSIXDelFile() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from ->tree_connect() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from cifs_setup_session() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from ->sess_setup() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop unused nls_table arg from decode_ascii_ssetup() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from decode_unicode_ssetup() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop unused nls_table arg from ascii_ssetup_strings() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from unicode_ssetup_strings() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop unused nls_table arg from ascii_domain_string() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from unicode_domain_string() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop unused nls_table arg from ascii_oslm_strings() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_auth_blob() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_smb3_negotiate_blob() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_negotiate_blob() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from setup_ntlmv2_rsp() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from calc_ntlmv2_hash() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from build_avpair_blob() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from ->set_EA() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from CIFSSMBSetPathInfo() (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop redundant nls_table arg from SMBSetInformation() (Paulo Alcantara) [RHEL-321286]
+- smb: client: size smb2_compound_vars.qi_iov for the padding iov (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove unused num_acl_set stat from cifs_tcon (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove write-only signing_negotiated from TCP_Server_Info (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove write-only sec_kerberosu2u from TCP_Server_Info (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove write-only max_rw from TCP_Server_Info (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove unused overrideSecFlg from struct cifs_ses (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove the internal CIFS version number (Paulo Alcantara) [RHEL-321286]
+- smb: client: clean up cifs_buf_release() (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out Unix caps assignment (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out time conversion debug message (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out CIFSSMBWinSetPerms() call (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out QPathInfo debug message (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out LOCK_RSP declaration (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out write debug message (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out oplock assignment (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out cancel_*_requests() calls (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out i_flags assignment (Paulo Alcantara) [RHEL-321286]
+- smb: client: remove commented-out ntlmv2_support definition (Paulo Alcantara) [RHEL-321286]
+- smb: client: log the selected security type on session setup failure (Paulo Alcantara) [RHEL-321286]
+- smb: client: avoid breaking the file lease when probing mfsymlinks (Paulo Alcantara) [RHEL-321286]
+- smb: client: set lease_granted before revalidating inode in cifs_nt_open() (Paulo Alcantara) [RHEL-321286]
+- smb: client: rename mfsymlink helpers to the smb2_ prefix (Paulo Alcantara) [RHEL-321286]
+- smb: client: drop the redundant name bounds in cifs_filldir() (Paulo Alcantara) [RHEL-321286]
+- smb: client: reject short or out-of-range FIND response parameters (Paulo Alcantara) [RHEL-321286] {CVE-2026-99381}
+- smb: client: reject FIND data areas that run past the received response (Paulo Alcantara) [RHEL-321286] {CVE-2026-99382}
+- smb: client: fix OOB read in the SMB_FIND_FILE_UNIX name scan (Paulo Alcantara) [RHEL-321286] {CVE-2026-142790}
+- smb: client: fix OOB read of the resume name sent in TRANS2_FIND_NEXT2 (Paulo Alcantara) [RHEL-321286] {CVE-2026-99384}
+- smb: client: fix OOB last_entry pointer from unbounded LastNameOffset (Paulo Alcantara) [RHEL-321286] {CVE-2026-99427}
+- smb: client: fix use-after-free infoleak via the readdir resume name (Paulo Alcantara) [RHEL-321286] {CVE-2026-99526}
+- smb: client: fix use-after-free in cifs_ses_add_channel() (Paulo Alcantara) [RHEL-321286] {CVE-2026-99525}
+- smb: client: fast fail sends if need to reconnect (Paulo Alcantara) [RHEL-321286]
+- smb: client: only require read lease for size-extending preallocate (Paulo Alcantara) [RHEL-321286]
+- smb: client: only require read lease for size-extending zero range (Paulo Alcantara) [RHEL-321286]
+- smb: client: drain and invalidate before server-side copy/clone (Paulo Alcantara) [RHEL-321286] {CVE-2026-98682}
+- smb: client: flush dirty data before zeroing a range (Paulo Alcantara) [RHEL-321286] {CVE-2026-98683}
+- smb: client: flush and commit data before querying allocated ranges (Paulo Alcantara) [RHEL-321286] {CVE-2026-98684}
+- smb: client: discard post-EOF pagecache when extending a file via clone range (Paulo Alcantara) [RHEL-321286] {CVE-2026-98685}
+- smb: client: discard post-EOF pagecache when extending a file via copy range (Paulo Alcantara) [RHEL-321286]
+- smb: client: discard post-EOF pagecache when extending a file via zero range (Paulo Alcantara) [RHEL-321286] {CVE-2026-98686}
+- smb: client: clear post-EOF pagecache when extending a file via truncate (Paulo Alcantara) [RHEL-321286]
+- smb: client: use finish_no_open() for non-regular inodes (Paulo Alcantara) [RHEL-321286] {CVE-2026-98451}
+- Revert "cifs: remove all cifs files before kill super" (Paulo Alcantara) [RHEL-321286]
+- smb: client: fix busy dentry warning on unmount after DIO (Paulo Alcantara) [RHEL-321286] {CVE-2026-72315}
+- cifs: remove all cifs files before kill super (Paulo Alcantara) [RHEL-321286]
+- cifs: Fix busy dentry used after unmounting (Paulo Alcantara) [RHEL-321286] {CVE-2026-64108}
+- cifs: open files should not hold ref on superblock (Paulo Alcantara) [RHEL-321286]
+- cifs: Fix copy offload to flush destination region (Paulo Alcantara) [RHEL-321286]
+- scsi: smartpqi: Use shost_to_hba() in pqi_scan_finished() (Laurence Oberman) [RHEL-324533]
+- scsi: Revert "scsi: Fix sas_user_scan() to handle wildcard and multi-channel scans" (Laurence Oberman) [RHEL-324533]
+- net/smc: fix link group ownership in handshake abort (CKI Backport Bot) [RHEL-323376] {CVE-2026-143159}
+- net/smc: fix lgr/lnk lifetime vs diag reader race (CKI Backport Bot) [RHEL-322765] {CVE-2026-143160}
+- net/smc: unregister the connection before draining the rx tasklet (CKI Backport Bot) [RHEL-322765] {CVE-2026-143160}
+- hv_netvsc: Stop PPI parsing on invalid metadata (CKI Backport Bot) [RHEL-322673] {CVE-2026-143140}
+- tcp: fix request_sock use-after-free during Fast Open accept() (CKI Backport Bot) [RHEL-322296] {CVE-2026-143150}
+- tcp: fastopen: note that a child socket was created (Sabrina Dubroca) [RHEL-322296] {CVE-2026-143150}
+- x86/fpu: Fix potential underflow in xstate_calculate_size() (David Arcari) [RHEL-321067]
+- x86/fpu: Ensure shadow stack is active before "getting" registers (David Arcari) [RHEL-321067]
+- scsi: target: iscsi: Fix hanging WRITE_PENDING commands (Laurence Oberman) [RHEL-311145]
+- scsi: Revert "scsi: target: iscsi: Fix hang for aborted WRITE_PENDING commands" (Laurence Oberman) [RHEL-311145]
+- scsi: mpi3mr: Fix buffer overflow in BSG passthrough request copy (CKI Backport Bot) [RHEL-319087] {CVE-2026-139735}
+- tracing/histograms: Verify event_call identity when updating synth_event refcount (CKI Backport Bot) [RHEL-314981] {CVE-2026-99233}
+- crypto: algif_skcipher - force synchronous processing on trees without ctx->state (Thomas Huth) [RHEL-300310] {CVE-2026-74578}
+- rbd: Reset positive result codes to zero in object map update path (CKI Backport Bot) [RHEL-242356] {CVE-2026-68131}
+- net: bcmgenet: keep RBUF EEE/PM disabled (CKI Backport Bot) [RHEL-298282] {CVE-2026-64125}
+- ipv6: prevent in6_dev_get() from resurrecting inet6_dev (CKI Backport Bot) [RHEL-301690] {CVE-2026-74630}
 
 * Tue Dec 08 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.33.1.el9_9]
 - serial: 8250_dw: unregister 8250 port if clk_notifier_register() fails (Aristeu Rozanski) [RHEL-317945] {CVE-2026-53384}
