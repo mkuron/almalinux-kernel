@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.34.1
+%define pkgrelease 741.35.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.34.1%{?buildid}%{?dist}
+%define specrelease 741.35.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -1890,6 +1890,64 @@ Patch1982: 1982-smb-client-use-clear-and-wake-up-bit-for-the-inode-flag-bits.pat
 Patch1983: 1983-smb-client-handle-zero-dataoffset-in-cifssmbread.patch
 Patch1984: 1984-smb-client-fix-shift-of-sid-authority-0-in-sid-to-key-str.patch
 Patch1985: 1985-smb-client-don-t-let-the-mfsymlinks-probe-overwrite-an-earlier-error.patch
+
+# Backports for 5.14.0-741.35.1.el9_9
+Patch3000: 3000-ext4-fix-out-of-bounds-read-in-ext4-read-inline-dir.patch
+Patch3001: 3001-media-cec-disable-delayed-work-before-freeing-an-interrupted-transmit.patch
+Patch3002: 3002-mm-truncate-look-again-if-a-folio-left-the-mapping.patch
+Patch3003: 3003-xfs-don-t-skip-the-flush-before-shifting-extents.patch
+Patch3004: 3004-xfs-flush-eof-folio-before-insert-range-size-update.patch
+Patch3005: 3005-xfs-flush-the-shifted-range-before-changing-the-file.patch
+Patch3006: 3006-xfs-don-t-change-the-block-map-under-a-dirty-folio.patch
+Patch3007: 3007-iomap-don-t-punch-delalloc-under-a-dirty-eof-block.patch
+Patch3008: 3008-xfs-test-for-reflink-after-the-dio-write-checks.patch
+Patch3009: 3009-xfs-take-the-mmaplock-in-xfs-fileattr-set.patch
+Patch3010: 3010-xfs-test-for-realtime-and-reflink-under-the-pnfs-locks.patch
+Patch3011: 3011-xfs-recheck-direct-write-alignment-after-write-checks.patch
+Patch3012: 3012-xfs-force-all-shared-extent-swap-to-use-rmap-shared-path.patch
+Patch3013: 3013-xfs-mark-the-inode-preallocated-for-pnfs-write-layouts-past-eof.patch
+Patch3014: 3014-xfs-add-a-flag-to-convert-unwritten-extents-without-allocating-blocks.patch
+Patch3015: 3015-xfs-refuse-a-pnfs-layoutcommit-of-a-range-without-blocks.patch
+Patch3016: 3016-xfs-clamp-a-pnfs-layoutcommit-extent-before-computing-its-end.patch
+Patch3017: 3017-xfs-cap-the-block-count-of-xfs-iomap-write-direct-at-one-extent.patch
+Patch3018: 3018-xfs-clamp-the-pnfs-layout-range-to-the-maximum-file-size.patch
+Patch3019: 3019-xfs-wait-for-direct-i-o-before-swapping-extents.patch
+Patch3020: 3020-xfs-break-layouts-before-swapping-extents.patch
+Patch3021: 3021-netfilter-conntrack-tcp-use-unack-timeout-for-non-closing-rst-packets.patch
+Patch3022: 3022-netfilter-conntrack-always-lower-timeout-for-non-closing-rst-packets.patch
+Patch3023: 3023-alsa-bcd2000-clear-the-urb-pointers-on-disconnect.patch
+Patch3024: 3024-alsa-bcd2000-fix-race-between-rawmidi-and-disconnect.patch
+Patch3025: 3025-net-sched-act-pedit-fix-toctou-heap-oob-write-in-tc-offload.patch
+Patch3026: 3026-scsi-libiscsi-tcp-prevent-r2t-range-check-overflow.patch
+Patch3027: 3027-tracing-take-trace-array-reference-when-opening-options-file.patch
+Patch3028: 3028-net-mana-skip-wq-object-destruction-for-uninitialized-rxq.patch
+Patch3029: 3029-net-mana-guard-tx-wq-object-destroy-with-invalid-mana-handle-check.patch
+Patch3030: 3030-net-mana-add-support-to-process-throttled-eqes.patch
+Patch3031: 3031-net-mana-preserve-kabi-when-extending-gdma-queue-for-throttle-eqes.patch
+Patch3032: 3032-nvmet-auth-take-only-auth-negotiate-for-a-negotiation.patch
+Patch3033: 3033-nvmet-auth-reject-undersized-auth-send-payloads.patch
+Patch3034: 3034-nvmet-auth-reject-incomplete-dhchap-messages.patch
+Patch3035: 3035-net-add-xmit-recursion-limit-to-tunnel-xmit-functions.patch
+Patch3036: 3036-net-increase-ip-tunnel-recursion-limit-to-5.patch
+Patch3037: 3037-net-gso-limit-recursive-ip-in-ip-segmentation.patch
+Patch3038: 3038-nsh-limit-recursion-in-nsh-gso-segment.patch
+Patch3039: 3039-dm-thin-fix-data-corruption-if-discard-races-with-regular-i-o.patch
+Patch3040: 3040-platform-x86-thinkpad-acpi-gate-dytc-profile-refresh-on-availability.patch
+Patch3041: 3041-nvmet-auth-keep-the-old-keys-if-the-new-ones-fail.patch
+Patch3042: 3042-nvmet-tcp-ask-for-the-tls-record-type-on-every-receive.patch
+Patch3043: 3043-nfsd-don-t-modify-a-session-slot-when-replaying-its-cached-reply.patch
+Patch3044: 3044-nfsd-hold-cl-lock-in-client-has-openowners.patch
+Patch3045: 3045-sunrpc-copy-the-deferred-rpc-call-from-the-head-buffer.patch
+Patch3046: 3046-sunrpc-fix-oversized-gss-proxy-token-copy.patch
+Patch3047: 3047-sunrpc-fix-tcp-with-tls-transport-class-identification.patch
+Patch3048: 3048-xprtrdma-prevent-disconnect-feedback-during-endpoint-teardown.patch
+Patch3049: 3049-xprtrdma-serialize-unmap-sync-with-xprt-disconnect.patch
+Patch3050: 3050-net-mana-validate-the-packet-length-reported-by-the-nic.patch
+Patch3051: 3051-hwmon-w83792d-fix-incorrect-struct-cast-in-show-temp1-and-store-temp1.patch
+Patch3052: 3052-mm-filemap-stop-fault-around-when-the-walk-steps-back.patch
+Patch3053: 3053-tpm-make-the-tpm-character-devices-non-seekable.patch
+Patch3054: 3054-nvmet-tcp-reject-unsolicited-h2cdata-pdus.patch
+Patch3055: 3055-bpf-free-reuseport-cbpf-prog-after-rcu-grace-period.patch
 
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -3624,6 +3682,64 @@ ApplyPatch 1982-smb-client-use-clear-and-wake-up-bit-for-the-inode-flag-bits.pat
 ApplyPatch 1983-smb-client-handle-zero-dataoffset-in-cifssmbread.patch
 ApplyPatch 1984-smb-client-fix-shift-of-sid-authority-0-in-sid-to-key-str.patch
 ApplyPatch 1985-smb-client-don-t-let-the-mfsymlinks-probe-overwrite-an-earlier-error.patch
+
+# Applying backports for 5.14.0-741.35.1.el9_9
+ApplyPatch 3000-ext4-fix-out-of-bounds-read-in-ext4-read-inline-dir.patch
+ApplyPatch 3001-media-cec-disable-delayed-work-before-freeing-an-interrupted-transmit.patch
+ApplyPatch 3002-mm-truncate-look-again-if-a-folio-left-the-mapping.patch
+ApplyPatch 3003-xfs-don-t-skip-the-flush-before-shifting-extents.patch
+ApplyPatch 3004-xfs-flush-eof-folio-before-insert-range-size-update.patch
+ApplyPatch 3005-xfs-flush-the-shifted-range-before-changing-the-file.patch
+ApplyPatch 3006-xfs-don-t-change-the-block-map-under-a-dirty-folio.patch
+ApplyPatch 3007-iomap-don-t-punch-delalloc-under-a-dirty-eof-block.patch
+ApplyPatch 3008-xfs-test-for-reflink-after-the-dio-write-checks.patch
+ApplyPatch 3009-xfs-take-the-mmaplock-in-xfs-fileattr-set.patch
+ApplyPatch 3010-xfs-test-for-realtime-and-reflink-under-the-pnfs-locks.patch
+ApplyPatch 3011-xfs-recheck-direct-write-alignment-after-write-checks.patch
+ApplyPatch 3012-xfs-force-all-shared-extent-swap-to-use-rmap-shared-path.patch
+ApplyPatch 3013-xfs-mark-the-inode-preallocated-for-pnfs-write-layouts-past-eof.patch
+ApplyPatch 3014-xfs-add-a-flag-to-convert-unwritten-extents-without-allocating-blocks.patch
+ApplyPatch 3015-xfs-refuse-a-pnfs-layoutcommit-of-a-range-without-blocks.patch
+ApplyPatch 3016-xfs-clamp-a-pnfs-layoutcommit-extent-before-computing-its-end.patch
+ApplyPatch 3017-xfs-cap-the-block-count-of-xfs-iomap-write-direct-at-one-extent.patch
+ApplyPatch 3018-xfs-clamp-the-pnfs-layout-range-to-the-maximum-file-size.patch
+ApplyPatch 3019-xfs-wait-for-direct-i-o-before-swapping-extents.patch
+ApplyPatch 3020-xfs-break-layouts-before-swapping-extents.patch
+ApplyPatch 3021-netfilter-conntrack-tcp-use-unack-timeout-for-non-closing-rst-packets.patch
+ApplyPatch 3022-netfilter-conntrack-always-lower-timeout-for-non-closing-rst-packets.patch
+ApplyPatch 3023-alsa-bcd2000-clear-the-urb-pointers-on-disconnect.patch
+ApplyPatch 3024-alsa-bcd2000-fix-race-between-rawmidi-and-disconnect.patch
+ApplyPatch 3025-net-sched-act-pedit-fix-toctou-heap-oob-write-in-tc-offload.patch
+ApplyPatch 3026-scsi-libiscsi-tcp-prevent-r2t-range-check-overflow.patch
+ApplyPatch 3027-tracing-take-trace-array-reference-when-opening-options-file.patch
+ApplyPatch 3028-net-mana-skip-wq-object-destruction-for-uninitialized-rxq.patch
+ApplyPatch 3029-net-mana-guard-tx-wq-object-destroy-with-invalid-mana-handle-check.patch
+ApplyPatch 3030-net-mana-add-support-to-process-throttled-eqes.patch
+ApplyPatch 3031-net-mana-preserve-kabi-when-extending-gdma-queue-for-throttle-eqes.patch
+ApplyPatch 3032-nvmet-auth-take-only-auth-negotiate-for-a-negotiation.patch
+ApplyPatch 3033-nvmet-auth-reject-undersized-auth-send-payloads.patch
+ApplyPatch 3034-nvmet-auth-reject-incomplete-dhchap-messages.patch
+ApplyPatch 3035-net-add-xmit-recursion-limit-to-tunnel-xmit-functions.patch
+ApplyPatch 3036-net-increase-ip-tunnel-recursion-limit-to-5.patch
+ApplyPatch 3037-net-gso-limit-recursive-ip-in-ip-segmentation.patch
+ApplyPatch 3038-nsh-limit-recursion-in-nsh-gso-segment.patch
+ApplyPatch 3039-dm-thin-fix-data-corruption-if-discard-races-with-regular-i-o.patch
+ApplyPatch 3040-platform-x86-thinkpad-acpi-gate-dytc-profile-refresh-on-availability.patch
+ApplyPatch 3041-nvmet-auth-keep-the-old-keys-if-the-new-ones-fail.patch
+ApplyPatch 3042-nvmet-tcp-ask-for-the-tls-record-type-on-every-receive.patch
+ApplyPatch 3043-nfsd-don-t-modify-a-session-slot-when-replaying-its-cached-reply.patch
+ApplyPatch 3044-nfsd-hold-cl-lock-in-client-has-openowners.patch
+ApplyPatch 3045-sunrpc-copy-the-deferred-rpc-call-from-the-head-buffer.patch
+ApplyPatch 3046-sunrpc-fix-oversized-gss-proxy-token-copy.patch
+ApplyPatch 3047-sunrpc-fix-tcp-with-tls-transport-class-identification.patch
+ApplyPatch 3048-xprtrdma-prevent-disconnect-feedback-during-endpoint-teardown.patch
+ApplyPatch 3049-xprtrdma-serialize-unmap-sync-with-xprt-disconnect.patch
+ApplyPatch 3050-net-mana-validate-the-packet-length-reported-by-the-nic.patch
+ApplyPatch 3051-hwmon-w83792d-fix-incorrect-struct-cast-in-show-temp1-and-store-temp1.patch
+ApplyPatch 3052-mm-filemap-stop-fault-around-when-the-walk-steps-back.patch
+ApplyPatch 3053-tpm-make-the-tpm-character-devices-non-seekable.patch
+ApplyPatch 3054-nvmet-tcp-reject-unsolicited-h2cdata-pdus.patch
+ApplyPatch 3055-bpf-free-reuseport-cbpf-prog-after-rcu-grace-period.patch
 
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -5838,7 +5954,7 @@ fi
 #
 #
 %changelog
-* Fri Dec 11 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.34.1
+* Sat Dec 12 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.35.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
@@ -5898,11 +6014,69 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Fri Dec 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.34.1
+* Sat Dec 12 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.35.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Thu Dec 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.35.1.el9_9]
+- bpf: Free reuseport cBPF prog after RCU grace period. (CKI Backport Bot) [RHEL-329155] {CVE-2026-52910}
+- nvmet-tcp: reject unsolicited H2CData PDUs (CKI Backport Bot) [RHEL-293873] {CVE-2026-89968}
+- tpm: Make the TPM character devices non-seekable (CKI Backport Bot) [RHEL-326705] {CVE-2026-72135}
+- mm/filemap: stop fault-around when the walk steps back (CKI Backport Bot) [RHEL-325298] {CVE-2026-143568}
+- hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1() (CKI Backport Bot) [RHEL-325050] {CVE-2026-143587}
+- net: mana: Validate the packet length reported by the NIC (Filippo Storniolo) [RHEL-297703] {CVE-2026-72065}
+- xprtrdma: serialize unmap_sync with xprt_disconnect (Olga Kornievskaia) [RHEL-322314] {CVE-2026-143156}
+- xprtrdma: prevent disconnect feedback during endpoint teardown (Olga Kornievskaia) [RHEL-322314] {CVE-2026-143156}
+- SUNRPC: Fix TCP-with-TLS transport class identification (Olga Kornievskaia) [RHEL-321543] {CVE-2026-143099}
+- SUNRPC: fix oversized GSS proxy token copy (Olga Kornievskaia) [RHEL-311046] {CVE-2026-99355}
+- SUNRPC: Copy the deferred RPC Call from the head buffer (Olga Kornievskaia) [RHEL-311329] {CVE-2026-99357}
+- nfsd: hold cl_lock in client_has_openowners() (Olga Kornievskaia) [RHEL-307656] {CVE-2026-99310}
+- nfsd: don't modify a session slot when replaying its cached reply (Olga Kornievskaia) [RHEL-311139] {CVE-2026-99366}
+- nvmet-tcp: ask for the TLS record type on every receive (CKI Backport Bot) [RHEL-322693] {CVE-2026-143287}
+- nvmet-auth: keep the old keys if the new ones fail (CKI Backport Bot) [RHEL-322189] {CVE-2026-143286}
+- platform/x86: thinkpad_acpi: gate DYTC profile refresh on availability (David Arcari) [RHEL-321072]
+- dm-thin: fix data corruption if discard races with regular I/O (CKI Backport Bot) [RHEL-321741] {CVE-2026-143010}
+- nsh: limit recursion in nsh_gso_segment() (Antoine Tenart) [RHEL-291017]
+- net: gso: limit recursive IP-in-IP segmentation (Antoine Tenart) [RHEL-291017] {CVE-2026-98853}
+- net: increase IP_TUNNEL_RECURSION_LIMIT to 5 (Antoine Tenart) [RHEL-291017]
+- net: add xmit recursion limit to tunnel xmit functions (Antoine Tenart) [RHEL-291017]
+- nvmet-auth: reject incomplete DHCHAP messages (CKI Backport Bot) [RHEL-318970] {CVE-2026-139401}
+- nvmet-auth: reject undersized AUTH_SEND payloads (CKI Backport Bot) [RHEL-318970] {CVE-2026-139401}
+- nvmet-auth: take only AUTH_Negotiate for a negotiation (CKI Backport Bot) [RHEL-318947] {CVE-2026-139155}
+- net: mana: preserve kABI when extending gdma_queue for throttle EQEs (ggoklani) [RHEL-318697] {CVE-2026-139795}
+- net: mana: Add support to process throttled EQEs (ggoklani) [RHEL-318697] {CVE-2026-139795}
+- net: mana: guard TX wq object destroy with INVALID_MANA_HANDLE check (ggoklani) [RHEL-318697] {CVE-2026-139795}
+- net: mana: Skip WQ object destruction for uninitialized RXQ (ggoklani) [RHEL-318697] {CVE-2026-139795}
+- tracing: Take trace_array reference when opening options file (Anubhav Shelat) [RHEL-293816] {CVE-2026-90013}
+- scsi: libiscsi_tcp: Prevent R2T range check overflow (CKI Backport Bot) [RHEL-318299] {CVE-2026-99935}
+- net/sched: act_pedit: fix TOCTOU heap OOB write in tc offload (CKI Backport Bot) [RHEL-315531] {CVE-2026-72338}
+- ALSA: bcd2000: Fix race between rawmidi and disconnect (CKI Backport Bot) [RHEL-294776] {CVE-2026-80971}
+- ALSA: bcd2000: clear the URB pointers on disconnect (CKI Backport Bot) [RHEL-294776] {CVE-2026-80971}
+- netfilter: conntrack: always lower timeout for non-closing RST packets (CKI Backport Bot) [RHEL-303853] {CVE-2026-99283}
+- netfilter: conntrack: tcp: use UNACK timeout for non-closing RST packets (CKI Backport Bot) [RHEL-303853] {CVE-2026-99283}
+- xfs: break layouts before swapping extents (Carlos Maiolino) [RHEL-325217] {CVE-2026-143527}
+- xfs: wait for direct I/O before swapping extents (Carlos Maiolino) [RHEL-325534] {CVE-2026-143526}
+- xfs: clamp the pNFS layout range to the maximum file size (Carlos Maiolino) [RHEL-311917] {CVE-2026-99677}
+- xfs: cap the block count of xfs_iomap_write_direct() at one extent (Carlos Maiolino) [RHEL-311917] {CVE-2026-99677}
+- xfs: clamp a pNFS LAYOUTCOMMIT extent before computing its end (Carlos Maiolino) [RHEL-311917] {CVE-2026-99677}
+- xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks (Carlos Maiolino) [RHEL-311910] {CVE-2026-99679}
+- xfs: add a flag to convert unwritten extents without allocating blocks (Carlos Maiolino) [RHEL-311917] {CVE-2026-99677}
+- xfs: mark the inode preallocated for pNFS write layouts past EOF (Carlos Maiolino) [RHEL-311917] {CVE-2026-99677}
+- xfs: force all shared extent swap to use rmap shared path (Carlos Maiolino) [RHEL-304822]
+- xfs: recheck direct write alignment after write checks (Carlos Maiolino) [RHEL-304822]
+- xfs: test for realtime and reflink under the pNFS locks (Carlos Maiolino) [RHEL-304822]
+- xfs: take the MMAPLOCK in xfs_fileattr_set() (Carlos Maiolino) [RHEL-304822]
+- xfs: test for reflink after the dio write checks (Carlos Maiolino) [RHEL-304822]
+- iomap: don't punch delalloc under a dirty EOF block (Carlos Maiolino) [RHEL-304822]
+- xfs: don't change the block map under a dirty folio (Carlos Maiolino) [RHEL-304822]
+- xfs: flush the shifted range before changing the file (Carlos Maiolino) [RHEL-304822]
+- xfs: flush eof folio before insert range size update (Carlos Maiolino) [RHEL-304822]
+- xfs: don't skip the flush before shifting extents (Carlos Maiolino) [RHEL-304822]
+- mm/truncate: look again if a folio left the mapping (Carlos Maiolino) [RHEL-304822]
+- media: cec: disable delayed work before freeing an interrupted transmit (Kate Hsuan) [RHEL-293931] {CVE-2026-89899}
+- ext4: fix out-of-bounds read in ext4_read_inline_dir() (CKI Backport Bot) [RHEL-285583] {CVE-2026-89786}
 
 * Wed Dec 09 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.34.1.el9_9]
 - smb: client: don't let the mfsymlinks probe overwrite an earlier error (Paulo Alcantara) [RHEL-321286]
