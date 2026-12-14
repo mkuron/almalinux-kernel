@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.197.1.el8_10
+%define pkgrelease 553.198.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.197.1%{?dist}
+%define specrelease 553.198.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2807,7 +2807,7 @@ fi
 #
 #
 %changelog
-* Fri Dec 11 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.197.1
+* Mon Dec 14 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.198.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2819,9 +2819,19 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Fri Dec 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.197.1
+* Mon Dec 14 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.198.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
+
+* Fri Dec 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.198.1.el8_10]
+- exec: do_close_on_exec() before taking exec_update_lock (Miklos Szeredi) [RHEL-327319]
+- cpu: hotplug: Bound hotplug states sysfs output (Rafael Aquini) [RHEL-326729] {CVE-2026-72066}
+- cpu: hotplug: Preserve per instance callback errors (Rafael Aquini) [RHEL-326729] {CVE-2026-72067}
+- tpm: Make the TPM character devices non-seekable (CKI Backport Bot) [RHEL-326698] {CVE-2026-72135}
+- crypto: rsassa-pkcs1 - reject undersized keys when verifying (Denis Aleksandrov) [RHEL-319019] {CVE-2026-142928}
+- crypto: rsassa-pkcs1 - reject undersized keys when signing (Denis Aleksandrov) [RHEL-319019] {CVE-2026-139706}
+- dlm: validate lock modes in recovery messages (Alexander Aring) [RHEL-318975] {CVE-2026-139770}
+- RDMA/vmw_pvrdma: Pin QP and SRQ rings writable to match device DMA write access (CKI Backport Bot) [RHEL-319598] {CVE-2026-139597}
 
 * Thu Dec 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.197.1.el8_10]
 - bpf: Free reuseport cBPF prog after RCU grace period. (CKI Backport Bot) [RHEL-329146] {CVE-2026-52910}
