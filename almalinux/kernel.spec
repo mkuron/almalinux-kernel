@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.198.1.el8_10
+%define pkgrelease 553.199.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.198.1%{?dist}
+%define specrelease 553.199.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2807,7 +2807,7 @@ fi
 #
 #
 %changelog
-* Mon Dec 14 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.198.1
+* Tue Dec 15 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.199.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2819,9 +2819,41 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Mon Dec 14 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.198.1
+* Tue Dec 15 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.199.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
+
+* Mon Dec 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.199.1.el8_10]
+- nvmet-tcp: advertise a 4 MiB MDTS limit (Chris Leech) [RHEL-294818]
+- nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA (Chris Leech) [RHEL-294818]
+- nvmet-tcp: bound SGL data length before allocating command buffers (CKI Backport Bot) [RHEL-294818] {CVE-2026-80789}
+- scsi: target: iscsi: Check for existing sessions only after authentication (CKI Backport Bot) [RHEL-325475] {CVE-2026-143507}
+- dm snapshot: set max_hw_discard_sectors in snapshot_io_hints (Benjamin Marzinski) [RHEL-321656] {CVE-2026-143020}
+- dm snapshot: fix discard writing into the next COW chunk (Benjamin Marzinski) [RHEL-321656] {CVE-2026-143020}
+- dm snapshot: fix discard_granularity unit in snapshot_io_hints (Benjamin Marzinski) [RHEL-321656] {CVE-2026-143020}
+- nvmet-tcp: limit the connections accepted per work run (CKI Backport Bot) [RHEL-323052] {CVE-2026-143284}
+- wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers (Jose Ignacio Tornos Martinez) [RHEL-321602 RHEL-321813] {CVE-2026-143070}
+- wifi: mac80211: drain link readers before stopping removed links (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-143068}
+- wifi: mac80211: fix use-after-free when MLO link setup is rolled back (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-143069}
+- wifi: mac80211: mesh: don't linearize SKBs unnecessarily (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-143216}
+- wifi: ath9k: delete channel-context timers on deinit (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-99452}
+- wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-139688}
+- wifi: ath11k: fix locking problem in ath11k_dp_rx_tid_del_func() (Jose Ignacio Tornos Martinez) [RHEL-318781 RHEL-321602] {CVE-2026-139739}
+- mt76: mt7921: don't assume adequate headroom for SDIO headers (Jose Ignacio Tornos Martinez) [RHEL-320707 RHEL-321602] {CVE-2023-53785}
+- nvmet: prevent double-free after metadata SGL allocation failure (CKI Backport Bot) [RHEL-319539] {CVE-2026-139159}
+- nvmet: don't clear sq->ctrl for a Connect with sqsize 0 (CKI Backport Bot) [RHEL-319492] {CVE-2026-139149}
+- libceph: Fix potential out-of-bounds access in __ceph_x_decrypt() (Ilya Dryomov) [RHEL-226256] {CVE-2026-52956}
+- ceph: fix UAF in check_new_map() on session freed during unlock (CKI Backport Bot) [RHEL-294196] {CVE-2026-89654}
+- libceph: Avoid using invalid osd indices from primary_temp (CKI Backport Bot) [RHEL-295151] {CVE-2026-80558}
+- libceph: fix multiple unsafe decodes in decode_locker() (CKI Backport Bot) [RHEL-295126] {CVE-2026-80561}
+- libceph: define and enforce CEPH_MAX_KEY_LEN (Alex Markuze) [RHEL-174764] {CVE-2026-43304}
+- ceph: fix pre-auth out-of-bounds read on snaptrace in ceph_handle_caps() (Alex Markuze) [RHEL-263824] {CVE-2026-68160}
+- ceph: bound copied dentry name length in NFS export get_name (Alex Markuze) [RHEL-264079] {CVE-2026-89652}
+- ceph: only d_add() negative dentries when they are unhashed (Alex Markuze) [RHEL-227189] {CVE-2026-46052}
+- rbd: Reset positive result codes to zero in object map update path (CKI Backport Bot) [RHEL-242358] {CVE-2026-68131}
+- libceph: Fix potential null-ptr-deref in decode_choose_args() (CKI Backport Bot) [RHEL-227869] {CVE-2026-52957}
+- s390/barrier: Fix BPF compilation by using generic implementation (Jan Polensky) [RHEL-174819]
+- s390/barrier: Make array_index_mask_nospec() __always_inline (Jan Polensky) [RHEL-174819]
 
 * Fri Dec 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.198.1.el8_10]
 - exec: do_close_on_exec() before taking exec_update_lock (Miklos Szeredi) [RHEL-327319]
