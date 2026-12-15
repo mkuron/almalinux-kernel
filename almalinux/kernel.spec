@@ -179,13 +179,13 @@ Summary: The Linux kernel
 %define specrpmversion 6.12.0
 %define specversion 6.12.0
 %define patchversion 6.12
-%define pkgrelease 264.25.1
+%define pkgrelease 264.27.1
 %define kversion 6
 %define tarfile_release 6.12.0-264.9.1.el10_3
 # This is needed to do merge window version magic
 %define patchlevel 12
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 264.25.1%{?buildid}%{?dist}
+%define specrelease 264.27.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 6.12.0-264.9.1.el10_3
 
@@ -1869,6 +1869,491 @@ Patch1800: 1800-irqchip-gic-v4-contain-vmapti-vintid-to-the-expected-boundaries.
 Patch1801: 1801-kvm-arm64-vgic-its-add-signal-checks-in-scan-its-table.patch
 Patch1802: 1802-kvm-arm64-vgic-linearise-ap-list-pruning-process.patch
 
+# Backports for 6.12.0-264.27.1.el10_3
+Patch3000: 3000-i915-vma-use-kfree-rcu-to-make-sure-vma-are-freed-after-a-rcu-grace-period.patch
+Patch3001: 3001-ext4-fix-out-of-bounds-read-in-ext4-read-inline-dir.patch
+Patch3002: 3002-l2tp-pppol2tp-hold-reference-to-session-in-pppol2tp-ioctl.patch
+Patch3003: 3003-ipv6-prevent-in6-dev-get-from-resurrecting-inet6-dev.patch
+Patch3004: 3004-net-bcmgenet-keep-rbuf-eee-pm-disabled.patch
+Patch3005: 3005-crypto-algif-skcipher-force-synchronous-processing.patch
+Patch3006: 3006-alsa-bcd2000-clear-the-urb-pointers-on-disconnect.patch
+Patch3007: 3007-alsa-bcd2000-fix-race-between-rawmidi-and-disconnect.patch
+Patch3008: 3008-ip6-tunnel-use-skb-cow-head-in-ip6-tnl-xmit.patch
+Patch3009: 3009-net-ip6-tunnel-require-cap-net-admin-in-the-device-netns-for-changelink.patch
+Patch3010: 3010-ip6-vti-set-netns-immutable-on-the-fallback-device.patch
+Patch3011: 3011-ip6-vti-fix-incorrect-tunnel-matching-in-vti6-tnl-lookup.patch
+Patch3012: 3012-net-ip6-vti-require-cap-net-admin-in-the-device-netns-for-changelink.patch
+Patch3013: 3013-tracing-histograms-verify-event-call-identity-when-updating-synth-event-refcount.patch
+Patch3014: 3014-posix-cpu-timers-prevent-freeing-a-timer-which-is-queued-on-the-expiry-list.patch
+Patch3015: 3015-s390-vfio-ap-fix-stale-pqap-hook-pointer-on-error-in-vfio-ap-mdev-set-kvm.patch
+Patch3016: 3016-media-v4l2-ctrls-validate-av1-tile-counts.patch
+Patch3017: 3017-erofs-skip-sufficiently-large-global-buffers-when-resizing.patch
+Patch3018: 3018-net-sched-act-pedit-fix-toctou-heap-oob-write-in-tc-offload.patch
+Patch3019: 3019-mm-memory-constrain-generic-access-phys-to-page-boundary.patch
+Patch3020: 3020-scsi-libiscsi-tcp-prevent-r2t-range-check-overflow.patch
+Patch3021: 3021-net-mana-skip-wq-object-destruction-for-uninitialized-rxq.patch
+Patch3022: 3022-net-mana-guard-tx-wq-object-destroy-with-invalid-mana-handle-check.patch
+Patch3023: 3023-net-mana-add-support-to-process-throttled-eqes.patch
+Patch3024: 3024-net-mana-preserve-kabi-when-extending-gdma-queue-for-throttle-eqes.patch
+Patch3025: 3025-netfilter-nft-set-rbtree-narrow-down-range-completion-to-anonymous-sets.patch
+Patch3026: 3026-nvmet-auth-take-only-auth-negotiate-for-a-negotiation.patch
+Patch3027: 3027-nvmet-auth-reject-undersized-auth-send-payloads.patch
+Patch3028: 3028-nvmet-auth-reject-incomplete-dhchap-messages.patch
+Patch3029: 3029-net-mana-validate-the-packet-length-reported-by-the-nic.patch
+Patch3030: 3030-scsi-mpi3mr-fix-buffer-overflow-in-bsg-passthrough-request-copy.patch
+Patch3031: 3031-nvmet-don-t-clear-sq-ctrl-for-a-connect-with-sqsize-0.patch
+Patch3032: 3032-tracing-take-trace-array-reference-when-opening-options-file.patch
+Patch3033: 3033-net-add-xmit-recursion-limit-to-tunnel-xmit-functions.patch
+Patch3034: 3034-net-increase-ip-tunnel-recursion-limit-to-5.patch
+Patch3035: 3035-net-gso-limit-recursive-ip-in-ip-segmentation.patch
+Patch3036: 3036-nsh-limit-recursion-in-nsh-gso-segment.patch
+Patch3037: 3037-mm-limit-the-scope-of-vma-start-read.patch
+Patch3038: 3038-mm-change-vma-start-read-to-drop-rcu-lock-on-failure.patch
+Patch3039: 3039-mm-mmap-lock-reset-maple-state-on-lock-vma-under-rcu-retry.patch
+Patch3040: 3040-mm-vma-avoid-spurious-write-locks-when-mm-mm-lock-seq-overflows.patch
+Patch3041: 3041-dm-thin-fix-data-corruption-if-discard-races-with-regular-i-o.patch
+Patch3042: 3042-nvmet-auth-keep-the-old-keys-if-the-new-ones-fail.patch
+Patch3043: 3043-tcp-fastopen-note-that-a-child-socket-was-created.patch
+Patch3044: 3044-tcp-fix-request-sock-use-after-free-during-fast-open-accept.patch
+Patch3045: 3045-hv-netvsc-stop-ppi-parsing-on-invalid-metadata.patch
+Patch3046: 3046-nvmet-tcp-ask-for-the-tls-record-type-on-every-receive.patch
+Patch3047: 3047-net-smc-fix-link-group-ownership-in-handshake-abort.patch
+Patch3048: 3048-fs-add-uoff-t-cifs.patch
+Patch3049: 3049-documentation-rxrpc-demote-three-sections.patch
+Patch3050: 3050-afs-add-support-for-rename-noreplace-and-rename-exchange.patch
+Patch3051: 3051-rxrpc-fix-data-race-warning-and-potential-load-store-tearing.patch
+Patch3052: 3052-rxrpc-afs-fix-missing-error-pointer-check-after-rxrpc-kernel-lookup-peer.patch
+Patch3053: 3053-rxrpc-fix-key-quota-calculation-for-multitoken-keys.patch
+Patch3054: 3054-rxrpc-fix-key-parsing-memleak.patch
+Patch3055: 3055-rxrpc-fix-anonymous-key-handling.patch
+Patch3056: 3056-rxrpc-fix-call-removal-to-use-rcu-safe-deletion.patch
+Patch3057: 3057-rxrpc-fix-use-of-wrong-skb-when-comparing-queued-resp-challenge-serial.patch
+Patch3058: 3058-rxrpc-fix-rack-timer-warning-to-report-unexpected-mode.patch
+Patch3059: 3059-rxrpc-fix-key-reference-count-leak-from-call-key.patch
+Patch3060: 3060-rxrpc-fix-to-request-an-ack-if-window-is-limited.patch
+Patch3061: 3061-rxrpc-only-put-the-call-ref-if-one-was-acquired.patch
+Patch3062: 3062-rxrpc-reject-undecryptable-rxkad-response-tickets.patch
+Patch3063: 3063-rxrpc-fix-reference-count-leak-in-rxrpc-server-keyring.patch
+Patch3064: 3064-rxrpc-fix-key-keyring-checks-in-setsockopt-rxrpc-security-key-keyring.patch
+Patch3065: 3065-rxrpc-proc-size-address-buffers-for-pispc-output.patch
+Patch3066: 3066-lib-scatterlist-fix-length-calculations-in-extract-kvec-to-sg.patch
+Patch3067: 3067-lib-scatterlist-fix-temp-buffer-in-extract-user-to-sg.patch
+Patch3068: 3068-rxrpc-fix-missing-validation-of-ticket-length-in-non-xdr-key-preparsing.patch
+Patch3069: 3069-rxrpc-fix-re-decryption-of-response-packets.patch
+Patch3070: 3070-rxrpc-fix-error-handling-in-rxgk-extract-token.patch
+Patch3071: 3071-afs-fix-the-locking-used-by-afs-get-link.patch
+Patch3072: 3072-net-rxrpc-add-local-fcrypt-pcbc-implementation.patch
+Patch3073: 3073-net-rxrpc-use-local-fcrypt-pcbc-implementation.patch
+Patch3074: 3074-net-rxrpc-reimplement-des-pcbc-using-des-library.patch
+Patch3075: 3075-rxrpc-don-t-move-a-peeked-oob-message-onto-the-pending-queue.patch
+Patch3076: 3076-rxrpc-fix-uaf-in-rxgk-issue-challenge.patch
+Patch3077: 3077-afs-fix-netns-teardown-to-cancel-the-preallocation-charger.patch
+Patch3078: 3078-rxrpc-serialize-kernel-accept-preallocation-with-socket-teardown.patch
+Patch3079: 3079-rxrpc-fix-ackall-packet-handling.patch
+Patch3080: 3080-rxrpc-fix-leak-of-connection-from-oob-challenge.patch
+Patch3081: 3081-rxrpc-fix-double-unlock-in-rxrpc-recvmsg.patch
+Patch3082: 3082-afs-fix-further-netns-teardown-to-cancel-the-preallocation-charger.patch
+Patch3083: 3083-afs-fix-uncancelled-rxrpc-oob-message-handler.patch
+Patch3084: 3084-rxrpc-fix-the-reception-of-a-reply-packet-before-data-transmission.patch
+Patch3085: 3085-rxrpc-fix-oob-challenge-leak-in-cleanup-after-notification-failure.patch
+Patch3086: 3086-rxrpc-fix-potential-infinite-loop-in-rxrpc-recvmsg.patch
+Patch3087: 3087-rxrpc-fix-socket-notification-race.patch
+Patch3088: 3088-rxrpc-fix-leak-of-released-call-in-recvmsg-msg-peek.patch
+Patch3089: 3089-rxrpc-fix-rxrpc-rotate-tx-rotate-to-check-there-s-something-to-rotate.patch
+Patch3090: 3090-ksmbd-doc-update-feature-support-status-for-durable-handles-and-compression.patch
+Patch3091: 3091-afs-handle-cb-initcallbackstate3-requests-without-a-server-record.patch
+Patch3092: 3092-afs-fix-error-code-in-afs-extract-vl-addrs.patch
+Patch3093: 3093-afs-fix-null-pointer-dereference-in-afs-get-tree.patch
+Patch3094: 3094-afs-fix-double-netfs-initialisation-in-afs-root-iget.patch
+Patch3095: 3095-afs-remove-setting-of-as-release-always-for-symlinks-and-mountpoints.patch
+Patch3096: 3096-afs-fix-directory-inode-initialisation-order.patch
+Patch3097: 3097-afs-use-kvfree-to-free-memory-allocated-by-kvcalloc.patch
+Patch3098: 3098-afs-remove-erroneous-seq-1-in-volume-lookup-loop.patch
+Patch3099: 3099-afs-check-for-duplicate-servers-in-vl-server-list.patch
+Patch3100: 3100-afs-fix-misplaced-inc-of-net-cells-outstanding.patch
+Patch3101: 3101-afs-fix-reinitialisation-of-the-inode-in-particular-lock-work.patch
+Patch3102: 3102-afs-fix-callback-service-message-parsers-to-pass-through-eagain.patch
+Patch3103: 3103-afs-fix-missing-null-pointer-check-in-afs-break-some-callbacks.patch
+Patch3104: 3104-afs-fix-leak-of-ungot-volume.patch
+Patch3105: 3105-afs-fix-vllist-leak.patch
+Patch3106: 3106-afs-fix-lack-of-locking-around-modifications-of-net-cells-dyn-ino.patch
+Patch3107: 3107-afs-fix-premature-cell-exposure-through-afs.patch
+Patch3108: 3108-afs-fix-the-volume-afs-volume-rm-tree-is-set-on.patch
+Patch3109: 3109-afs-fix-unchecked-length-string-display-in-debug-statement.patch
+Patch3110: 3110-cachefiles-fix-file-burial-to-take-lock-when-unsetting-s-kernel-file.patch
+Patch3111: 3111-smb-client-use-export-symbol-if-kunit-to-export-symbols.patch
+Patch3112: 3112-smb-client-use-export-symbol-if-kunit-to-export-symbols-in-smb2.patch
+Patch3113: 3113-rxrpc-fix-io-thread-race-in-rxrpc-wake-up-io-thread.patch
+Patch3114: 3114-afs-fix-afs-edit-dir-remove-to-get-not-find-block-0.patch
+Patch3115: 3115-afs-fix-afs-fs-fetch-data-to-set-call-async.patch
+Patch3116: 3116-afs-fix-afs-fs-fetch-data-to-subtract-transferred-from-len.patch
+Patch3117: 3117-afs-fix-uaf-when-sending-a-message.patch
+Patch3118: 3118-smb-compress-reject-pattern-v1-when-not-negotiated.patch
+Patch3119: 3119-cachefiles-netfs-sunset-ondemand-mode.patch
+Patch3120: 3120-crypto-krb5-use-kfree-sensitive-for-derived-key-buffers.patch
+Patch3121: 3121-smb-smbdirect-free-completion-queues-with-ib-free-cq.patch
+Patch3122: 3122-smb-smbdirect-avoid-recursive-listen-lock-during-cleanup.patch
+Patch3123: 3123-smb-smbdirect-release-pending-child-sockets-outside-the-handler-lock.patch
+Patch3124: 3124-smb-client-fix-request-buffer-leak-in-smb2-new-read-req.patch
+Patch3125: 3125-smb-client-set-replay-flag-on-the-read-send-error-retry-path.patch
+Patch3126: 3126-smb-client-harden-dfs-cache-against-invalid-target-hints.patch
+Patch3127: 3127-smb-client-clear-ce-tgthint-in-free-tgts.patch
+Patch3128: 3128-cifs-use-cifs-invalidate-cache-in-cifs-do-truncate-for-o-trunc.patch
+Patch3129: 3129-cifs-add-cifs-resize-file-locked-to-guard-fscache-resize-cookie-under-i-rwsem.patch
+Patch3130: 3130-cifs-remove-redundant-size-update-block-in-cifs-remap-file-range.patch
+Patch3131: 3131-cifs-remove-dead-size-update-blocks-in-cifs-setattr-unix-nounix.patch
+Patch3132: 3132-smb-client-fix-nlink-of-an-overwritten-open-file.patch
+Patch3133: 3133-cifs-fix-clearing-stats-for-fastest-execution-of-each-smb2-command.patch
+Patch3134: 3134-smb-client-mark-missing-nlink-values-as-unknown.patch
+Patch3135: 3135-smb-client-preserve-open-info-type-across-compound-queries.patch
+Patch3136: 3136-smb-client-decode-reparse-metadata-using-its-payload-type.patch
+Patch3137: 3137-smb-client-fix-uaf-and-buffer-leak-in-cifs-check-trans2-for-malformed-secondary-.patch
+Patch3138: 3138-smb-client-simplify-build-path-from-dentry-optional-prefix.patch
+Patch3139: 3139-smb-client-fix-align-overflow-in-symlink-data-error-context-loop.patch
+Patch3140: 3140-smb-client-fix-use-before-check-of-reparsedatalength-in-reparse-buf-ptr.patch
+Patch3141: 3141-revert-cifs-remove-all-cifs-files-before-kill-super.patch
+Patch3142: 3142-smb-client-clear-sensitive-stack-data-in-smb2transport-c.patch
+Patch3143: 3143-smb-client-clear-sensitive-stack-and-heap-data-in-smb2ops-c.patch
+Patch3144: 3144-smb-client-clear-sensitive-stack-data-in-cifsencrypt-c.patch
+Patch3145: 3145-smb-client-clear-sensitive-stack-data-in-smb1encrypt-c.patch
+Patch3146: 3146-smb-client-avoid-leaking-sensitive-data-to-the-heap-in-connect-c.patch
+Patch3147: 3147-cifs-clear-tcon-after-cifsfileinfo-put-in-cifs-file-set-size.patch
+Patch3148: 3148-smb-client-restore-the-data-offset-bound-in-is-valid-oplock-break.patch
+Patch3149: 3149-smb-client-remove-redundant-null-check-before-kfree.patch
+Patch3150: 3150-smb-client-fix-copy-paste-error-in-wsl-ea-length-accounting-for-lxdev.patch
+Patch3151: 3151-cifs-call-pagecache-isize-extended-in-cifs-setsize-when-extending.patch
+Patch3152: 3152-cifs-fix-loff-t-underflow-in-cifs-remap-file-range-when-len-0.patch
+Patch3153: 3153-cifs-add-revalidation-on-fsctl-failure-in-smb2-duplicate-extents.patch
+Patch3154: 3154-smb-client-validate-new-eof-for-insert-range.patch
+Patch3155: 3155-smb-client-validate-new-eof-for-zero-range.patch
+Patch3156: 3156-smb-client-mark-file-sparse-before-emulating-insert-range.patch
+Patch3157: 3157-smb-client-fix-data-corruption-in-emulated-insert-range.patch
+Patch3158: 3158-smb-client-fix-integer-truncation-in-collapse-range.patch
+Patch3159: 3159-smb-client-fix-stale-page-cache-in-insert-collapse-range.patch
+Patch3160: 3160-smb-client-invalidate-fscache-for-fallocate-range-operations.patch
+Patch3161: 3161-smb-client-transport-fix-debug-printing-in-release-mid.patch
+Patch3162: 3162-smb-client-fix-heap-overflow-in-cifs-do-set-acl.patch
+Patch3163: 3163-cifs-don-t-update-i-size-in-cifs-do-truncate-without-a-cached-handle.patch
+Patch3164: 3164-netfs-fix-uninitialized-return-value-in-netfs-unbuffered-write.patch
+Patch3165: 3165-netfs-fix-unbuffered-dio-write-partial-transfer-error-return.patch
+Patch3166: 3166-netfs-fix-error-vs-transferred-passed-to-ki-complete.patch
+Patch3167: 3167-netfs-fix-i-size-update-for-partial-transfer.patch
+Patch3168: 3168-netfs-fix-subreq-ref-leak.patch
+Patch3169: 3169-netfs-break-unbuffered-write-when-netfs-alloc-subrequest-fails.patch
+Patch3170: 3170-netfs-fix-readahead-synchronisation-issues-by-loading-all-folios-upfront.patch
+Patch3171: 3171-netfs-mark-folios-with-copy-to-cache-whilst-issuing-subreqs.patch
+Patch3172: 3172-netfs-fix-read-progress-reporting.patch
+Patch3173: 3173-cachefiles-fix-potential-uaf-kasan-warning.patch
+Patch3174: 3174-smb-client-fix-data-corruption-with-concurrent-writes-and-o-trunc.patch
+Patch3175: 3175-smb-client-reject-setea-requests-that-do-not-fit-the-request-buffer.patch
+Patch3176: 3176-afs-fix-missing-kunmap-in-afs-dir-search-bucket.patch
+Patch3177: 3177-afs-fix-double-unmap-of-directory-block.patch
+Patch3178: 3178-afs-fix-incorrect-free-in-candidate-cleanup-in-afs-lookup-server.patch
+Patch3179: 3179-afs-clear-stale-peer-app-data-after-address-list-changes.patch
+Patch3180: 3180-smb-client-reject-short-read-responses-in-cifssmbread.patch
+Patch3181: 3181-smb-client-reject-out-of-bounds-dataoffset-in-cifssmbread.patch
+Patch3182: 3182-smb-client-reject-userspace-cifs-idmap-descriptions.patch
+Patch3183: 3183-smb-client-pin-dfs-superblock-in-iterator-callback.patch
+Patch3184: 3184-smb-client-fill-cache-fields-after-populating-cache-in-copy-ref-data.patch
+Patch3185: 3185-treewide-refresh-kmalloc-obj-conversions-cifs.patch
+Patch3186: 3186-smb-client-avoid-leaking-refcount-in-cifs-queue-oplock-break.patch
+Patch3187: 3187-smb-client-avoid-leaking-refcount-when-cifs-sb-tlink-fails.patch
+Patch3188: 3188-smb-client-fix-cifsfileinfo-reference-leak-in-deferred-close.patch
+Patch3189: 3189-smb-client-fix-uid-gid-override-in-getattr-with-posix-extensions.patch
+Patch3190: 3190-smb-client-honor-forceuid-forcegid-when-mapping-sids-to-uid-gid.patch
+Patch3191: 3191-smb-client-fix-wsl-reparse-point-uid-gid-override.patch
+Patch3192: 3192-smb-client-avoid-using-uninitialized-sids-in-cifs-posix-to-fattr.patch
+Patch3193: 3193-smb-client-fix-file-type-corruption-in-wsl-to-fattr.patch
+Patch3194: 3194-smb-client-fix-file-type-corruption-in-posix-reparse-to-fattr.patch
+Patch3195: 3195-smb-client-fix-file-type-corruption-in-cifs-reparse-point-to-fattr.patch
+Patch3196: 3196-smb-client-fix-heap-overflow-in-dacl-owner-group-rewrite.patch
+Patch3197: 3197-smb-client-fail-dacl-rewrite-when-the-new-dacl-exceeds-64k.patch
+Patch3198: 3198-smb-client-fix-one-byte-oob-read-in-smb2-parse-native-symlink.patch
+Patch3199: 3199-smb-client-send-lease-break-acks-thru-correct-session-for-multiuser-mounts.patch
+Patch3200: 3200-smb-client-cancel-reconnect-work-in-clean-demultiplex-info.patch
+Patch3201: 3201-smb-client-fix-rlist-race-and-missing-initialization.patch
+Patch3202: 3202-smb-client-fix-smbd-connection-leak-on-cifs-get-tcp-session-error.patch
+Patch3203: 3203-smb-client-fix-unaligned-access-in-wsl-reparse-point-parser.patch
+Patch3204: 3204-smb-client-fix-fattr-leaking-on-wsl-to-fattr-failure.patch
+Patch3205: 3205-smb-client-fix-use-after-free-of-iface-in-cifs-try-adding-channels.patch
+Patch3206: 3206-netfs-fix-netfs-read-gaps-to-use-separate-sink-folios.patch
+Patch3207: 3207-netfs-afs-fix-symlink-reading.patch
+Patch3208: 3208-smb-client-validate-minimum-pdu-size-before-smb2-get-data-area-len.patch
+Patch3209: 3209-smb-client-fix-server-total-read-for-compound-encrypted-pdus.patch
+Patch3210: 3210-smb-client-fix-missing-lower-bound-check-on-dfs-referral-string-offsets.patch
+Patch3211: 3211-smb-client-reject-short-next-offsets-in-parse-server-interfaces.patch
+Patch3212: 3212-smb-client-fix-oob-struct-field-reads-in-move-smb2-ea-to-cifs.patch
+Patch3213: 3213-smb-client-fix-missing-iov-bounds-check-in-parse-posix-sids.patch
+Patch3214: 3214-smb-client-fix-potential-oob-read-in-smb3-enum-snapshots.patch
+Patch3215: 3215-smb-client-fix-reparse-buffer-bounds-in-cifs-query-reparse-point.patch
+Patch3216: 3216-cifs-fix-server-use-after-free-in-cifs-chan-skip-or-disable.patch
+Patch3217: 3217-smb-client-delete-compound-mids-on-send-failure-before-unlock.patch
+Patch3218: 3218-smb-client-fix-create-context-out-of-bounds-reads.patch
+Patch3219: 3219-smb-client-validate-posix-create-context-length.patch
+Patch3220: 3220-smb-client-close-handle-after-create-context-parsing-failure.patch
+Patch3221: 3221-smb-client-clean-up-failed-cached-directory-opens.patch
+Patch3222: 3222-smb-client-close-completed-creates-on-compound-wait-errors.patch
+Patch3223: 3223-smb-client-preserve-create-context-parsing-errors.patch
+Patch3224: 3224-smb-client-update-posix-extension-specification-references.patch
+Patch3225: 3225-smb-client-use-gfp-kernel-in-get-targets.patch
+Patch3226: 3226-smb-client-use-finish-no-open-for-non-regular-inodes.patch
+Patch3227: 3227-netfs-clear-post-eof-pagecache-when-extending-a-file-via-write.patch
+Patch3228: 3228-smb-client-clear-post-eof-pagecache-when-extending-a-file-via-truncate.patch
+Patch3229: 3229-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-zero-range.patch
+Patch3230: 3230-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-copy-range.patch
+Patch3231: 3231-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-clone-range.patch
+Patch3232: 3232-smb-client-flush-and-commit-data-before-querying-allocated-ranges.patch
+Patch3233: 3233-smb-client-drain-outstanding-i-o-before-truncating-on-o-trunc-open.patch
+Patch3234: 3234-smb-client-flush-dirty-data-before-zeroing-a-range.patch
+Patch3235: 3235-smb-client-drain-and-invalidate-before-server-side-copy-clone.patch
+Patch3236: 3236-smb-client-only-require-read-lease-for-size-extending-zero-range.patch
+Patch3237: 3237-netfs-zero-gaps-in-read-gaps-folio-to-avoid-writing-back-stale-data.patch
+Patch3238: 3238-smb-client-only-require-read-lease-for-size-extending-preallocate.patch
+Patch3239: 3239-netfs-zero-the-tail-of-a-short-dio-unbuffered-read.patch
+Patch3240: 3240-smb-client-distinguish-real-eof-from-a-stale-remote-i-size-on-read.patch
+Patch3241: 3241-smb-client-require-stable-pages-for-signed-connections.patch
+Patch3242: 3242-smb-client-split-cifsfileinfo-bitfields-to-avoid-shared-byte-rmw-races.patch
+Patch3243: 3243-afs-free-the-super-info-after-a-grace-period.patch
+Patch3244: 3244-cachefiles-fix-path-of-the-debug-module-parameter-in-help-paragraph.patch
+Patch3245: 3245-netfs-use-uoff-t-instead-of-unsigned-long-long-and-loff-t.patch
+Patch3246: 3246-netfs-remove-the-writethrough-code.patch
+Patch3247: 3247-netfs-trace-change-the-clear-folio-traces-to-endwb.patch
+Patch3248: 3248-netfs-trace-rejig-a-couple-of-the-tracepoints.patch
+Patch3249: 3249-netfs-add-the-cache-object-id-to-netfs-read-write-tracepoints.patch
+Patch3250: 3250-nfs-make-nfs-fscache-select-netfs-support-instead-of-depending-on-it.patch
+Patch3251: 3251-netfs-make-deprecated-pg-private-2-support-opt-in.patch
+Patch3252: 3252-netfs-add-some-functions-to-wrap-the-all-queued-handling.patch
+Patch3253: 3253-netfs-set-subrequest-source-at-alloc-before-trace-emission.patch
+Patch3254: 3254-netfs-document-the-remote-size-member-and-its-accessors.patch
+Patch3255: 3255-cachefiles-clean-up-cachefiles-do-prepare-read.patch
+Patch3256: 3256-netfs-cachefiles-add-a-couple-of-traces-for-write-failure.patch
+Patch3257: 3257-cachefiles-add-a-tracepoint-to-log-insufficient-space-errors.patch
+Patch3258: 3258-smb-client-fast-fail-sends-if-need-to-reconnect.patch
+Patch3259: 3259-smb-client-fix-use-after-free-in-cifs-ses-add-channel.patch
+Patch3260: 3260-smb-client-fix-use-after-free-infoleak-via-the-readdir-resume-name.patch
+Patch3261: 3261-smb-client-fix-oob-last-entry-pointer-from-unbounded-lastnameoffset.patch
+Patch3262: 3262-smb-client-fix-oob-read-of-the-resume-name-sent-in-trans2-find-next2.patch
+Patch3263: 3263-smb-client-fix-oob-read-in-the-smb-find-file-unix-name-scan.patch
+Patch3264: 3264-smb-client-reject-find-data-areas-that-run-past-the-received-response.patch
+Patch3265: 3265-smb-client-reject-short-or-out-of-range-find-response-parameters.patch
+Patch3266: 3266-smb-client-drop-the-redundant-name-bounds-in-cifs-filldir.patch
+Patch3267: 3267-smb-client-rename-mfsymlink-helpers-to-the-smb2-prefix.patch
+Patch3268: 3268-smb-client-set-lease-granted-before-revalidating-inode-in-cifs-nt-open.patch
+Patch3269: 3269-smb-client-avoid-breaking-the-file-lease-when-probing-mfsymlinks.patch
+Patch3270: 3270-smb-client-log-the-selected-security-type-on-session-setup-failure.patch
+Patch3271: 3271-smb-client-remove-commented-out-ntlmv2-support-definition.patch
+Patch3272: 3272-smb-client-remove-commented-out-i-flags-assignment.patch
+Patch3273: 3273-smb-client-remove-commented-out-cancel-requests-calls.patch
+Patch3274: 3274-smb-client-remove-commented-out-oplock-assignment.patch
+Patch3275: 3275-smb-client-remove-commented-out-write-debug-message.patch
+Patch3276: 3276-smb-client-remove-commented-out-lock-rsp-declaration.patch
+Patch3277: 3277-smb-client-remove-commented-out-qpathinfo-debug-message.patch
+Patch3278: 3278-smb-client-remove-commented-out-cifssmbwinsetperms-call.patch
+Patch3279: 3279-smb-client-remove-commented-out-time-conversion-debug-message.patch
+Patch3280: 3280-smb-client-remove-commented-out-unix-caps-assignment.patch
+Patch3281: 3281-smb-client-clean-up-cifs-buf-release.patch
+Patch3282: 3282-smb-client-remove-the-internal-cifs-version-number.patch
+Patch3283: 3283-smb-client-remove-unused-overridesecflg-from-struct-cifs-ses.patch
+Patch3284: 3284-smb-client-remove-write-only-max-rw-from-tcp-server-info.patch
+Patch3285: 3285-smb-client-remove-write-only-sec-kerberosu2u-from-tcp-server-info.patch
+Patch3286: 3286-smb-client-remove-write-only-signing-negotiated-from-tcp-server-info.patch
+Patch3287: 3287-smb-client-remove-unused-num-acl-set-stat-from-cifs-tcon.patch
+Patch3288: 3288-smb-client-size-smb2-compound-vars-qi-iov-for-the-padding-iov.patch
+Patch3289: 3289-smb-client-drop-redundant-nls-table-arg-from-smbsetinformation.patch
+Patch3290: 3290-smb-client-drop-redundant-nls-table-arg-from-cifssmbsetpathinfo.patch
+Patch3291: 3291-smb-client-drop-redundant-nls-table-arg-from-set-ea.patch
+Patch3292: 3292-smb-client-drop-redundant-nls-table-arg-from-build-avpair-blob.patch
+Patch3293: 3293-smb-client-drop-redundant-nls-table-arg-from-calc-ntlmv2-hash.patch
+Patch3294: 3294-smb-client-drop-redundant-nls-table-arg-from-setup-ntlmv2-rsp.patch
+Patch3295: 3295-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-negotiate-blob.patch
+Patch3296: 3296-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-smb3-negotiate-blob.patch
+Patch3297: 3297-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-auth-blob.patch
+Patch3298: 3298-smb-client-drop-unused-nls-table-arg-from-ascii-oslm-strings.patch
+Patch3299: 3299-smb-client-drop-redundant-nls-table-arg-from-unicode-domain-string.patch
+Patch3300: 3300-smb-client-drop-unused-nls-table-arg-from-ascii-domain-string.patch
+Patch3301: 3301-smb-client-drop-redundant-nls-table-arg-from-unicode-ssetup-strings.patch
+Patch3302: 3302-smb-client-drop-unused-nls-table-arg-from-ascii-ssetup-strings.patch
+Patch3303: 3303-smb-client-drop-redundant-nls-table-arg-from-decode-unicode-ssetup.patch
+Patch3304: 3304-smb-client-drop-unused-nls-table-arg-from-decode-ascii-ssetup.patch
+Patch3305: 3305-smb-client-drop-redundant-nls-table-arg-from-sess-setup.patch
+Patch3306: 3306-smb-client-drop-redundant-nls-table-arg-from-cifs-setup-session.patch
+Patch3307: 3307-smb-client-drop-redundant-nls-table-arg-from-tree-connect.patch
+Patch3308: 3308-smb-client-drop-redundant-nls-table-arg-from-cifsposixdelfile.patch
+Patch3309: 3309-smb-client-drop-redundant-nls-table-arg-from-cifsposixcreate.patch
+Patch3310: 3310-smb-client-drop-redundant-nls-table-arg-from-smblegacyopen.patch
+Patch3311: 3311-smb-client-drop-redundant-nls-table-arg-from-cifssmbrenameopenfile.patch
+Patch3312: 3312-smb-client-allocate-struct-sess-data-on-the-stack.patch
+Patch3313: 3313-smb-client-allocate-struct-smb2-sess-data-on-the-stack.patch
+Patch3314: 3314-smb-client-require-stable-pages-for-smb-compression.patch
+Patch3315: 3315-rxrpc-revert-rxrpc-rxperf-fix-missing-decoding-of-terminal-magic-cookie.patch
+Patch3316: 3316-rxrpc-fix-rxperf-test-rxgk-key-kvno-to-be-0.patch
+Patch3317: 3317-rxrpc-fix-update-of-call-tx-pending-without-holding-lock.patch
+Patch3318: 3318-rxrpc-fix-lack-of-short-send-handling-in-rxrpc-kernel-send-data.patch
+Patch3319: 3319-afs-fix-afs-to-abort-the-rxrpc-call-on-send-error.patch
+Patch3320: 3320-rxrpc-fix-aborting-in-rxperf-test-server.patch
+Patch3321: 3321-rxrpc-fix-sendmsg-length.patch
+Patch3322: 3322-rxrpc-fix-double-irq-enablement.patch
+Patch3323: 3323-rxrpc-fix-return-in-rxrpc-recvmsg-data-for-service-calls.patch
+Patch3324: 3324-smb-client-do-not-pass-a-null-buf-to-is-oplock-break.patch
+Patch3325: 3325-smb-client-reclaim-credits-for-decrypted-reads-with-no-matching-mid.patch
+Patch3326: 3326-cachefiles-don-t-rely-on-backing-fs-storage-map-for-most-use-cases.patch
+Patch3327: 3327-cachefiles-preset-the-state-xattr-when-creating-a-new-file.patch
+Patch3328: 3328-netfs-remove-unused-fscache-internal-h-header.patch
+Patch3329: 3329-cachefiles-fix-unset-error-when-calling-netfs-prepare-write-failed.patch
+Patch3330: 3330-fscache-cachefiles-fix-resize-handling.patch
+Patch3331: 3331-smb-smbdirect-don-t-wait-for-rdma-cm-event-disconnected-in-smbdirect-socket-dest.patch
+Patch3332: 3332-smb-smbdirect-release-failed-pending-sockets-of-a-listener.patch
+Patch3333: 3333-smb-smbdirect-don-t-hand-out-already-failed-sockets-in-smbdirect-socket-accept.patch
+Patch3334: 3334-smb-smbdirect-don-t-warn-on-an-unexpected-receive-opcode.patch
+Patch3335: 3335-smb-client-bound-posix-lock-data-area-by-response-length.patch
+Patch3336: 3336-smb-client-validate-nt-transaction-response-layout-and-offsets.patch
+Patch3337: 3337-smb-client-fix-buffer-overflow-in-smb2-tcon.patch
+Patch3338: 3338-netfs-restore-selective-debug-mask-handling.patch
+Patch3339: 3339-smb-client-reject-short-session-setup-responses.patch
+Patch3340: 3340-smb-client-validate-the-data-area-in-smb2-read.patch
+Patch3341: 3341-smb-client-fix-fiemap-wild-read-on-empty-truncated-response.patch
+Patch3342: 3342-smb-client-hold-server-info-until-cifsd-exits.patch
+Patch3343: 3343-smb-client-fix-slab-out-of-bounds-write-in-id-mode-to-cifs-acl.patch
+Patch3344: 3344-smb-client-fix-early-procfs-exposure-race.patch
+Patch3345: 3345-smb-smbdirect-fix-buffer-length-underflow-in-rdma-transfers.patch
+Patch3346: 3346-smb-client-don-t-resurrect-an-exiting-tcon-from-cached-dir-workers.patch
+Patch3347: 3347-smb-client-stop-processing-a-read-response-after-a-receive-error.patch
+Patch3348: 3348-smb-client-validate-smb1-ea-list-bounds-before-parsing.patch
+Patch3349: 3349-treewide-refresh-kmalloc-obj-conversions-cifs.patch
+Patch3350: 3350-smb-client-bound-invalid-ntlmssp-signature-diagnostic.patch
+Patch3351: 3351-smb-client-skip-null-channel-in-cifs-put-smb-ses.patch
+Patch3352: 3352-smb-client-fix-oob-write-when-compounding-smb2-ioctl-with-encryption.patch
+Patch3353: 3353-smb-client-validate-descriptor-headers-before-query-result-allocation.patch
+Patch3354: 3354-smb-client-compare-owner-and-group-sids-using-their-encoded-lengths.patch
+Patch3355: 3355-smb-client-fix-out-of-bounds-read-in-dfs-parse-target-referral.patch
+Patch3356: 3356-smb-client-fix-double-conversion-of-dfs-path-in-setup-dfs-ref.patch
+Patch3357: 3357-smb-client-hold-server-ref-while-queueing-reconnect-work.patch
+Patch3358: 3358-smb-client-don-t-write-back-through-o-direct-handles.patch
+Patch3359: 3359-netfs-preserve-prepare-write-errno-on-reissue.patch
+Patch3360: 3360-netfs-keep-the-prepare-read-errno-when-abandoning-read-retries.patch
+Patch3361: 3361-netfs-don-t-hang-a-read-whose-retry-is-abandoned.patch
+Patch3362: 3362-smb-client-let-umount-f-abort-retried-reads-and-writes.patch
+Patch3363: 3363-smb-client-don-t-give-up-writeback-on-the-first-replayable-error.patch
+Patch3364: 3364-smb-client-don-t-retry-failed-writes-forever-regardless-of-mount-options.patch
+Patch3365: 3365-smb-client-don-t-spend-read-retries-on-reads-cut-short-by-a-reconnect.patch
+Patch3366: 3366-smb-client-don-t-block-dying-tasks-waiting-for-writeback-on-close.patch
+Patch3367: 3367-smb-client-issue-writes-from-a-worker-if-the-task-is-dying.patch
+Patch3368: 3368-smb-client-don-t-fail-writeback-preparation-if-the-task-is-dying.patch
+Patch3369: 3369-smb-client-retry-writeback-on-interrupts-and-allocation-failures.patch
+Patch3370: 3370-smb-client-don-t-block-dying-tasks-waiting-for-writeback-on-fsync.patch
+Patch3371: 3371-smb-client-retry-writes-that-couldn-t-be-issued-due-to-a-reconnect.patch
+Patch3372: 3372-smb-client-retry-writeback-after-losing-the-connection-share-or-handle.patch
+Patch3373: 3373-smb-client-let-umount-f-stop-waiting-for-reconnects-on-hard-mounts.patch
+Patch3374: 3374-smb-client-don-t-replay-handle-reopens-inside-smb2-open.patch
+Patch3375: 3375-smb-client-fail-writeback-sends-and-reopens-fast-when-the-server-is-gone.patch
+Patch3376: 3376-smb-client-stop-reconnecting-and-replaying-during-a-forced-unmount.patch
+Patch3377: 3377-smb-client-hold-the-inode-across-cifs-oplock-break.patch
+Patch3378: 3378-smb-client-flush-deferred-handles-of-other-names-before-a-hard-link-open.patch
+Patch3379: 3379-smb-client-convert-path-consumed-to-mount-charset-units.patch
+Patch3380: 3380-smb-client-fix-negative-timestamps-being-read-from-smb.patch
+Patch3381: 3381-smb-client-fix-times-assignments-in-cifs-posix-to-fattr.patch
+Patch3382: 3382-smb-client-fail-smb2-responses-with-a-bad-signature.patch
+Patch3383: 3383-smb-client-fix-busy-dentry-and-inode-on-unmount-from-late-oplock-break.patch
+Patch3384: 3384-smb-client-fix-busy-dentry-on-unmount-from-persistent-handle-reopen.patch
+Patch3385: 3385-smb-client-do-not-let-the-server-grow-a-write-subrequest.patch
+Patch3386: 3386-smb-client-don-t-use-read-data-that-failed-signature-verification.patch
+Patch3387: 3387-smb-client-convert-dfs-prefix-from-cache-charset-on-reconnect.patch
+Patch3388: 3388-smb-client-convert-dfs-target-node-name-from-cache-charset-on-mount.patch
+Patch3389: 3389-smb-client-fix-little-endian-values-in-diagnostic-messages.patch
+Patch3390: 3390-smb-client-fix-file-name-conversion-on-big-endian-systems.patch
+Patch3391: 3391-smb-client-unlock-reconnect-mutex-before-putting-session-on-terminate.patch
+Patch3392: 3392-cachefiles-fix-buffer-size-in-cachefiles-preset-object-xattr.patch
+Patch3393: 3393-smb-smbdirect-add-smbdirect-socket-get-and-smbdirect-socket-put.patch
+Patch3394: 3394-smb-client-return-the-real-error-from-smbd-get-connection.patch
+Patch3395: 3395-smb-client-change-server-smbd-conn-only-under-server-srv-lock.patch
+Patch3396: 3396-smb-client-pass-server-to-smbd-get-parameters.patch
+Patch3397: 3397-smb-client-pass-server-to-smbd-register-mr.patch
+Patch3398: 3398-smb-client-don-t-use-server-smbd-conn-without-a-reference-or-lock.patch
+Patch3399: 3399-smb-client-don-t-use-zero-rdma-limits-without-a-connection.patch
+Patch3400: 3400-smb-client-use-a-counter-for-the-nonce-of-encrypted-messages.patch
+Patch3401: 3401-smb-client-use-clear-and-wake-up-bit-for-the-inode-flag-bits.patch
+Patch3402: 3402-smb-client-fix-eacces-when-creating-read-only-file-without-o-excl.patch
+Patch3403: 3403-smb-client-handle-zero-dataoffset-in-cifssmbread.patch
+Patch3404: 3404-smb-client-fix-shift-of-sid-authority-0-in-sid-to-key-str.patch
+Patch3405: 3405-rxrpc-fix-kvec-overflow-when-padding-a-path-mtu-probe-ack.patch
+Patch3406: 3406-smb-client-don-t-let-the-mfsymlinks-probe-overwrite-an-earlier-error.patch
+Patch3407: 3407-smb-compress-fix-lz77-match-length-on-big-endian.patch
+Patch3408: 3408-mm-truncate-look-again-if-a-folio-left-the-mapping.patch
+Patch3409: 3409-xfs-don-t-skip-the-flush-before-shifting-extents.patch
+Patch3410: 3410-xfs-flush-eof-folio-before-insert-range-size-update.patch
+Patch3411: 3411-xfs-flush-the-shifted-range-before-changing-the-file.patch
+Patch3412: 3412-xfs-don-t-change-the-block-map-under-a-dirty-folio.patch
+Patch3413: 3413-iomap-don-t-punch-delalloc-under-a-dirty-eof-block.patch
+Patch3414: 3414-xfs-test-for-reflink-after-the-dio-write-checks.patch
+Patch3415: 3415-xfs-refuse-writes-to-files-racing-with-realtime-inode-flag-changes.patch
+Patch3416: 3416-xfs-refuse-fallocate-racing-with-realtime-flag-changes.patch
+Patch3417: 3417-xfs-restart-faults-racing-with-realtime-flag-changes.patch
+Patch3418: 3418-xfs-don-t-enable-dax-on-zoned-inodes.patch
+Patch3419: 3419-xfs-take-the-mmaplock-in-xfs-fileattr-set.patch
+Patch3420: 3420-xfs-test-for-realtime-and-reflink-under-the-pnfs-locks.patch
+Patch3421: 3421-xfs-recheck-direct-write-alignment-after-write-checks.patch
+Patch3422: 3422-xfs-force-all-shared-extent-swap-to-use-rmap-shared-path.patch
+Patch3423: 3423-xfs-mark-the-inode-preallocated-for-pnfs-write-layouts-past-eof.patch
+Patch3424: 3424-xfs-add-a-flag-to-convert-unwritten-extents-without-allocating-blocks.patch
+Patch3425: 3425-xfs-refuse-a-pnfs-layoutcommit-of-a-range-without-blocks.patch
+Patch3426: 3426-xfs-clamp-a-pnfs-layoutcommit-extent-before-computing-its-end.patch
+Patch3427: 3427-xfs-cap-the-block-count-of-xfs-iomap-write-direct-at-one-extent.patch
+Patch3428: 3428-xfs-clamp-the-pnfs-layout-range-to-the-maximum-file-size.patch
+Patch3429: 3429-xfs-wait-for-direct-i-o-before-swapping-extents.patch
+Patch3430: 3430-xfs-break-layouts-before-swapping-extents.patch
+Patch3431: 3431-mm-page-alloc-thp-prevent-reclaim-for-gfp-thisnode-thp-allocations.patch
+Patch3432: 3432-mm-page-alloc-ignore-the-exact-initial-compaction-result.patch
+Patch3433: 3433-mm-page-alloc-refactor-the-initial-compaction-handling.patch
+Patch3434: 3434-mm-page-alloc-simplify-alloc-pages-slowpath-flow.patch
+Patch3435: 3435-mm-page-alloc-reset-can-retry-reserves-when-the-slowpath-restarts.patch
+Patch3436: 3436-hwmon-w83792d-fix-incorrect-struct-cast-in-show-temp1-and-store-temp1.patch
+Patch3437: 3437-mm-filemap-stop-fault-around-when-the-walk-steps-back.patch
+Patch3438: 3438-scsi-target-iscsi-check-for-existing-sessions-only-after-authentication.patch
+Patch3439: 3439-s390-cert-store-fix-cs-keyring-reference-leak-in-fill-cs-keyring.patch
+Patch3440: 3440-s390-cert-store-fix-potential-use-after-free-caused-by-find-cs-keyring.patch
+Patch3441: 3441-tpm-make-the-tpm-character-devices-non-seekable.patch
+Patch3442: 3442-nvmet-tcp-reject-unsolicited-h2cdata-pdus.patch
+Patch3443: 3443-bpf-free-reuseport-cbpf-prog-after-rcu-grace-period.patch
+Patch3444: 3444-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
+Patch3445: 3445-xdp-reject-clones-that-overrun-skb-shared-info-tailroom.patch
+Patch3446: 3446-perf-x86-amd-lbr-fix-kernel-address-leakage.patch
+Patch3447: 3447-perf-x86-amd-brs-fix-kernel-address-leakage.patch
+Patch3448: 3448-ceph-fix-uaf-in-check-new-map-on-session-freed-during-unlock.patch
+Patch3449: 3449-net-openvswitch-fix-use-after-free-of-the-flow-table-mask-array.patch
+Patch3450: 3450-s390-dasd-fix-undersized-format-check-buffer.patch
+Patch3451: 3451-crypto-rsassa-pkcs1-reject-undersized-keys-when-signing.patch
+Patch3452: 3452-crypto-rsassa-pkcs1-reject-undersized-keys-when-verifying.patch
+Patch3453: 3453-nvmet-prevent-double-free-after-metadata-sgl-allocation-failure.patch
+Patch3454: 3454-cipso-fix-optlen-corruption-in-cipso-v4-delopt.patch
+Patch3455: 3455-cipso-stop-modifying-live-ip-options-rcu.patch
+Patch3456: 3456-dm-snapshot-split-discards-on-chunk-boundaries.patch
+Patch3457: 3457-nvmet-tcp-limit-the-connections-accepted-per-work-run.patch
+Patch3458: 3458-wifi-ath11k-implement-ce-interrupt-enable-disable-for-ahb.patch
+Patch3459: 3459-wifi-ath11k-disable-interrupts-during-firmware-crash-recovery.patch
+Patch3460: 3460-wifi-ath11k-unregister-pm-notifier-on-qmi-init-failure-path.patch
+Patch3461: 3461-wifi-ath11k-fix-unbalanced-irq-enable-disable-during-suspend-resume.patch
+Patch3462: 3462-wifi-ath11k-fix-locking-problem-in-ath11k-dp-rx-tid-del-func.patch
+Patch3463: 3463-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx-payload-shift.patch
+Patch3464: 3464-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-retry.patch
+Patch3465: 3465-wifi-rtw88-sdio-zero-the-padding-added-to-a-tx-transfer.patch
+Patch3466: 3466-wifi-ath9k-delete-channel-context-timers-on-deinit.patch
+Patch3467: 3467-wifi-mt76-mt76x02-validate-tx-status-rate-index-before-mac80211-handoff.patch
+Patch3468: 3468-wifi-mt76-take-rcu-read-lock-in-the-usb-sdio-tx-completion-path.patch
+Patch3469: 3469-wifi-ath12k-validate-mac-phy-capability-count-before-saving.patch
+Patch3470: 3470-wifi-mac80211-fix-use-after-free-when-mlo-link-setup-is-rolled-back.patch
+Patch3471: 3471-wifi-mac80211-fix-use-after-free-on-ttlm-disconnect.patch
+Patch3472: 3472-wifi-cfg80211-preserve-mesh-a-msdu-lengths-when-adding-mesh-headers.patch
+Patch3473: 3473-wifi-mac80211-mesh-don-t-linearize-skbs-unnecessarily.patch
+Patch3474: 3474-wifi-mac80211-drain-link-readers-before-stopping-removed-links.patch
+Patch3475: 3475-cpu-hotplug-preserve-per-instance-callback-errors.patch
+Patch3476: 3476-cpu-hotplug-bound-hotplug-states-sysfs-output.patch
+Patch3477: 3477-perf-core-fix-slow-perf-event-task-exit-with-lbr-callstacks.patch
+Patch3478: 3478-perf-fix-uaf-in-attach-task-ctx-data.patch
+Patch3479: 3479-nvmet-tcp-bound-sgl-data-length-before-allocating-command-buffers.patch
+Patch3480: 3480-nvmet-tcp-fix-stale-comment-on-nvmet-tcp-maxh2cdata.patch
+Patch3481: 3481-nvmet-tcp-advertise-a-4-mib-mdts-limit.patch
+Patch3482: 3482-ceph-put-folios-not-suitable-for-writeback.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -1901,7 +2386,6 @@ Patch2056: 2056-net-smc-reject-chid-0-accept-that-matches-an-empty-ism-dev-slot.
 Patch2057: 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 Patch2059: 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
 Patch2062: 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
-Patch2063: 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
 Patch2079: 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 Patch2080: 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
 
@@ -3538,6 +4022,491 @@ ApplyPatch 1800-irqchip-gic-v4-contain-vmapti-vintid-to-the-expected-boundaries.
 ApplyPatch 1801-kvm-arm64-vgic-its-add-signal-checks-in-scan-its-table.patch
 ApplyPatch 1802-kvm-arm64-vgic-linearise-ap-list-pruning-process.patch
 
+# Applying backports for 6.12.0-264.27.1.el10_3
+ApplyPatch 3000-i915-vma-use-kfree-rcu-to-make-sure-vma-are-freed-after-a-rcu-grace-period.patch
+ApplyPatch 3001-ext4-fix-out-of-bounds-read-in-ext4-read-inline-dir.patch
+ApplyPatch 3002-l2tp-pppol2tp-hold-reference-to-session-in-pppol2tp-ioctl.patch
+ApplyPatch 3003-ipv6-prevent-in6-dev-get-from-resurrecting-inet6-dev.patch
+ApplyPatch 3004-net-bcmgenet-keep-rbuf-eee-pm-disabled.patch
+ApplyPatch 3005-crypto-algif-skcipher-force-synchronous-processing.patch
+ApplyPatch 3006-alsa-bcd2000-clear-the-urb-pointers-on-disconnect.patch
+ApplyPatch 3007-alsa-bcd2000-fix-race-between-rawmidi-and-disconnect.patch
+ApplyPatch 3008-ip6-tunnel-use-skb-cow-head-in-ip6-tnl-xmit.patch
+ApplyPatch 3009-net-ip6-tunnel-require-cap-net-admin-in-the-device-netns-for-changelink.patch
+ApplyPatch 3010-ip6-vti-set-netns-immutable-on-the-fallback-device.patch
+ApplyPatch 3011-ip6-vti-fix-incorrect-tunnel-matching-in-vti6-tnl-lookup.patch
+ApplyPatch 3012-net-ip6-vti-require-cap-net-admin-in-the-device-netns-for-changelink.patch
+ApplyPatch 3013-tracing-histograms-verify-event-call-identity-when-updating-synth-event-refcount.patch
+ApplyPatch 3014-posix-cpu-timers-prevent-freeing-a-timer-which-is-queued-on-the-expiry-list.patch
+ApplyPatch 3015-s390-vfio-ap-fix-stale-pqap-hook-pointer-on-error-in-vfio-ap-mdev-set-kvm.patch
+ApplyPatch 3016-media-v4l2-ctrls-validate-av1-tile-counts.patch
+ApplyPatch 3017-erofs-skip-sufficiently-large-global-buffers-when-resizing.patch
+ApplyPatch 3018-net-sched-act-pedit-fix-toctou-heap-oob-write-in-tc-offload.patch
+ApplyPatch 3019-mm-memory-constrain-generic-access-phys-to-page-boundary.patch
+ApplyPatch 3020-scsi-libiscsi-tcp-prevent-r2t-range-check-overflow.patch
+ApplyPatch 3021-net-mana-skip-wq-object-destruction-for-uninitialized-rxq.patch
+ApplyPatch 3022-net-mana-guard-tx-wq-object-destroy-with-invalid-mana-handle-check.patch
+ApplyPatch 3023-net-mana-add-support-to-process-throttled-eqes.patch
+ApplyPatch 3024-net-mana-preserve-kabi-when-extending-gdma-queue-for-throttle-eqes.patch
+ApplyPatch 3025-netfilter-nft-set-rbtree-narrow-down-range-completion-to-anonymous-sets.patch
+ApplyPatch 3026-nvmet-auth-take-only-auth-negotiate-for-a-negotiation.patch
+ApplyPatch 3027-nvmet-auth-reject-undersized-auth-send-payloads.patch
+ApplyPatch 3028-nvmet-auth-reject-incomplete-dhchap-messages.patch
+ApplyPatch 3029-net-mana-validate-the-packet-length-reported-by-the-nic.patch
+ApplyPatch 3030-scsi-mpi3mr-fix-buffer-overflow-in-bsg-passthrough-request-copy.patch
+ApplyPatch 3031-nvmet-don-t-clear-sq-ctrl-for-a-connect-with-sqsize-0.patch
+ApplyPatch 3032-tracing-take-trace-array-reference-when-opening-options-file.patch
+ApplyPatch 3033-net-add-xmit-recursion-limit-to-tunnel-xmit-functions.patch
+ApplyPatch 3034-net-increase-ip-tunnel-recursion-limit-to-5.patch
+ApplyPatch 3035-net-gso-limit-recursive-ip-in-ip-segmentation.patch
+ApplyPatch 3036-nsh-limit-recursion-in-nsh-gso-segment.patch
+ApplyPatch 3037-mm-limit-the-scope-of-vma-start-read.patch
+ApplyPatch 3038-mm-change-vma-start-read-to-drop-rcu-lock-on-failure.patch
+ApplyPatch 3039-mm-mmap-lock-reset-maple-state-on-lock-vma-under-rcu-retry.patch
+ApplyPatch 3040-mm-vma-avoid-spurious-write-locks-when-mm-mm-lock-seq-overflows.patch
+ApplyPatch 3041-dm-thin-fix-data-corruption-if-discard-races-with-regular-i-o.patch
+ApplyPatch 3042-nvmet-auth-keep-the-old-keys-if-the-new-ones-fail.patch
+ApplyPatch 3043-tcp-fastopen-note-that-a-child-socket-was-created.patch
+ApplyPatch 3044-tcp-fix-request-sock-use-after-free-during-fast-open-accept.patch
+ApplyPatch 3045-hv-netvsc-stop-ppi-parsing-on-invalid-metadata.patch
+ApplyPatch 3046-nvmet-tcp-ask-for-the-tls-record-type-on-every-receive.patch
+ApplyPatch 3047-net-smc-fix-link-group-ownership-in-handshake-abort.patch
+ApplyPatch 3048-fs-add-uoff-t-cifs.patch
+ApplyPatch 3049-documentation-rxrpc-demote-three-sections.patch
+ApplyPatch 3050-afs-add-support-for-rename-noreplace-and-rename-exchange.patch
+ApplyPatch 3051-rxrpc-fix-data-race-warning-and-potential-load-store-tearing.patch
+ApplyPatch 3052-rxrpc-afs-fix-missing-error-pointer-check-after-rxrpc-kernel-lookup-peer.patch
+ApplyPatch 3053-rxrpc-fix-key-quota-calculation-for-multitoken-keys.patch
+ApplyPatch 3054-rxrpc-fix-key-parsing-memleak.patch
+ApplyPatch 3055-rxrpc-fix-anonymous-key-handling.patch
+ApplyPatch 3056-rxrpc-fix-call-removal-to-use-rcu-safe-deletion.patch
+ApplyPatch 3057-rxrpc-fix-use-of-wrong-skb-when-comparing-queued-resp-challenge-serial.patch
+ApplyPatch 3058-rxrpc-fix-rack-timer-warning-to-report-unexpected-mode.patch
+ApplyPatch 3059-rxrpc-fix-key-reference-count-leak-from-call-key.patch
+ApplyPatch 3060-rxrpc-fix-to-request-an-ack-if-window-is-limited.patch
+ApplyPatch 3061-rxrpc-only-put-the-call-ref-if-one-was-acquired.patch
+ApplyPatch 3062-rxrpc-reject-undecryptable-rxkad-response-tickets.patch
+ApplyPatch 3063-rxrpc-fix-reference-count-leak-in-rxrpc-server-keyring.patch
+ApplyPatch 3064-rxrpc-fix-key-keyring-checks-in-setsockopt-rxrpc-security-key-keyring.patch
+ApplyPatch 3065-rxrpc-proc-size-address-buffers-for-pispc-output.patch
+ApplyPatch 3066-lib-scatterlist-fix-length-calculations-in-extract-kvec-to-sg.patch
+ApplyPatch 3067-lib-scatterlist-fix-temp-buffer-in-extract-user-to-sg.patch
+ApplyPatch 3068-rxrpc-fix-missing-validation-of-ticket-length-in-non-xdr-key-preparsing.patch
+ApplyPatch 3069-rxrpc-fix-re-decryption-of-response-packets.patch
+ApplyPatch 3070-rxrpc-fix-error-handling-in-rxgk-extract-token.patch
+ApplyPatch 3071-afs-fix-the-locking-used-by-afs-get-link.patch
+ApplyPatch 3072-net-rxrpc-add-local-fcrypt-pcbc-implementation.patch
+ApplyPatch 3073-net-rxrpc-use-local-fcrypt-pcbc-implementation.patch
+ApplyPatch 3074-net-rxrpc-reimplement-des-pcbc-using-des-library.patch
+ApplyPatch 3075-rxrpc-don-t-move-a-peeked-oob-message-onto-the-pending-queue.patch
+ApplyPatch 3076-rxrpc-fix-uaf-in-rxgk-issue-challenge.patch
+ApplyPatch 3077-afs-fix-netns-teardown-to-cancel-the-preallocation-charger.patch
+ApplyPatch 3078-rxrpc-serialize-kernel-accept-preallocation-with-socket-teardown.patch
+ApplyPatch 3079-rxrpc-fix-ackall-packet-handling.patch
+ApplyPatch 3080-rxrpc-fix-leak-of-connection-from-oob-challenge.patch
+ApplyPatch 3081-rxrpc-fix-double-unlock-in-rxrpc-recvmsg.patch
+ApplyPatch 3082-afs-fix-further-netns-teardown-to-cancel-the-preallocation-charger.patch
+ApplyPatch 3083-afs-fix-uncancelled-rxrpc-oob-message-handler.patch
+ApplyPatch 3084-rxrpc-fix-the-reception-of-a-reply-packet-before-data-transmission.patch
+ApplyPatch 3085-rxrpc-fix-oob-challenge-leak-in-cleanup-after-notification-failure.patch
+ApplyPatch 3086-rxrpc-fix-potential-infinite-loop-in-rxrpc-recvmsg.patch
+ApplyPatch 3087-rxrpc-fix-socket-notification-race.patch
+ApplyPatch 3088-rxrpc-fix-leak-of-released-call-in-recvmsg-msg-peek.patch
+ApplyPatch 3089-rxrpc-fix-rxrpc-rotate-tx-rotate-to-check-there-s-something-to-rotate.patch
+ApplyPatch 3090-ksmbd-doc-update-feature-support-status-for-durable-handles-and-compression.patch
+ApplyPatch 3091-afs-handle-cb-initcallbackstate3-requests-without-a-server-record.patch
+ApplyPatch 3092-afs-fix-error-code-in-afs-extract-vl-addrs.patch
+ApplyPatch 3093-afs-fix-null-pointer-dereference-in-afs-get-tree.patch
+ApplyPatch 3094-afs-fix-double-netfs-initialisation-in-afs-root-iget.patch
+ApplyPatch 3095-afs-remove-setting-of-as-release-always-for-symlinks-and-mountpoints.patch
+ApplyPatch 3096-afs-fix-directory-inode-initialisation-order.patch
+ApplyPatch 3097-afs-use-kvfree-to-free-memory-allocated-by-kvcalloc.patch
+ApplyPatch 3098-afs-remove-erroneous-seq-1-in-volume-lookup-loop.patch
+ApplyPatch 3099-afs-check-for-duplicate-servers-in-vl-server-list.patch
+ApplyPatch 3100-afs-fix-misplaced-inc-of-net-cells-outstanding.patch
+ApplyPatch 3101-afs-fix-reinitialisation-of-the-inode-in-particular-lock-work.patch
+ApplyPatch 3102-afs-fix-callback-service-message-parsers-to-pass-through-eagain.patch
+ApplyPatch 3103-afs-fix-missing-null-pointer-check-in-afs-break-some-callbacks.patch
+ApplyPatch 3104-afs-fix-leak-of-ungot-volume.patch
+ApplyPatch 3105-afs-fix-vllist-leak.patch
+ApplyPatch 3106-afs-fix-lack-of-locking-around-modifications-of-net-cells-dyn-ino.patch
+ApplyPatch 3107-afs-fix-premature-cell-exposure-through-afs.patch
+ApplyPatch 3108-afs-fix-the-volume-afs-volume-rm-tree-is-set-on.patch
+ApplyPatch 3109-afs-fix-unchecked-length-string-display-in-debug-statement.patch
+ApplyPatch 3110-cachefiles-fix-file-burial-to-take-lock-when-unsetting-s-kernel-file.patch
+ApplyPatch 3111-smb-client-use-export-symbol-if-kunit-to-export-symbols.patch
+ApplyPatch 3112-smb-client-use-export-symbol-if-kunit-to-export-symbols-in-smb2.patch
+ApplyPatch 3113-rxrpc-fix-io-thread-race-in-rxrpc-wake-up-io-thread.patch
+ApplyPatch 3114-afs-fix-afs-edit-dir-remove-to-get-not-find-block-0.patch
+ApplyPatch 3115-afs-fix-afs-fs-fetch-data-to-set-call-async.patch
+ApplyPatch 3116-afs-fix-afs-fs-fetch-data-to-subtract-transferred-from-len.patch
+ApplyPatch 3117-afs-fix-uaf-when-sending-a-message.patch
+ApplyPatch 3118-smb-compress-reject-pattern-v1-when-not-negotiated.patch
+ApplyPatch 3119-cachefiles-netfs-sunset-ondemand-mode.patch
+ApplyPatch 3120-crypto-krb5-use-kfree-sensitive-for-derived-key-buffers.patch
+ApplyPatch 3121-smb-smbdirect-free-completion-queues-with-ib-free-cq.patch
+ApplyPatch 3122-smb-smbdirect-avoid-recursive-listen-lock-during-cleanup.patch
+ApplyPatch 3123-smb-smbdirect-release-pending-child-sockets-outside-the-handler-lock.patch
+ApplyPatch 3124-smb-client-fix-request-buffer-leak-in-smb2-new-read-req.patch
+ApplyPatch 3125-smb-client-set-replay-flag-on-the-read-send-error-retry-path.patch
+ApplyPatch 3126-smb-client-harden-dfs-cache-against-invalid-target-hints.patch
+ApplyPatch 3127-smb-client-clear-ce-tgthint-in-free-tgts.patch
+ApplyPatch 3128-cifs-use-cifs-invalidate-cache-in-cifs-do-truncate-for-o-trunc.patch
+ApplyPatch 3129-cifs-add-cifs-resize-file-locked-to-guard-fscache-resize-cookie-under-i-rwsem.patch
+ApplyPatch 3130-cifs-remove-redundant-size-update-block-in-cifs-remap-file-range.patch
+ApplyPatch 3131-cifs-remove-dead-size-update-blocks-in-cifs-setattr-unix-nounix.patch
+ApplyPatch 3132-smb-client-fix-nlink-of-an-overwritten-open-file.patch
+ApplyPatch 3133-cifs-fix-clearing-stats-for-fastest-execution-of-each-smb2-command.patch
+ApplyPatch 3134-smb-client-mark-missing-nlink-values-as-unknown.patch
+ApplyPatch 3135-smb-client-preserve-open-info-type-across-compound-queries.patch
+ApplyPatch 3136-smb-client-decode-reparse-metadata-using-its-payload-type.patch
+ApplyPatch 3137-smb-client-fix-uaf-and-buffer-leak-in-cifs-check-trans2-for-malformed-secondary-.patch
+ApplyPatch 3138-smb-client-simplify-build-path-from-dentry-optional-prefix.patch
+ApplyPatch 3139-smb-client-fix-align-overflow-in-symlink-data-error-context-loop.patch
+ApplyPatch 3140-smb-client-fix-use-before-check-of-reparsedatalength-in-reparse-buf-ptr.patch
+ApplyPatch 3141-revert-cifs-remove-all-cifs-files-before-kill-super.patch
+ApplyPatch 3142-smb-client-clear-sensitive-stack-data-in-smb2transport-c.patch
+ApplyPatch 3143-smb-client-clear-sensitive-stack-and-heap-data-in-smb2ops-c.patch
+ApplyPatch 3144-smb-client-clear-sensitive-stack-data-in-cifsencrypt-c.patch
+ApplyPatch 3145-smb-client-clear-sensitive-stack-data-in-smb1encrypt-c.patch
+ApplyPatch 3146-smb-client-avoid-leaking-sensitive-data-to-the-heap-in-connect-c.patch
+ApplyPatch 3147-cifs-clear-tcon-after-cifsfileinfo-put-in-cifs-file-set-size.patch
+ApplyPatch 3148-smb-client-restore-the-data-offset-bound-in-is-valid-oplock-break.patch
+ApplyPatch 3149-smb-client-remove-redundant-null-check-before-kfree.patch
+ApplyPatch 3150-smb-client-fix-copy-paste-error-in-wsl-ea-length-accounting-for-lxdev.patch
+ApplyPatch 3151-cifs-call-pagecache-isize-extended-in-cifs-setsize-when-extending.patch
+ApplyPatch 3152-cifs-fix-loff-t-underflow-in-cifs-remap-file-range-when-len-0.patch
+ApplyPatch 3153-cifs-add-revalidation-on-fsctl-failure-in-smb2-duplicate-extents.patch
+ApplyPatch 3154-smb-client-validate-new-eof-for-insert-range.patch
+ApplyPatch 3155-smb-client-validate-new-eof-for-zero-range.patch
+ApplyPatch 3156-smb-client-mark-file-sparse-before-emulating-insert-range.patch
+ApplyPatch 3157-smb-client-fix-data-corruption-in-emulated-insert-range.patch
+ApplyPatch 3158-smb-client-fix-integer-truncation-in-collapse-range.patch
+ApplyPatch 3159-smb-client-fix-stale-page-cache-in-insert-collapse-range.patch
+ApplyPatch 3160-smb-client-invalidate-fscache-for-fallocate-range-operations.patch
+ApplyPatch 3161-smb-client-transport-fix-debug-printing-in-release-mid.patch
+ApplyPatch 3162-smb-client-fix-heap-overflow-in-cifs-do-set-acl.patch
+ApplyPatch 3163-cifs-don-t-update-i-size-in-cifs-do-truncate-without-a-cached-handle.patch
+ApplyPatch 3164-netfs-fix-uninitialized-return-value-in-netfs-unbuffered-write.patch
+ApplyPatch 3165-netfs-fix-unbuffered-dio-write-partial-transfer-error-return.patch
+ApplyPatch 3166-netfs-fix-error-vs-transferred-passed-to-ki-complete.patch
+ApplyPatch 3167-netfs-fix-i-size-update-for-partial-transfer.patch
+ApplyPatch 3168-netfs-fix-subreq-ref-leak.patch
+ApplyPatch 3169-netfs-break-unbuffered-write-when-netfs-alloc-subrequest-fails.patch
+ApplyPatch 3170-netfs-fix-readahead-synchronisation-issues-by-loading-all-folios-upfront.patch
+ApplyPatch 3171-netfs-mark-folios-with-copy-to-cache-whilst-issuing-subreqs.patch
+ApplyPatch 3172-netfs-fix-read-progress-reporting.patch
+ApplyPatch 3173-cachefiles-fix-potential-uaf-kasan-warning.patch
+ApplyPatch 3174-smb-client-fix-data-corruption-with-concurrent-writes-and-o-trunc.patch
+ApplyPatch 3175-smb-client-reject-setea-requests-that-do-not-fit-the-request-buffer.patch
+ApplyPatch 3176-afs-fix-missing-kunmap-in-afs-dir-search-bucket.patch
+ApplyPatch 3177-afs-fix-double-unmap-of-directory-block.patch
+ApplyPatch 3178-afs-fix-incorrect-free-in-candidate-cleanup-in-afs-lookup-server.patch
+ApplyPatch 3179-afs-clear-stale-peer-app-data-after-address-list-changes.patch
+ApplyPatch 3180-smb-client-reject-short-read-responses-in-cifssmbread.patch
+ApplyPatch 3181-smb-client-reject-out-of-bounds-dataoffset-in-cifssmbread.patch
+ApplyPatch 3182-smb-client-reject-userspace-cifs-idmap-descriptions.patch
+ApplyPatch 3183-smb-client-pin-dfs-superblock-in-iterator-callback.patch
+ApplyPatch 3184-smb-client-fill-cache-fields-after-populating-cache-in-copy-ref-data.patch
+ApplyPatch 3185-treewide-refresh-kmalloc-obj-conversions-cifs.patch
+ApplyPatch 3186-smb-client-avoid-leaking-refcount-in-cifs-queue-oplock-break.patch
+ApplyPatch 3187-smb-client-avoid-leaking-refcount-when-cifs-sb-tlink-fails.patch
+ApplyPatch 3188-smb-client-fix-cifsfileinfo-reference-leak-in-deferred-close.patch
+ApplyPatch 3189-smb-client-fix-uid-gid-override-in-getattr-with-posix-extensions.patch
+ApplyPatch 3190-smb-client-honor-forceuid-forcegid-when-mapping-sids-to-uid-gid.patch
+ApplyPatch 3191-smb-client-fix-wsl-reparse-point-uid-gid-override.patch
+ApplyPatch 3192-smb-client-avoid-using-uninitialized-sids-in-cifs-posix-to-fattr.patch
+ApplyPatch 3193-smb-client-fix-file-type-corruption-in-wsl-to-fattr.patch
+ApplyPatch 3194-smb-client-fix-file-type-corruption-in-posix-reparse-to-fattr.patch
+ApplyPatch 3195-smb-client-fix-file-type-corruption-in-cifs-reparse-point-to-fattr.patch
+ApplyPatch 3196-smb-client-fix-heap-overflow-in-dacl-owner-group-rewrite.patch
+ApplyPatch 3197-smb-client-fail-dacl-rewrite-when-the-new-dacl-exceeds-64k.patch
+ApplyPatch 3198-smb-client-fix-one-byte-oob-read-in-smb2-parse-native-symlink.patch
+ApplyPatch 3199-smb-client-send-lease-break-acks-thru-correct-session-for-multiuser-mounts.patch
+ApplyPatch 3200-smb-client-cancel-reconnect-work-in-clean-demultiplex-info.patch
+ApplyPatch 3201-smb-client-fix-rlist-race-and-missing-initialization.patch
+ApplyPatch 3202-smb-client-fix-smbd-connection-leak-on-cifs-get-tcp-session-error.patch
+ApplyPatch 3203-smb-client-fix-unaligned-access-in-wsl-reparse-point-parser.patch
+ApplyPatch 3204-smb-client-fix-fattr-leaking-on-wsl-to-fattr-failure.patch
+ApplyPatch 3205-smb-client-fix-use-after-free-of-iface-in-cifs-try-adding-channels.patch
+ApplyPatch 3206-netfs-fix-netfs-read-gaps-to-use-separate-sink-folios.patch
+ApplyPatch 3207-netfs-afs-fix-symlink-reading.patch
+ApplyPatch 3208-smb-client-validate-minimum-pdu-size-before-smb2-get-data-area-len.patch
+ApplyPatch 3209-smb-client-fix-server-total-read-for-compound-encrypted-pdus.patch
+ApplyPatch 3210-smb-client-fix-missing-lower-bound-check-on-dfs-referral-string-offsets.patch
+ApplyPatch 3211-smb-client-reject-short-next-offsets-in-parse-server-interfaces.patch
+ApplyPatch 3212-smb-client-fix-oob-struct-field-reads-in-move-smb2-ea-to-cifs.patch
+ApplyPatch 3213-smb-client-fix-missing-iov-bounds-check-in-parse-posix-sids.patch
+ApplyPatch 3214-smb-client-fix-potential-oob-read-in-smb3-enum-snapshots.patch
+ApplyPatch 3215-smb-client-fix-reparse-buffer-bounds-in-cifs-query-reparse-point.patch
+ApplyPatch 3216-cifs-fix-server-use-after-free-in-cifs-chan-skip-or-disable.patch
+ApplyPatch 3217-smb-client-delete-compound-mids-on-send-failure-before-unlock.patch
+ApplyPatch 3218-smb-client-fix-create-context-out-of-bounds-reads.patch
+ApplyPatch 3219-smb-client-validate-posix-create-context-length.patch
+ApplyPatch 3220-smb-client-close-handle-after-create-context-parsing-failure.patch
+ApplyPatch 3221-smb-client-clean-up-failed-cached-directory-opens.patch
+ApplyPatch 3222-smb-client-close-completed-creates-on-compound-wait-errors.patch
+ApplyPatch 3223-smb-client-preserve-create-context-parsing-errors.patch
+ApplyPatch 3224-smb-client-update-posix-extension-specification-references.patch
+ApplyPatch 3225-smb-client-use-gfp-kernel-in-get-targets.patch
+ApplyPatch 3226-smb-client-use-finish-no-open-for-non-regular-inodes.patch
+ApplyPatch 3227-netfs-clear-post-eof-pagecache-when-extending-a-file-via-write.patch
+ApplyPatch 3228-smb-client-clear-post-eof-pagecache-when-extending-a-file-via-truncate.patch
+ApplyPatch 3229-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-zero-range.patch
+ApplyPatch 3230-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-copy-range.patch
+ApplyPatch 3231-smb-client-discard-post-eof-pagecache-when-extending-a-file-via-clone-range.patch
+ApplyPatch 3232-smb-client-flush-and-commit-data-before-querying-allocated-ranges.patch
+ApplyPatch 3233-smb-client-drain-outstanding-i-o-before-truncating-on-o-trunc-open.patch
+ApplyPatch 3234-smb-client-flush-dirty-data-before-zeroing-a-range.patch
+ApplyPatch 3235-smb-client-drain-and-invalidate-before-server-side-copy-clone.patch
+ApplyPatch 3236-smb-client-only-require-read-lease-for-size-extending-zero-range.patch
+ApplyPatch 3237-netfs-zero-gaps-in-read-gaps-folio-to-avoid-writing-back-stale-data.patch
+ApplyPatch 3238-smb-client-only-require-read-lease-for-size-extending-preallocate.patch
+ApplyPatch 3239-netfs-zero-the-tail-of-a-short-dio-unbuffered-read.patch
+ApplyPatch 3240-smb-client-distinguish-real-eof-from-a-stale-remote-i-size-on-read.patch
+ApplyPatch 3241-smb-client-require-stable-pages-for-signed-connections.patch
+ApplyPatch 3242-smb-client-split-cifsfileinfo-bitfields-to-avoid-shared-byte-rmw-races.patch
+ApplyPatch 3243-afs-free-the-super-info-after-a-grace-period.patch
+ApplyPatch 3244-cachefiles-fix-path-of-the-debug-module-parameter-in-help-paragraph.patch
+ApplyPatch 3245-netfs-use-uoff-t-instead-of-unsigned-long-long-and-loff-t.patch
+ApplyPatch 3246-netfs-remove-the-writethrough-code.patch
+ApplyPatch 3247-netfs-trace-change-the-clear-folio-traces-to-endwb.patch
+ApplyPatch 3248-netfs-trace-rejig-a-couple-of-the-tracepoints.patch
+ApplyPatch 3249-netfs-add-the-cache-object-id-to-netfs-read-write-tracepoints.patch
+ApplyPatch 3250-nfs-make-nfs-fscache-select-netfs-support-instead-of-depending-on-it.patch
+ApplyPatch 3251-netfs-make-deprecated-pg-private-2-support-opt-in.patch
+ApplyPatch 3252-netfs-add-some-functions-to-wrap-the-all-queued-handling.patch
+ApplyPatch 3253-netfs-set-subrequest-source-at-alloc-before-trace-emission.patch
+ApplyPatch 3254-netfs-document-the-remote-size-member-and-its-accessors.patch
+ApplyPatch 3255-cachefiles-clean-up-cachefiles-do-prepare-read.patch
+ApplyPatch 3256-netfs-cachefiles-add-a-couple-of-traces-for-write-failure.patch
+ApplyPatch 3257-cachefiles-add-a-tracepoint-to-log-insufficient-space-errors.patch
+ApplyPatch 3258-smb-client-fast-fail-sends-if-need-to-reconnect.patch
+ApplyPatch 3259-smb-client-fix-use-after-free-in-cifs-ses-add-channel.patch
+ApplyPatch 3260-smb-client-fix-use-after-free-infoleak-via-the-readdir-resume-name.patch
+ApplyPatch 3261-smb-client-fix-oob-last-entry-pointer-from-unbounded-lastnameoffset.patch
+ApplyPatch 3262-smb-client-fix-oob-read-of-the-resume-name-sent-in-trans2-find-next2.patch
+ApplyPatch 3263-smb-client-fix-oob-read-in-the-smb-find-file-unix-name-scan.patch
+ApplyPatch 3264-smb-client-reject-find-data-areas-that-run-past-the-received-response.patch
+ApplyPatch 3265-smb-client-reject-short-or-out-of-range-find-response-parameters.patch
+ApplyPatch 3266-smb-client-drop-the-redundant-name-bounds-in-cifs-filldir.patch
+ApplyPatch 3267-smb-client-rename-mfsymlink-helpers-to-the-smb2-prefix.patch
+ApplyPatch 3268-smb-client-set-lease-granted-before-revalidating-inode-in-cifs-nt-open.patch
+ApplyPatch 3269-smb-client-avoid-breaking-the-file-lease-when-probing-mfsymlinks.patch
+ApplyPatch 3270-smb-client-log-the-selected-security-type-on-session-setup-failure.patch
+ApplyPatch 3271-smb-client-remove-commented-out-ntlmv2-support-definition.patch
+ApplyPatch 3272-smb-client-remove-commented-out-i-flags-assignment.patch
+ApplyPatch 3273-smb-client-remove-commented-out-cancel-requests-calls.patch
+ApplyPatch 3274-smb-client-remove-commented-out-oplock-assignment.patch
+ApplyPatch 3275-smb-client-remove-commented-out-write-debug-message.patch
+ApplyPatch 3276-smb-client-remove-commented-out-lock-rsp-declaration.patch
+ApplyPatch 3277-smb-client-remove-commented-out-qpathinfo-debug-message.patch
+ApplyPatch 3278-smb-client-remove-commented-out-cifssmbwinsetperms-call.patch
+ApplyPatch 3279-smb-client-remove-commented-out-time-conversion-debug-message.patch
+ApplyPatch 3280-smb-client-remove-commented-out-unix-caps-assignment.patch
+ApplyPatch 3281-smb-client-clean-up-cifs-buf-release.patch
+ApplyPatch 3282-smb-client-remove-the-internal-cifs-version-number.patch
+ApplyPatch 3283-smb-client-remove-unused-overridesecflg-from-struct-cifs-ses.patch
+ApplyPatch 3284-smb-client-remove-write-only-max-rw-from-tcp-server-info.patch
+ApplyPatch 3285-smb-client-remove-write-only-sec-kerberosu2u-from-tcp-server-info.patch
+ApplyPatch 3286-smb-client-remove-write-only-signing-negotiated-from-tcp-server-info.patch
+ApplyPatch 3287-smb-client-remove-unused-num-acl-set-stat-from-cifs-tcon.patch
+ApplyPatch 3288-smb-client-size-smb2-compound-vars-qi-iov-for-the-padding-iov.patch
+ApplyPatch 3289-smb-client-drop-redundant-nls-table-arg-from-smbsetinformation.patch
+ApplyPatch 3290-smb-client-drop-redundant-nls-table-arg-from-cifssmbsetpathinfo.patch
+ApplyPatch 3291-smb-client-drop-redundant-nls-table-arg-from-set-ea.patch
+ApplyPatch 3292-smb-client-drop-redundant-nls-table-arg-from-build-avpair-blob.patch
+ApplyPatch 3293-smb-client-drop-redundant-nls-table-arg-from-calc-ntlmv2-hash.patch
+ApplyPatch 3294-smb-client-drop-redundant-nls-table-arg-from-setup-ntlmv2-rsp.patch
+ApplyPatch 3295-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-negotiate-blob.patch
+ApplyPatch 3296-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-smb3-negotiate-blob.patch
+ApplyPatch 3297-smb-client-drop-redundant-nls-table-arg-from-build-ntlmssp-auth-blob.patch
+ApplyPatch 3298-smb-client-drop-unused-nls-table-arg-from-ascii-oslm-strings.patch
+ApplyPatch 3299-smb-client-drop-redundant-nls-table-arg-from-unicode-domain-string.patch
+ApplyPatch 3300-smb-client-drop-unused-nls-table-arg-from-ascii-domain-string.patch
+ApplyPatch 3301-smb-client-drop-redundant-nls-table-arg-from-unicode-ssetup-strings.patch
+ApplyPatch 3302-smb-client-drop-unused-nls-table-arg-from-ascii-ssetup-strings.patch
+ApplyPatch 3303-smb-client-drop-redundant-nls-table-arg-from-decode-unicode-ssetup.patch
+ApplyPatch 3304-smb-client-drop-unused-nls-table-arg-from-decode-ascii-ssetup.patch
+ApplyPatch 3305-smb-client-drop-redundant-nls-table-arg-from-sess-setup.patch
+ApplyPatch 3306-smb-client-drop-redundant-nls-table-arg-from-cifs-setup-session.patch
+ApplyPatch 3307-smb-client-drop-redundant-nls-table-arg-from-tree-connect.patch
+ApplyPatch 3308-smb-client-drop-redundant-nls-table-arg-from-cifsposixdelfile.patch
+ApplyPatch 3309-smb-client-drop-redundant-nls-table-arg-from-cifsposixcreate.patch
+ApplyPatch 3310-smb-client-drop-redundant-nls-table-arg-from-smblegacyopen.patch
+ApplyPatch 3311-smb-client-drop-redundant-nls-table-arg-from-cifssmbrenameopenfile.patch
+ApplyPatch 3312-smb-client-allocate-struct-sess-data-on-the-stack.patch
+ApplyPatch 3313-smb-client-allocate-struct-smb2-sess-data-on-the-stack.patch
+ApplyPatch 3314-smb-client-require-stable-pages-for-smb-compression.patch
+ApplyPatch 3315-rxrpc-revert-rxrpc-rxperf-fix-missing-decoding-of-terminal-magic-cookie.patch
+ApplyPatch 3316-rxrpc-fix-rxperf-test-rxgk-key-kvno-to-be-0.patch
+ApplyPatch 3317-rxrpc-fix-update-of-call-tx-pending-without-holding-lock.patch
+ApplyPatch 3318-rxrpc-fix-lack-of-short-send-handling-in-rxrpc-kernel-send-data.patch
+ApplyPatch 3319-afs-fix-afs-to-abort-the-rxrpc-call-on-send-error.patch
+ApplyPatch 3320-rxrpc-fix-aborting-in-rxperf-test-server.patch
+ApplyPatch 3321-rxrpc-fix-sendmsg-length.patch
+ApplyPatch 3322-rxrpc-fix-double-irq-enablement.patch
+ApplyPatch 3323-rxrpc-fix-return-in-rxrpc-recvmsg-data-for-service-calls.patch
+ApplyPatch 3324-smb-client-do-not-pass-a-null-buf-to-is-oplock-break.patch
+ApplyPatch 3325-smb-client-reclaim-credits-for-decrypted-reads-with-no-matching-mid.patch
+ApplyPatch 3326-cachefiles-don-t-rely-on-backing-fs-storage-map-for-most-use-cases.patch
+ApplyPatch 3327-cachefiles-preset-the-state-xattr-when-creating-a-new-file.patch
+ApplyPatch 3328-netfs-remove-unused-fscache-internal-h-header.patch
+ApplyPatch 3329-cachefiles-fix-unset-error-when-calling-netfs-prepare-write-failed.patch
+ApplyPatch 3330-fscache-cachefiles-fix-resize-handling.patch
+ApplyPatch 3331-smb-smbdirect-don-t-wait-for-rdma-cm-event-disconnected-in-smbdirect-socket-dest.patch
+ApplyPatch 3332-smb-smbdirect-release-failed-pending-sockets-of-a-listener.patch
+ApplyPatch 3333-smb-smbdirect-don-t-hand-out-already-failed-sockets-in-smbdirect-socket-accept.patch
+ApplyPatch 3334-smb-smbdirect-don-t-warn-on-an-unexpected-receive-opcode.patch
+ApplyPatch 3335-smb-client-bound-posix-lock-data-area-by-response-length.patch
+ApplyPatch 3336-smb-client-validate-nt-transaction-response-layout-and-offsets.patch
+ApplyPatch 3337-smb-client-fix-buffer-overflow-in-smb2-tcon.patch
+ApplyPatch 3338-netfs-restore-selective-debug-mask-handling.patch
+ApplyPatch 3339-smb-client-reject-short-session-setup-responses.patch
+ApplyPatch 3340-smb-client-validate-the-data-area-in-smb2-read.patch
+ApplyPatch 3341-smb-client-fix-fiemap-wild-read-on-empty-truncated-response.patch
+ApplyPatch 3342-smb-client-hold-server-info-until-cifsd-exits.patch
+ApplyPatch 3343-smb-client-fix-slab-out-of-bounds-write-in-id-mode-to-cifs-acl.patch
+ApplyPatch 3344-smb-client-fix-early-procfs-exposure-race.patch
+ApplyPatch 3345-smb-smbdirect-fix-buffer-length-underflow-in-rdma-transfers.patch
+ApplyPatch 3346-smb-client-don-t-resurrect-an-exiting-tcon-from-cached-dir-workers.patch
+ApplyPatch 3347-smb-client-stop-processing-a-read-response-after-a-receive-error.patch
+ApplyPatch 3348-smb-client-validate-smb1-ea-list-bounds-before-parsing.patch
+ApplyPatch 3349-treewide-refresh-kmalloc-obj-conversions-cifs.patch
+ApplyPatch 3350-smb-client-bound-invalid-ntlmssp-signature-diagnostic.patch
+ApplyPatch 3351-smb-client-skip-null-channel-in-cifs-put-smb-ses.patch
+ApplyPatch 3352-smb-client-fix-oob-write-when-compounding-smb2-ioctl-with-encryption.patch
+ApplyPatch 3353-smb-client-validate-descriptor-headers-before-query-result-allocation.patch
+ApplyPatch 3354-smb-client-compare-owner-and-group-sids-using-their-encoded-lengths.patch
+ApplyPatch 3355-smb-client-fix-out-of-bounds-read-in-dfs-parse-target-referral.patch
+ApplyPatch 3356-smb-client-fix-double-conversion-of-dfs-path-in-setup-dfs-ref.patch
+ApplyPatch 3357-smb-client-hold-server-ref-while-queueing-reconnect-work.patch
+ApplyPatch 3358-smb-client-don-t-write-back-through-o-direct-handles.patch
+ApplyPatch 3359-netfs-preserve-prepare-write-errno-on-reissue.patch
+ApplyPatch 3360-netfs-keep-the-prepare-read-errno-when-abandoning-read-retries.patch
+ApplyPatch 3361-netfs-don-t-hang-a-read-whose-retry-is-abandoned.patch
+ApplyPatch 3362-smb-client-let-umount-f-abort-retried-reads-and-writes.patch
+ApplyPatch 3363-smb-client-don-t-give-up-writeback-on-the-first-replayable-error.patch
+ApplyPatch 3364-smb-client-don-t-retry-failed-writes-forever-regardless-of-mount-options.patch
+ApplyPatch 3365-smb-client-don-t-spend-read-retries-on-reads-cut-short-by-a-reconnect.patch
+ApplyPatch 3366-smb-client-don-t-block-dying-tasks-waiting-for-writeback-on-close.patch
+ApplyPatch 3367-smb-client-issue-writes-from-a-worker-if-the-task-is-dying.patch
+ApplyPatch 3368-smb-client-don-t-fail-writeback-preparation-if-the-task-is-dying.patch
+ApplyPatch 3369-smb-client-retry-writeback-on-interrupts-and-allocation-failures.patch
+ApplyPatch 3370-smb-client-don-t-block-dying-tasks-waiting-for-writeback-on-fsync.patch
+ApplyPatch 3371-smb-client-retry-writes-that-couldn-t-be-issued-due-to-a-reconnect.patch
+ApplyPatch 3372-smb-client-retry-writeback-after-losing-the-connection-share-or-handle.patch
+ApplyPatch 3373-smb-client-let-umount-f-stop-waiting-for-reconnects-on-hard-mounts.patch
+ApplyPatch 3374-smb-client-don-t-replay-handle-reopens-inside-smb2-open.patch
+ApplyPatch 3375-smb-client-fail-writeback-sends-and-reopens-fast-when-the-server-is-gone.patch
+ApplyPatch 3376-smb-client-stop-reconnecting-and-replaying-during-a-forced-unmount.patch
+ApplyPatch 3377-smb-client-hold-the-inode-across-cifs-oplock-break.patch
+ApplyPatch 3378-smb-client-flush-deferred-handles-of-other-names-before-a-hard-link-open.patch
+ApplyPatch 3379-smb-client-convert-path-consumed-to-mount-charset-units.patch
+ApplyPatch 3380-smb-client-fix-negative-timestamps-being-read-from-smb.patch
+ApplyPatch 3381-smb-client-fix-times-assignments-in-cifs-posix-to-fattr.patch
+ApplyPatch 3382-smb-client-fail-smb2-responses-with-a-bad-signature.patch
+ApplyPatch 3383-smb-client-fix-busy-dentry-and-inode-on-unmount-from-late-oplock-break.patch
+ApplyPatch 3384-smb-client-fix-busy-dentry-on-unmount-from-persistent-handle-reopen.patch
+ApplyPatch 3385-smb-client-do-not-let-the-server-grow-a-write-subrequest.patch
+ApplyPatch 3386-smb-client-don-t-use-read-data-that-failed-signature-verification.patch
+ApplyPatch 3387-smb-client-convert-dfs-prefix-from-cache-charset-on-reconnect.patch
+ApplyPatch 3388-smb-client-convert-dfs-target-node-name-from-cache-charset-on-mount.patch
+ApplyPatch 3389-smb-client-fix-little-endian-values-in-diagnostic-messages.patch
+ApplyPatch 3390-smb-client-fix-file-name-conversion-on-big-endian-systems.patch
+ApplyPatch 3391-smb-client-unlock-reconnect-mutex-before-putting-session-on-terminate.patch
+ApplyPatch 3392-cachefiles-fix-buffer-size-in-cachefiles-preset-object-xattr.patch
+ApplyPatch 3393-smb-smbdirect-add-smbdirect-socket-get-and-smbdirect-socket-put.patch
+ApplyPatch 3394-smb-client-return-the-real-error-from-smbd-get-connection.patch
+ApplyPatch 3395-smb-client-change-server-smbd-conn-only-under-server-srv-lock.patch
+ApplyPatch 3396-smb-client-pass-server-to-smbd-get-parameters.patch
+ApplyPatch 3397-smb-client-pass-server-to-smbd-register-mr.patch
+ApplyPatch 3398-smb-client-don-t-use-server-smbd-conn-without-a-reference-or-lock.patch
+ApplyPatch 3399-smb-client-don-t-use-zero-rdma-limits-without-a-connection.patch
+ApplyPatch 3400-smb-client-use-a-counter-for-the-nonce-of-encrypted-messages.patch
+ApplyPatch 3401-smb-client-use-clear-and-wake-up-bit-for-the-inode-flag-bits.patch
+ApplyPatch 3402-smb-client-fix-eacces-when-creating-read-only-file-without-o-excl.patch
+ApplyPatch 3403-smb-client-handle-zero-dataoffset-in-cifssmbread.patch
+ApplyPatch 3404-smb-client-fix-shift-of-sid-authority-0-in-sid-to-key-str.patch
+ApplyPatch 3405-rxrpc-fix-kvec-overflow-when-padding-a-path-mtu-probe-ack.patch
+ApplyPatch 3406-smb-client-don-t-let-the-mfsymlinks-probe-overwrite-an-earlier-error.patch
+ApplyPatch 3407-smb-compress-fix-lz77-match-length-on-big-endian.patch
+ApplyPatch 3408-mm-truncate-look-again-if-a-folio-left-the-mapping.patch
+ApplyPatch 3409-xfs-don-t-skip-the-flush-before-shifting-extents.patch
+ApplyPatch 3410-xfs-flush-eof-folio-before-insert-range-size-update.patch
+ApplyPatch 3411-xfs-flush-the-shifted-range-before-changing-the-file.patch
+ApplyPatch 3412-xfs-don-t-change-the-block-map-under-a-dirty-folio.patch
+ApplyPatch 3413-iomap-don-t-punch-delalloc-under-a-dirty-eof-block.patch
+ApplyPatch 3414-xfs-test-for-reflink-after-the-dio-write-checks.patch
+ApplyPatch 3415-xfs-refuse-writes-to-files-racing-with-realtime-inode-flag-changes.patch
+ApplyPatch 3416-xfs-refuse-fallocate-racing-with-realtime-flag-changes.patch
+ApplyPatch 3417-xfs-restart-faults-racing-with-realtime-flag-changes.patch
+ApplyPatch 3418-xfs-don-t-enable-dax-on-zoned-inodes.patch
+ApplyPatch 3419-xfs-take-the-mmaplock-in-xfs-fileattr-set.patch
+ApplyPatch 3420-xfs-test-for-realtime-and-reflink-under-the-pnfs-locks.patch
+ApplyPatch 3421-xfs-recheck-direct-write-alignment-after-write-checks.patch
+ApplyPatch 3422-xfs-force-all-shared-extent-swap-to-use-rmap-shared-path.patch
+ApplyPatch 3423-xfs-mark-the-inode-preallocated-for-pnfs-write-layouts-past-eof.patch
+ApplyPatch 3424-xfs-add-a-flag-to-convert-unwritten-extents-without-allocating-blocks.patch
+ApplyPatch 3425-xfs-refuse-a-pnfs-layoutcommit-of-a-range-without-blocks.patch
+ApplyPatch 3426-xfs-clamp-a-pnfs-layoutcommit-extent-before-computing-its-end.patch
+ApplyPatch 3427-xfs-cap-the-block-count-of-xfs-iomap-write-direct-at-one-extent.patch
+ApplyPatch 3428-xfs-clamp-the-pnfs-layout-range-to-the-maximum-file-size.patch
+ApplyPatch 3429-xfs-wait-for-direct-i-o-before-swapping-extents.patch
+ApplyPatch 3430-xfs-break-layouts-before-swapping-extents.patch
+ApplyPatch 3431-mm-page-alloc-thp-prevent-reclaim-for-gfp-thisnode-thp-allocations.patch
+ApplyPatch 3432-mm-page-alloc-ignore-the-exact-initial-compaction-result.patch
+ApplyPatch 3433-mm-page-alloc-refactor-the-initial-compaction-handling.patch
+ApplyPatch 3434-mm-page-alloc-simplify-alloc-pages-slowpath-flow.patch
+ApplyPatch 3435-mm-page-alloc-reset-can-retry-reserves-when-the-slowpath-restarts.patch
+ApplyPatch 3436-hwmon-w83792d-fix-incorrect-struct-cast-in-show-temp1-and-store-temp1.patch
+ApplyPatch 3437-mm-filemap-stop-fault-around-when-the-walk-steps-back.patch
+ApplyPatch 3438-scsi-target-iscsi-check-for-existing-sessions-only-after-authentication.patch
+ApplyPatch 3439-s390-cert-store-fix-cs-keyring-reference-leak-in-fill-cs-keyring.patch
+ApplyPatch 3440-s390-cert-store-fix-potential-use-after-free-caused-by-find-cs-keyring.patch
+ApplyPatch 3441-tpm-make-the-tpm-character-devices-non-seekable.patch
+ApplyPatch 3442-nvmet-tcp-reject-unsolicited-h2cdata-pdus.patch
+ApplyPatch 3443-bpf-free-reuseport-cbpf-prog-after-rcu-grace-period.patch
+ApplyPatch 3444-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
+ApplyPatch 3445-xdp-reject-clones-that-overrun-skb-shared-info-tailroom.patch
+ApplyPatch 3446-perf-x86-amd-lbr-fix-kernel-address-leakage.patch
+ApplyPatch 3447-perf-x86-amd-brs-fix-kernel-address-leakage.patch
+ApplyPatch 3448-ceph-fix-uaf-in-check-new-map-on-session-freed-during-unlock.patch
+ApplyPatch 3449-net-openvswitch-fix-use-after-free-of-the-flow-table-mask-array.patch
+ApplyPatch 3450-s390-dasd-fix-undersized-format-check-buffer.patch
+ApplyPatch 3451-crypto-rsassa-pkcs1-reject-undersized-keys-when-signing.patch
+ApplyPatch 3452-crypto-rsassa-pkcs1-reject-undersized-keys-when-verifying.patch
+ApplyPatch 3453-nvmet-prevent-double-free-after-metadata-sgl-allocation-failure.patch
+ApplyPatch 3454-cipso-fix-optlen-corruption-in-cipso-v4-delopt.patch
+ApplyPatch 3455-cipso-stop-modifying-live-ip-options-rcu.patch
+ApplyPatch 3456-dm-snapshot-split-discards-on-chunk-boundaries.patch
+ApplyPatch 3457-nvmet-tcp-limit-the-connections-accepted-per-work-run.patch
+ApplyPatch 3458-wifi-ath11k-implement-ce-interrupt-enable-disable-for-ahb.patch
+ApplyPatch 3459-wifi-ath11k-disable-interrupts-during-firmware-crash-recovery.patch
+ApplyPatch 3460-wifi-ath11k-unregister-pm-notifier-on-qmi-init-failure-path.patch
+ApplyPatch 3461-wifi-ath11k-fix-unbalanced-irq-enable-disable-during-suspend-resume.patch
+ApplyPatch 3462-wifi-ath11k-fix-locking-problem-in-ath11k-dp-rx-tid-del-func.patch
+ApplyPatch 3463-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx-payload-shift.patch
+ApplyPatch 3464-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-retry.patch
+ApplyPatch 3465-wifi-rtw88-sdio-zero-the-padding-added-to-a-tx-transfer.patch
+ApplyPatch 3466-wifi-ath9k-delete-channel-context-timers-on-deinit.patch
+ApplyPatch 3467-wifi-mt76-mt76x02-validate-tx-status-rate-index-before-mac80211-handoff.patch
+ApplyPatch 3468-wifi-mt76-take-rcu-read-lock-in-the-usb-sdio-tx-completion-path.patch
+ApplyPatch 3469-wifi-ath12k-validate-mac-phy-capability-count-before-saving.patch
+ApplyPatch 3470-wifi-mac80211-fix-use-after-free-when-mlo-link-setup-is-rolled-back.patch
+ApplyPatch 3471-wifi-mac80211-fix-use-after-free-on-ttlm-disconnect.patch
+ApplyPatch 3472-wifi-cfg80211-preserve-mesh-a-msdu-lengths-when-adding-mesh-headers.patch
+ApplyPatch 3473-wifi-mac80211-mesh-don-t-linearize-skbs-unnecessarily.patch
+ApplyPatch 3474-wifi-mac80211-drain-link-readers-before-stopping-removed-links.patch
+ApplyPatch 3475-cpu-hotplug-preserve-per-instance-callback-errors.patch
+ApplyPatch 3476-cpu-hotplug-bound-hotplug-states-sysfs-output.patch
+ApplyPatch 3477-perf-core-fix-slow-perf-event-task-exit-with-lbr-callstacks.patch
+ApplyPatch 3478-perf-fix-uaf-in-attach-task-ctx-data.patch
+ApplyPatch 3479-nvmet-tcp-bound-sgl-data-length-before-allocating-command-buffers.patch
+ApplyPatch 3480-nvmet-tcp-fix-stale-comment-on-nvmet-tcp-maxh2cdata.patch
+ApplyPatch 3481-nvmet-tcp-advertise-a-4-mib-mdts-limit.patch
+ApplyPatch 3482-ceph-put-folios-not-suitable-for-writeback.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -3570,7 +4539,6 @@ ApplyPatch 2056-net-smc-reject-chid-0-accept-that-matches-an-empty-ism-dev-slot.
 ApplyPatch 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 ApplyPatch 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
 ApplyPatch 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
-ApplyPatch 2063-kvm-s390-pci-reject-adapter-interrupt-forwarding-if-already-enabled.patch
 ApplyPatch 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 ApplyPatch 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
 
@@ -6193,14 +7161,14 @@ fi\
 #
 #
 %changelog
-* Fri Dec 11 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.25.1
+* Tue Dec 15 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.27.1
 - Debrand for AlmaLinux OS
 - Use AlmaLinux OS secure boot cert
 
-* Fri Dec 11 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.25.1
+* Tue Dec 15 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.27.1
 - Enable Btrfs support for all kernel variants
 
-* Fri Dec 11 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.25.1
+* Tue Dec 15 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.27.1
 - can: j1939: j1939_session_new(): fix skb reference counting [RHEL-162260]
   {CVE-2024-56645}
 - wifi: mt76: mt7925: fix crash in reset link replay [RHEL-237527]
@@ -6232,8 +7200,6 @@ fi\
   {CVE-2026-74631}
 - net/packet: avoid fanout hook re-registration after unregister [RHEL-246967]
   {CVE-2026-68338}
-- KVM: s390: pci: Reject adapter interrupt forwarding if already enabled
-  [RHEL-277647] {CVE-2026-74515}
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - ceph: pass cred pointer to ceph_mds_auth_match()
 - ceph: fix cred leak in ceph_mds_check_access() {CVE-2024-56563}
@@ -6251,6 +7217,510 @@ fi\
 - be2iscsi: bring back deprecated PCI ids
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
+
+* Mon Dec 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.27.1.el10_3]
+- ceph: put folios not suitable for writeback (CKI Backport Bot) [RHEL-327395] {CVE-2026-52960}
+- nvmet-tcp: advertise a 4 MiB MDTS limit (Chris Leech) [RHEL-294823]
+- nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA (Chris Leech) [RHEL-294823]
+- nvmet-tcp: bound SGL data length before allocating command buffers (CKI Backport Bot) [RHEL-294823] {CVE-2026-80789}
+- perf: Fix UAF in attach_task_ctx_data() (Vratislav Bendel) [RHEL-319553] {CVE-2026-139214}
+- perf/core: Fix slow perf_event_task_exit() with LBR callstacks (Vratislav Bendel) [RHEL-319553]
+- cpu: hotplug: Bound hotplug states sysfs output (Rafael Aquini) [RHEL-326738] {CVE-2026-72066}
+- cpu: hotplug: Preserve per instance callback errors (Rafael Aquini) [RHEL-326738] {CVE-2026-72067}
+- wifi: mac80211: drain link readers before stopping removed links (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-143068}
+- wifi: mac80211: mesh: don't linearize SKBs unnecessarily (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-143216}
+- wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers (Jose Ignacio Tornos Martinez) [RHEL-321600 RHEL-321809] {CVE-2026-143070}
+- wifi: mac80211: fix use-after-free on TTLM disconnect (Jose Ignacio Tornos Martinez) [RHEL-321600 RHEL-321693] {CVE-2026-143063}
+- wifi: mac80211: fix use-after-free when MLO link setup is rolled back (Jose Ignacio Tornos Martinez) [RHEL-321600 RHEL-321773] {CVE-2026-143069}
+- wifi: ath12k: validate MAC/PHY capability count before saving (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-138852}
+- wifi: mt76: take rcu_read_lock in the USB/SDIO tx completion path (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-138885}
+- wifi: mt76: mt76x02: validate TX-status rate index before mac80211 handoff (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-142844}
+- wifi: ath9k: delete channel-context timers on deinit (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-99452}
+- wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-139688}
+- wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry (Jose Ignacio Tornos Martinez) [RHEL-321202 RHEL-321600] {CVE-2026-139738}
+- wifi: ath12k: fix stale skb pointers after aligned TX payload shift (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-142930}
+- wifi: ath11k: fix locking problem in ath11k_dp_rx_tid_del_func() (Jose Ignacio Tornos Martinez) [RHEL-318778 RHEL-321600] {CVE-2026-139739}
+- wifi: ath11k: fix unbalanced IRQ enable/disable during suspend/resume (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-139761}
+- wifi: ath11k: unregister PM notifier on QMI init failure path (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-139761}
+- wifi: ath11k: disable interrupts during firmware crash recovery (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-139763}
+- wifi: ath11k: implement CE interrupt enable/disable for AHB (Jose Ignacio Tornos Martinez) [RHEL-321600] {CVE-2026-139763}
+- nvmet-tcp: limit the connections accepted per work run (CKI Backport Bot) [RHEL-323046] {CVE-2026-143284}
+- dm snapshot: split discards on chunk boundaries (CKI Backport Bot) [RHEL-321648] {CVE-2026-143020}
+- cipso: stop modifying live ip_options_rcu (CKI Backport Bot) [RHEL-319592] {CVE-2026-139788}
+- cipso: fix optlen corruption in cipso_v4_delopt() (CKI Backport Bot) [RHEL-319592] {CVE-2026-139788}
+- nvmet: prevent double-free after metadata SGL allocation failure (CKI Backport Bot) [RHEL-319536] {CVE-2026-139159}
+- crypto: rsassa-pkcs1 - reject undersized keys when verifying (Vladislav Dronov) [RHEL-318669] {CVE-2026-142928}
+- crypto: rsassa-pkcs1 - reject undersized keys when signing (Vladislav Dronov) [RHEL-318669] {CVE-2026-139706}
+- s390/dasd: Fix undersized format-check buffer (CKI Backport Bot) [RHEL-315469] {CVE-2026-80710}
+- net: openvswitch: fix use-after-free of the flow table mask array (CKI Backport Bot) [RHEL-316859] {CVE-2026-97611}
+- ceph: fix UAF in check_new_map() on session freed during unlock (Ilya Dryomov) [RHEL-294206] {CVE-2026-89654}
+- perf/x86/amd/brs: Fix kernel address leakage (Anubhav Shelat) [RHEL-301377] {CVE-2026-72237}
+- perf/x86/amd/lbr: Fix kernel address leakage (Anubhav Shelat) [RHEL-301377] {CVE-2026-72237}
+- xdp: reject clones that overrun skb_shared_info tailroom (CKI Backport Bot) [RHEL-301720] {CVE-2026-74616}
+- KVM: s390: pci: Reject adapter interrupt forwarding if already enabled (CKI Backport Bot) [RHEL-284749] {CVE-2026-74515}
+
+* Fri Dec 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.26.1.el10_3]
+- redhat: def_variants.yaml.rhel: pin modules-partner kmods (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: change log.error to log.warning when default pkg set (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: make pick_best() deterministic on tied packages (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: add ignore_deps rule option (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: don't create logfile automatically (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: clean up logging imports (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: strip lines when parsing depmod file (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: fix typo in _check_preffered_pkg (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: error on unknown package dependency (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: avoid mutable default arguments (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: handle .zst and .gz compressed modules (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: fix Exception string formatting (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: detect dependency cycles in get_topo_order() (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: fix do_rpm_mapping_test() (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: simplify algorithm (Jan Stancek) [RHEL-329081]
+- redhat: filtermods.py: add new tests (Jan Stancek) [RHEL-329081]
+- bpf: Free reuseport cBPF prog after RCU grace period. (CKI Backport Bot) [RHEL-329156] {CVE-2026-52910}
+- nvmet-tcp: reject unsolicited H2CData PDUs (CKI Backport Bot) [RHEL-293875] {CVE-2026-89968}
+- tpm: Make the TPM character devices non-seekable (CKI Backport Bot) [RHEL-326704] {CVE-2026-72135}
+- s390/cert_store: Fix potential use-after-free caused by find_cs_keyring() (CKI Backport Bot) [RHEL-325625] {CVE-2026-143774}
+- s390/cert_store: Fix cs_keyring reference leak in fill_cs_keyring() (CKI Backport Bot) [RHEL-325625] {CVE-2026-143774}
+- scsi: target: iscsi: Check for existing sessions only after authentication (CKI Backport Bot) [RHEL-325514] {CVE-2026-143507}
+- mm/filemap: stop fault-around when the walk steps back (CKI Backport Bot) [RHEL-325293] {CVE-2026-143568}
+- hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1() (CKI Backport Bot) [RHEL-325096] {CVE-2026-143587}
+- mm/page_alloc: reset can_retry_reserves when the slowpath restarts (CKI Backport Bot) [RHEL-286332]
+- mm/page_alloc: simplify __alloc_pages_slowpath() flow (CKI Backport Bot) [RHEL-286332]
+- mm/page_alloc: refactor the initial compaction handling (CKI Backport Bot) [RHEL-286332]
+- mm/page_alloc: ignore the exact initial compaction result (CKI Backport Bot) [RHEL-286332]
+- mm, page_alloc, thp: prevent reclaim for __GFP_THISNODE THP allocations (CKI Backport Bot) [RHEL-286332]
+- xfs: break layouts before swapping extents (Carlos Maiolino) [RHEL-325247] {CVE-2026-143527}
+- xfs: wait for direct I/O before swapping extents (Carlos Maiolino) [RHEL-325545] {CVE-2026-143526}
+- xfs: clamp the pNFS layout range to the maximum file size (Carlos Maiolino) [RHEL-311859] {CVE-2026-99677}
+- xfs: cap the block count of xfs_iomap_write_direct() at one extent (Carlos Maiolino) [RHEL-311859] {CVE-2026-99677}
+- xfs: clamp a pNFS LAYOUTCOMMIT extent before computing its end (Carlos Maiolino) [RHEL-311859] {CVE-2026-99677}
+- xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks (Carlos Maiolino) [RHEL-311850] {CVE-2026-99679}
+- xfs: add a flag to convert unwritten extents without allocating blocks (Carlos Maiolino) [RHEL-311859] {CVE-2026-99677}
+- xfs: mark the inode preallocated for pNFS write layouts past EOF (Carlos Maiolino) [RHEL-311859] {CVE-2026-99677}
+- xfs: force all shared extent swap to use rmap shared path (Carlos Maiolino) [RHEL-304808]
+- xfs: recheck direct write alignment after write checks (Carlos Maiolino) [RHEL-304808]
+- xfs: test for realtime and reflink under the pNFS locks (Carlos Maiolino) [RHEL-304808]
+- xfs: take the MMAPLOCK in xfs_fileattr_set() (Carlos Maiolino) [RHEL-304808]
+- xfs: don't enable DAX on zoned inodes (Carlos Maiolino) [RHEL-304808]
+- xfs: restart faults racing with realtime flag changes (Carlos Maiolino) [RHEL-304808]
+- xfs: refuse fallocate racing with realtime flag changes (Carlos Maiolino) [RHEL-304808]
+- xfs: refuse writes to files racing with realtime inode flag changes (Carlos Maiolino) [RHEL-304808]
+- xfs: test for reflink after the dio write checks (Carlos Maiolino) [RHEL-304808]
+- iomap: don't punch delalloc under a dirty EOF block (Carlos Maiolino) [RHEL-304808]
+- xfs: don't change the block map under a dirty folio (Carlos Maiolino) [RHEL-304808]
+- xfs: flush the shifted range before changing the file (Carlos Maiolino) [RHEL-304808]
+- xfs: flush eof folio before insert range size update (Carlos Maiolino) [RHEL-304808]
+- xfs: don't skip the flush before shifting extents (Carlos Maiolino) [RHEL-304808]
+- mm/truncate: look again if a folio left the mapping (Carlos Maiolino) [RHEL-304808]
+- smb: compress: fix LZ77 match length on big-endian (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't let the mfsymlinks probe overwrite an earlier error (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix kvec overflow when padding a path-MTU probe ACK (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix shift of SID authority[0] in sid_to_key_str() (Paulo Alcantara) [RHEL-321287]
+- smb: client: handle zero DataOffset in CIFSSMBRead() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix -EACCES when creating read-only file without O_EXCL (Paulo Alcantara) [RHEL-321287]
+- smb: client: use clear_and_wake_up_bit() for the inode flag bits (Paulo Alcantara) [RHEL-321287]
+- smb: client: use a counter for the nonce of encrypted messages (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't use zero RDMA limits without a connection (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't use server->smbd_conn without a reference or lock (Paulo Alcantara) [RHEL-321287]
+- smb: client: pass server to smbd_register_mr() (Paulo Alcantara) [RHEL-321287]
+- smb: client: pass server to smbd_get_parameters() (Paulo Alcantara) [RHEL-321287]
+- smb: client: change server->smbd_conn only under server->srv_lock (Paulo Alcantara) [RHEL-321287]
+- smb: client: return the real error from smbd_get_connection() (Paulo Alcantara) [RHEL-321287]
+- smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put() (Paulo Alcantara) [RHEL-321287]
+- cachefiles: fix buffer size in cachefiles_preset_object_xattr() (Paulo Alcantara) [RHEL-321287]
+- smb: client: unlock reconnect_mutex before putting session on terminate (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix file name conversion on big-endian systems (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix little-endian values in diagnostic messages (Paulo Alcantara) [RHEL-321287]
+- smb: client: convert DFS target node name from cache charset on mount (Paulo Alcantara) [RHEL-321287]
+- smb: client: convert DFS prefix from cache charset on reconnect (Paulo Alcantara) [RHEL-321287]
+- redhat/configs: enable CONFIG_AF_RXRPC_KUNIT_TEST (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't use read data that failed signature verification (Paulo Alcantara) [RHEL-321287]
+- smb: client: do not let the server grow a write subrequest (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix busy dentry on unmount from persistent handle reopen (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix busy dentry and inode on unmount from late oplock break (Paulo Alcantara) [RHEL-321287]
+- smb: client: fail SMB2 responses with a bad signature (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix times assignments in cifs_posix_to_fattr() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix negative timestamps being read from smb (Paulo Alcantara) [RHEL-321287]
+- smb: client: convert path_consumed to mount charset units (Paulo Alcantara) [RHEL-321287]
+- smb: client: flush deferred handles of other names before a hard link open (Paulo Alcantara) [RHEL-321287]
+- smb: client: hold the inode across cifs_oplock_break() (Paulo Alcantara) [RHEL-321287] {CVE-2026-143041}
+- smb: client: stop reconnecting and replaying during a forced unmount (Paulo Alcantara) [RHEL-321287]
+- smb: client: fail writeback sends and reopens fast when the server is gone (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't replay handle reopens inside SMB2_open() (Paulo Alcantara) [RHEL-321287]
+- smb: client: let umount -f stop waiting for reconnects on hard mounts (Paulo Alcantara) [RHEL-321287]
+- smb: client: retry writeback after losing the connection, share or handle (Paulo Alcantara) [RHEL-321287]
+- smb: client: retry writes that couldn't be issued due to a reconnect (Paulo Alcantara) [RHEL-321287] {CVE-2026-143037}
+- smb: client: don't block dying tasks waiting for writeback on fsync (Paulo Alcantara) [RHEL-321287] {CVE-2026-143045}
+- smb: client: retry writeback on interrupts and allocation failures (Paulo Alcantara) [RHEL-321287] {CVE-2026-143038}
+- smb: client: don't fail writeback preparation if the task is dying (Paulo Alcantara) [RHEL-321287]
+- smb: client: issue writes from a worker if the task is dying (Paulo Alcantara) [RHEL-321287] {CVE-2026-143040}
+- smb: client: don't block dying tasks waiting for writeback on close (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't spend read retries on reads cut short by a reconnect (Paulo Alcantara) [RHEL-321287]
+- smb: client: don't retry failed writes forever regardless of mount options (Paulo Alcantara) [RHEL-321287] {CVE-2026-143033}
+- smb: client: don't give up writeback on the first replayable error (Paulo Alcantara) [RHEL-321287] {CVE-2026-143034}
+- smb: client: let umount -f abort retried reads and writes (Paulo Alcantara) [RHEL-321287] {CVE-2026-143039}
+- netfs: don't hang a read whose retry is abandoned (Paulo Alcantara) [RHEL-321287] {CVE-2026-143132}
+- netfs: keep the prepare_read errno when abandoning read retries (Paulo Alcantara) [RHEL-321287]
+- netfs: preserve prepare_write errno on reissue (Paulo Alcantara) [RHEL-321287] {CVE-2026-143133}
+- smb: client: don't write back through O_DIRECT handles (Paulo Alcantara) [RHEL-321287] {CVE-2026-143032}
+- smb: client: hold server ref while queueing reconnect work (Paulo Alcantara) [RHEL-321287] {CVE-2026-143042}
+- smb: client: fix double conversion of DFS path in setup_dfs_ref() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix out-of-bounds read in dfs_parse_target_referral() (Paulo Alcantara) [RHEL-321287] {CVE-2026-143043}
+- smb: client: compare owner and group SIDs using their encoded lengths (Paulo Alcantara) [RHEL-321287] {CVE-2026-143046}
+- smb: client: validate descriptor headers before query result allocation (Paulo Alcantara) [RHEL-321287] {CVE-2026-143035}
+- smb: client: fix OOB write when compounding SMB2_IOCTL with encryption (Paulo Alcantara) [RHEL-321287] {CVE-2026-143044}
+- smb: client: skip NULL channel in __cifs_put_smb_ses() (Paulo Alcantara) [RHEL-321287] {CVE-2026-143036}
+- smb: client: bound invalid NTLMSSP signature diagnostic (Paulo Alcantara) [RHEL-321287] {CVE-2026-143047}
+- treewide: refresh kmalloc_obj() conversions [cifs] (Paulo Alcantara) [RHEL-321287]
+- smb: client: validate SMB1 EA list bounds before parsing (Paulo Alcantara) [RHEL-321287] {CVE-2026-99379}
+- smb: client: stop processing a read response after a receive error (Paulo Alcantara) [RHEL-321287] {CVE-2026-99295}
+- smb: client: don't resurrect an exiting tcon from cached dir workers (Paulo Alcantara) [RHEL-321287] {CVE-2026-99386}
+- smb: smbdirect: fix buffer length underflow in RDMA transfers (Paulo Alcantara) [RHEL-321287] {CVE-2026-99388}
+- smb: client: fix early procfs exposure race (Paulo Alcantara) [RHEL-321287] {CVE-2026-99548}
+- smb: client: fix slab-out-of-bounds write in id_mode_to_cifs_acl() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99292}
+- smb: client: hold server info until cifsd exits (Paulo Alcantara) [RHEL-321287] {CVE-2026-99426}
+- smb: client: fix fiemap wild read on empty truncated response (Paulo Alcantara) [RHEL-321287] {CVE-2026-99274}
+- smb: client: validate the data area in SMB2_read() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99272}
+- smb: client: reject short SESSION_SETUP responses (Paulo Alcantara) [RHEL-321287] {CVE-2026-99275}
+- netfs: Restore selective debug mask handling (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix buffer overflow in SMB2_tcon() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99385}
+- smb: client: validate NT transaction response layout and offsets (Paulo Alcantara) [RHEL-321287] {CVE-2026-99380}
+- smb: client: bound POSIX lock data area by response length (Paulo Alcantara) [RHEL-321287] {CVE-2026-99387}
+- smb: smbdirect: don't WARN on an unexpected receive opcode (Paulo Alcantara) [RHEL-321287] {CVE-2026-139231}
+- smb: smbdirect: don't hand out already failed sockets in smbdirect_socket_accept() (Paulo Alcantara) [RHEL-321287]
+- smb: smbdirect: release failed pending sockets of a listener (Paulo Alcantara) [RHEL-321287] {CVE-2026-99563}
+- smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED in smbdirect_socket_destroy_sync() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99564}
+- fscache, cachefiles: Fix resize handling (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Fix unset error when calling netfs_prepare_write_failed() (Paulo Alcantara) [RHEL-321287]
+- netfs: remove unused fscache_internal.h header (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Preset the state xattr when creating a new file (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Don't rely on backing fs storage map for most use cases (Paulo Alcantara) [RHEL-321287]
+- smb: client: reclaim credits for decrypted reads with no matching mid (Paulo Alcantara) [RHEL-321287] {CVE-2026-99383}
+- smb: client: do not pass a NULL buf to is_oplock_break() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99549}
+- rxrpc: Fix return in rxrpc_recvmsg_data() for service calls (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix double IRQ enablement (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix sendmsg length (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix aborting in rxperf test server (Paulo Alcantara) [RHEL-321287]
+- afs: Fix afs to abort the rxrpc call on send error (Paulo Alcantara) [RHEL-321287] {CVE-2026-99348}
+- rxrpc: Fix lack of short-send handling in rxrpc_kernel_send_data() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99349}
+- rxrpc: Fix update of call->tx_pending without holding lock (Paulo Alcantara) [RHEL-321287] {CVE-2026-99350}
+- rxrpc: Fix rxperf test rxgk key kvno to be 0 (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Revert "rxrpc: rxperf: Fix missing decoding of terminal magic cookie" (Paulo Alcantara) [RHEL-321287]
+- smb: client: require stable pages for SMB compression (Paulo Alcantara) [RHEL-321287]
+- smb: client: allocate struct SMB2_sess_data on the stack (Paulo Alcantara) [RHEL-321287]
+- smb: client: allocate struct sess_data on the stack (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from CIFSSMBRenameOpenFile() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from SMBLegacyOpen() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from CIFSPOSIXCreate() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from CIFSPOSIXDelFile() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from ->tree_connect() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from cifs_setup_session() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from ->sess_setup() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop unused nls_table arg from decode_ascii_ssetup() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from decode_unicode_ssetup() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop unused nls_table arg from ascii_ssetup_strings() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from unicode_ssetup_strings() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop unused nls_table arg from ascii_domain_string() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from unicode_domain_string() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop unused nls_table arg from ascii_oslm_strings() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_auth_blob() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_smb3_negotiate_blob() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from build_ntlmssp_negotiate_blob() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from setup_ntlmv2_rsp() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from calc_ntlmv2_hash() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from build_avpair_blob() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from ->set_EA() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from CIFSSMBSetPathInfo() (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop redundant nls_table arg from SMBSetInformation() (Paulo Alcantara) [RHEL-321287]
+- smb: client: size smb2_compound_vars.qi_iov for the padding iov (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove unused num_acl_set stat from cifs_tcon (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove write-only signing_negotiated from TCP_Server_Info (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove write-only sec_kerberosu2u from TCP_Server_Info (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove write-only max_rw from TCP_Server_Info (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove unused overrideSecFlg from struct cifs_ses (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove the internal CIFS version number (Paulo Alcantara) [RHEL-321287]
+- smb: client: clean up cifs_buf_release() (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out Unix caps assignment (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out time conversion debug message (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out CIFSSMBWinSetPerms() call (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out QPathInfo debug message (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out LOCK_RSP declaration (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out write debug message (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out oplock assignment (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out cancel_*_requests() calls (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out i_flags assignment (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove commented-out ntlmv2_support definition (Paulo Alcantara) [RHEL-321287]
+- smb: client: log the selected security type on session setup failure (Paulo Alcantara) [RHEL-321287]
+- smb: client: avoid breaking the file lease when probing mfsymlinks (Paulo Alcantara) [RHEL-321287]
+- smb: client: set lease_granted before revalidating inode in cifs_nt_open() (Paulo Alcantara) [RHEL-321287]
+- smb: client: rename mfsymlink helpers to the smb2_ prefix (Paulo Alcantara) [RHEL-321287]
+- smb: client: drop the redundant name bounds in cifs_filldir() (Paulo Alcantara) [RHEL-321287]
+- smb: client: reject short or out-of-range FIND response parameters (Paulo Alcantara) [RHEL-321287] {CVE-2026-99381}
+- smb: client: reject FIND data areas that run past the received response (Paulo Alcantara) [RHEL-321287] {CVE-2026-99382}
+- smb: client: fix OOB read in the SMB_FIND_FILE_UNIX name scan (Paulo Alcantara) [RHEL-321287] {CVE-2026-142790}
+- smb: client: fix OOB read of the resume name sent in TRANS2_FIND_NEXT2 (Paulo Alcantara) [RHEL-321287] {CVE-2026-99384}
+- smb: client: fix OOB last_entry pointer from unbounded LastNameOffset (Paulo Alcantara) [RHEL-321287] {CVE-2026-99427}
+- smb: client: fix use-after-free infoleak via the readdir resume name (Paulo Alcantara) [RHEL-321287] {CVE-2026-99526}
+- smb: client: fix use-after-free in cifs_ses_add_channel() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99525}
+- smb: client: fast fail sends if need to reconnect (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Add a tracepoint to log insufficient space errors (Paulo Alcantara) [RHEL-321287]
+- netfs, cachefiles: Add a couple of traces for write failure (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Clean up cachefiles_do_prepare_read() (Paulo Alcantara) [RHEL-321287]
+- netfs: Document the remote size member and its accessors (Paulo Alcantara) [RHEL-321287]
+- netfs: Set subrequest->source at alloc before trace emission (Paulo Alcantara) [RHEL-321287]
+- netfs: Add some functions to wrap the all-queued handling (Paulo Alcantara) [RHEL-321287]
+- netfs: Make deprecated PG_private_2 support opt-in (Paulo Alcantara) [RHEL-321287]
+- nfs: Make NFS_FSCACHE select NETFS_SUPPORT instead of depending on it (Paulo Alcantara) [RHEL-321287]
+- netfs: Add the cache object ID to netfs_read/write tracepoints (Paulo Alcantara) [RHEL-321287]
+- netfs: trace: Rejig a couple of the tracepoints (Paulo Alcantara) [RHEL-321287]
+- netfs: trace: Change the "clear" folio traces to "endwb" (Paulo Alcantara) [RHEL-321287]
+- netfs: Remove the writethrough code (Paulo Alcantara) [RHEL-321287]
+- netfs: Use uoff_t instead of unsigned long long and loff_t (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Fix path of the "debug" module parameter in help paragraph (Paulo Alcantara) [RHEL-321287]
+- afs: free the super info after a grace period (Paulo Alcantara) [RHEL-321287]
+- smb: client: split cifsFileInfo bitfields to avoid shared-byte RMW races (Paulo Alcantara) [RHEL-321287] {CVE-2026-98681}
+- smb: client: require stable pages for signed connections (Paulo Alcantara) [RHEL-321287]
+- smb: client: distinguish real EOF from a stale remote_i_size on read (Paulo Alcantara) [RHEL-321287]
+- netfs: zero the tail of a short DIO/unbuffered read (Paulo Alcantara) [RHEL-321287]
+- smb: client: only require read lease for size-extending preallocate (Paulo Alcantara) [RHEL-321287]
+- netfs: zero gaps in read-gaps folio to avoid writing back stale data (Paulo Alcantara) [RHEL-321287] {CVE-2026-98843}
+- smb: client: only require read lease for size-extending zero range (Paulo Alcantara) [RHEL-321287]
+- smb: client: drain and invalidate before server-side copy/clone (Paulo Alcantara) [RHEL-321287] {CVE-2026-98682}
+- smb: client: flush dirty data before zeroing a range (Paulo Alcantara) [RHEL-321287] {CVE-2026-98683}
+- smb: client: drain outstanding I/O before truncating on O_TRUNC open (Paulo Alcantara) [RHEL-321287]
+- smb: client: flush and commit data before querying allocated ranges (Paulo Alcantara) [RHEL-321287] {CVE-2026-98684}
+- smb: client: discard post-EOF pagecache when extending a file via clone range (Paulo Alcantara) [RHEL-321287] {CVE-2026-98685}
+- smb: client: discard post-EOF pagecache when extending a file via copy range (Paulo Alcantara) [RHEL-321287]
+- smb: client: discard post-EOF pagecache when extending a file via zero range (Paulo Alcantara) [RHEL-321287] {CVE-2026-98686}
+- smb: client: clear post-EOF pagecache when extending a file via truncate (Paulo Alcantara) [RHEL-321287]
+- netfs: clear post-EOF pagecache when extending a file via write (Paulo Alcantara) [RHEL-321287] {CVE-2026-98844}
+- smb: client: use finish_no_open() for non-regular inodes (Paulo Alcantara) [RHEL-321287] {CVE-2026-98451}
+- smb: client: use GFP_KERNEL in get_targets() (Paulo Alcantara) [RHEL-321287]
+- smb: client: update POSIX extension specification references (Paulo Alcantara) [RHEL-321287]
+- smb: client: preserve create-context parsing errors (Paulo Alcantara) [RHEL-321287]
+- smb: client: close completed creates on compound wait errors (Paulo Alcantara) [RHEL-321287] {CVE-2026-98450}
+- smb: client: clean up failed cached directory opens (Paulo Alcantara) [RHEL-321287] {CVE-2026-98452}
+- smb: client: close handle after create-context parsing failure (Paulo Alcantara) [RHEL-321287] {CVE-2026-98453}
+- smb: client: validate POSIX create context length (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix create context out-of-bounds reads (Paulo Alcantara) [RHEL-321287] {CVE-2026-98454}
+- smb: client: delete compound mids on send failure before unlock (Paulo Alcantara) [RHEL-321287] {CVE-2026-98449}
+- cifs: Fix server use-after-free in cifs_chan_skip_or_disable() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98261}
+- smb: client: fix reparse buffer bounds in cifs_query_reparse_point() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98168}
+- smb: client: fix potential OOB read in smb3_enum_snapshots() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98169}
+- smb: client: fix missing iov bounds check in parse_posix_sids() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98405}
+- smb: client: fix OOB struct field reads in move_smb2_ea_to_cifs() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98170}
+- smb: client: reject short Next offsets in parse_server_interfaces() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix missing lower-bound check on DFS referral string offsets (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix server->total_read for compound encrypted PDUs (Paulo Alcantara) [RHEL-321287] {CVE-2026-98167}
+- smb: client: validate minimum PDU size before smb2_get_data_area_len() (Paulo Alcantara) [RHEL-321287]
+- netfs, afs: Fix symlink reading (Paulo Alcantara) [RHEL-321287]
+- netfs: Fix netfs_read_gaps() to use separate sink folios (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix use-after-free of iface in cifs_try_adding_channels() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98173}
+- smb: client: fix fattr leaking on wsl_to_fattr() failure (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix unaligned access in WSL reparse point parser (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix smbd_connection leak on cifs_get_tcp_session() error (Paulo Alcantara) [RHEL-321287] {CVE-2026-98172}
+- smb: client: fix rlist race and missing initialization (Paulo Alcantara) [RHEL-321287] {CVE-2026-98174}
+- smb: client: cancel reconnect work in clean_demultiplex_info() (Paulo Alcantara) [RHEL-321287] {CVE-2026-98175}
+- smb/client: send lease break ACKs thru correct session for multiuser mounts (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix one-byte OOB read in smb2_parse_native_symlink() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97560}
+- smb: client: fail DACL rewrite when the new DACL exceeds 64K (Paulo Alcantara) [RHEL-321287] {CVE-2026-97559}
+- smb: client: fix heap overflow in DACL owner/group rewrite (Paulo Alcantara) [RHEL-321287] {CVE-2026-97555}
+- smb: client: fix file type corruption in cifs_reparse_point_to_fattr() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix file type corruption in posix_reparse_to_fattr() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix file type corruption in wsl_to_fattr() (Paulo Alcantara) [RHEL-321287]
+- smb: client: avoid using uninitialized SIDs in cifs_posix_to_fattr() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97554}
+- smb: client: fix WSL reparse point uid/gid override (Paulo Alcantara) [RHEL-321287]
+- smb: client: honor forceuid/forcegid when mapping SIDs to uid/gid (Paulo Alcantara) [RHEL-321287] {CVE-2026-97561}
+- smb: client: fix uid/gid override in getattr with posix extensions (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix cifsFileInfo reference leak in deferred close (Paulo Alcantara) [RHEL-321287] {CVE-2026-97558}
+- smb: client: avoid leaking refcount when cifs_sb_tlink() fails (Paulo Alcantara) [RHEL-321287] {CVE-2026-97556}
+- smb: client: avoid leaking refcount in cifs_queue_oplock_break() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97557}
+- treewide: refresh kmalloc_obj() conversions [cifs] (Paulo Alcantara) [RHEL-321287]
+- smb: client: fill cache fields after populating cache in copy_ref_data() (Paulo Alcantara) [RHEL-321287]
+- smb: client: pin DFS superblock in iterator callback (Paulo Alcantara) [RHEL-321287] {CVE-2026-97562}
+- smb: client: reject userspace cifs.idmap descriptions (Paulo Alcantara) [RHEL-321287] {CVE-2026-97564}
+- smb: client: reject out-of-bounds DataOffset in CIFSSMBRead() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97563}
+- smb: client: reject short READ responses in CIFSSMBRead() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97565}
+- afs: Clear stale peer app data after address list changes (Paulo Alcantara) [RHEL-321287] {CVE-2026-97583}
+- afs: Fix incorrect free in candidate cleanup in afs_lookup_server() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97584}
+- afs: Fix double-unmap of directory block (Paulo Alcantara) [RHEL-321287] {CVE-2026-97585}
+- afs: Fix missing kunmap in afs_dir_search_bucket() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97586}
+- smb: client: reject SetEA requests that do not fit the request buffer (Paulo Alcantara) [RHEL-321287] {CVE-2026-99109}
+- smb: client: fix data corruption with concurrent writes and O_TRUNC (Paulo Alcantara) [RHEL-321287] {CVE-2026-99111}
+- cachefiles: Fix potential UAF/KASAN warning (Paulo Alcantara) [RHEL-321287] {CVE-2026-98117}
+- netfs: Fix read progress reporting (Paulo Alcantara) [RHEL-321287]
+- netfs: Mark folios with COPY_TO_CACHE whilst issuing subreqs (Paulo Alcantara) [RHEL-321287]
+- netfs: Fix readahead synchronisation issues by loading all folios upfront (Paulo Alcantara) [RHEL-321287] {CVE-2026-98118}
+- netfs: break unbuffered write when netfs_alloc_subrequest() fails (Paulo Alcantara) [RHEL-321287] {CVE-2026-98119}
+- netfs: Fix subreq ref leak (Paulo Alcantara) [RHEL-321287] {CVE-2026-98120}
+- netfs: Fix i_size update for partial transfer (Paulo Alcantara) [RHEL-321287]
+- netfs: Fix error vs transferred passed to ->ki_complete() (Paulo Alcantara) [RHEL-321287]
+- netfs: Fix unbuffered/DIO write partial transfer error return (Paulo Alcantara) [RHEL-321287]
+- netfs: Fix uninitialized return value in netfs_unbuffered_write() (Paulo Alcantara) [RHEL-321287] {CVE-2026-97610}
+- cifs: don't update i_size in cifs_do_truncate without a cached handle (Paulo Alcantara) [RHEL-321287] {CVE-2026-99137}
+- smb: client: fix heap overflow in cifs_do_set_acl() (Paulo Alcantara) [RHEL-321287] {CVE-2026-99110}
+- smb: client: transport: Fix debug printing in __release_mid() (Paulo Alcantara) [RHEL-321287]
+- smb/client: invalidate fscache for fallocate range operations (Paulo Alcantara) [RHEL-321287] {CVE-2026-98124}
+- smb/client: fix stale page cache in insert/collapse range (Paulo Alcantara) [RHEL-321287] {CVE-2026-98125}
+- smb/client: fix integer truncation in collapse range (Paulo Alcantara) [RHEL-321287]
+- smb/client: fix data corruption in emulated insert range (Paulo Alcantara) [RHEL-321287]
+- smb/client: mark file sparse before emulating insert range (Paulo Alcantara) [RHEL-321287]
+- smb/client: validate new EOF for zero range (Paulo Alcantara) [RHEL-321287] {CVE-2026-98126}
+- smb/client: validate new EOF for insert range (Paulo Alcantara) [RHEL-321287] {CVE-2026-98127}
+- cifs: add revalidation on FSCTL failure in smb2_duplicate_extents() (Paulo Alcantara) [RHEL-321287]
+- cifs: fix loff_t underflow in cifs_remap_file_range() when len == 0 (Paulo Alcantara) [RHEL-321287] {CVE-2026-89640}
+- cifs: call pagecache_isize_extended() in cifs_setsize() when extending (Paulo Alcantara) [RHEL-321287] {CVE-2026-89642}
+- smb: client: fix copy-paste error in WSL EA length accounting for $LXDEV (Paulo Alcantara) [RHEL-321287]
+- smb: client: remove redundant NULL check before kfree() (Paulo Alcantara) [RHEL-321287]
+- smb: client: restore the data_offset bound in is_valid_oplock_break() (Paulo Alcantara) [RHEL-321287] {CVE-2026-89630}
+- cifs: clear tcon after cifsFileInfo_put() in cifs_file_set_size() (Paulo Alcantara) [RHEL-321287] {CVE-2026-89641}
+- smb: client: Avoid leaking sensitive data to the heap in connect.c (Paulo Alcantara) [RHEL-321287]
+- smb: client: Clear sensitive stack data in smb1encrypt.c (Paulo Alcantara) [RHEL-321287]
+- smb: client: Clear sensitive stack data in cifsencrypt.c (Paulo Alcantara) [RHEL-321287]
+- smb: client: Clear sensitive stack and heap data in smb2ops.c (Paulo Alcantara) [RHEL-321287]
+- smb: client: Clear sensitive stack data in smb2transport.c (Paulo Alcantara) [RHEL-321287]
+- Revert "cifs: remove all cifs files before kill super" (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix use-before-check of ReparseDataLength in reparse_buf_ptr() (Paulo Alcantara) [RHEL-321287] {CVE-2026-89632}
+- smb: client: fix ALIGN() overflow in symlink_data() error context loop (Paulo Alcantara) [RHEL-321287] {CVE-2026-89634}
+- smb: client: simplify __build_path_from_dentry_optional_prefix() (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix UAF and buffer leak in cifs_check_trans2() for malformed secondary T2 (Paulo Alcantara) [RHEL-321287] {CVE-2026-89637}
+- smb/client: decode reparse metadata using its payload type (Paulo Alcantara) [RHEL-321287]
+- smb/client: preserve open info type across compound queries (Paulo Alcantara) [RHEL-321287]
+- smb/client: mark missing nlink values as unknown (Paulo Alcantara) [RHEL-321287]
+- cifs: fix clearing stats for fastest execution of each smb2 command (Paulo Alcantara) [RHEL-321287]
+- smb/client: fix nlink of an overwritten open file (Paulo Alcantara) [RHEL-321287]
+- cifs: remove dead size-update blocks in cifs_setattr_unix/nounix (Paulo Alcantara) [RHEL-321287]
+- cifs: remove redundant size-update block in cifs_remap_file_range() (Paulo Alcantara) [RHEL-321287]
+- cifs: add cifs_resize_file_locked() to guard fscache_resize_cookie() under i_rwsem (Paulo Alcantara) [RHEL-321287]
+- cifs: use cifs_invalidate_cache() in cifs_do_truncate() for O_TRUNC (Paulo Alcantara) [RHEL-321287] {CVE-2026-89639}
+- smb: client: clear ce->tgthint in free_tgts() (Paulo Alcantara) [RHEL-321287] {CVE-2026-89636}
+- smb: client: harden DFS cache against invalid target hints (Paulo Alcantara) [RHEL-321287] {CVE-2026-93210}
+- smb: client: set replay flag on the read send-error retry path (Paulo Alcantara) [RHEL-321287]
+- smb: client: fix request buffer leak in smb2_new_read_req() (Paulo Alcantara) [RHEL-321287] {CVE-2026-90125}
+- smb: smbdirect: release pending child sockets outside the handler lock (Paulo Alcantara) [RHEL-321287] {CVE-2026-90171}
+- smb: smbdirect: avoid recursive listen.lock during cleanup (Paulo Alcantara) [RHEL-321287]
+- smb: smbdirect: free completion queues with ib_free_cq() (Paulo Alcantara) [RHEL-321287] {CVE-2026-90173}
+- crypto: krb5 - use kfree_sensitive() for derived key buffers (Paulo Alcantara) [RHEL-321287] {CVE-2026-80924}
+- cachefiles,netfs: sunset ondemand mode (Paulo Alcantara) [RHEL-321287]
+- smb: compress: reject Pattern_V1 when not negotiated (Paulo Alcantara) [RHEL-321287]
+- afs: Fix UAF when sending a message (Paulo Alcantara) [RHEL-321287] {CVE-2026-74506}
+- afs: Fix afs_fs_fetch_data() to subtract transferred from len (Paulo Alcantara) [RHEL-321287]
+- afs: Fix afs_fs_fetch_data() to set call->async (Paulo Alcantara) [RHEL-321287]
+- afs: Fix afs_edit_dir_remove() to get, not find, block 0 (Paulo Alcantara) [RHEL-321287] {CVE-2026-68168}
+- rxrpc: fix io_thread race in rxrpc_wake_up_io_thread() (Paulo Alcantara) [RHEL-321287] {CVE-2026-68334}
+- smb/client: Use EXPORT_SYMBOL_IF_KUNIT() to export symbols in SMB2 (Paulo Alcantara) [RHEL-321287]
+- smb/client: Use EXPORT_SYMBOL_IF_KUNIT() to export symbols (Paulo Alcantara) [RHEL-321287]
+- cachefiles: Fix file burial to take lock when unsetting S_KERNEL_FILE (Paulo Alcantara) [RHEL-321287]
+- afs: Fix unchecked-length string display in debug statement (Paulo Alcantara) [RHEL-321287]
+- afs: Fix the volume AFS_VOLUME_RM_TREE is set on (Paulo Alcantara) [RHEL-321287] {CVE-2026-72371}
+- afs: Fix premature cell exposure through /afs (Paulo Alcantara) [RHEL-321287]
+- afs: Fix lack of locking around modifications of net->cells_dyn_ino (Paulo Alcantara) [RHEL-321287] {CVE-2026-72372}
+- afs: Fix vllist leak (Paulo Alcantara) [RHEL-321287] {CVE-2026-80877}
+- afs: Fix leak of ungot volume (Paulo Alcantara) [RHEL-321287] {CVE-2026-80878}
+- afs: Fix missing NULL pointer check in afs_break_some_callbacks() (Paulo Alcantara) [RHEL-321287] {CVE-2026-72373}
+- afs: Fix callback service message parsers to pass through -EAGAIN (Paulo Alcantara) [RHEL-321287] {CVE-2026-72374}
+- afs: Fix reinitialisation of the inode, in particular ->lock_work (Paulo Alcantara) [RHEL-321287] {CVE-2026-72375}
+- afs: Fix misplaced inc of net->cells_outstanding (Paulo Alcantara) [RHEL-321287] {CVE-2026-72376}
+- afs: check for duplicate servers in VL server list (Paulo Alcantara) [RHEL-321287]
+- afs: Remove erroneous seq |= 1 in volume lookup loop (Paulo Alcantara) [RHEL-321287]
+- afs: use kvfree() to free memory allocated by kvcalloc() (Paulo Alcantara) [RHEL-321287]
+- afs: Fix directory inode initialisation order (Paulo Alcantara) [RHEL-321287]
+- afs: Remove setting of AS_RELEASE_ALWAYS for symlinks and mountpoints (Paulo Alcantara) [RHEL-321287] {CVE-2026-72377}
+- afs: Fix double netfs initialisation in afs_root_iget() (Paulo Alcantara) [RHEL-321287]
+- afs: fix NULL pointer dereference in afs_get_tree() (Paulo Alcantara) [RHEL-321287] {CVE-2026-74426}
+- afs: Fix error code in afs_extract_vl_addrs() (Paulo Alcantara) [RHEL-321287] {CVE-2026-72378}
+- afs: handle CB.InitCallBackState3 requests without a server record (Paulo Alcantara) [RHEL-321287] {CVE-2026-74425}
+- ksmbd: doc: update feature support status for durable handles and compression (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix rxrpc_rotate_tx_rotate() to check there's something to rotate (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix leak of released call in recvmsg(MSG_PEEK) (Paulo Alcantara) [RHEL-321287] {CVE-2026-74432}
+- rxrpc: Fix socket notification race (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix potential infinite loop in rxrpc_recvmsg() (Paulo Alcantara) [RHEL-321287] {CVE-2026-74431}
+- rxrpc: Fix oob challenge leak in cleanup after notification failure (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix the reception of a reply packet before data transmission (Paulo Alcantara) [RHEL-321287] {CVE-2026-74429}
+- afs: Fix uncancelled rxrpc OOB message handler (Paulo Alcantara) [RHEL-321287] {CVE-2026-80885}
+- afs: Fix further netns teardown to cancel the preallocation charger (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix double unlock in rxrpc_recvmsg() (Paulo Alcantara) [RHEL-321287] {CVE-2026-74428}
+- rxrpc: Fix leak of connection from OOB challenge (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix ACKALL packet handling (Paulo Alcantara) [RHEL-321287] {CVE-2026-74430}
+- rxrpc: serialize kernel accept preallocation with socket teardown (Paulo Alcantara) [RHEL-321287] {CVE-2026-74436}
+- afs: Fix netns teardown to cancel the preallocation charger (Paulo Alcantara) [RHEL-321287] {CVE-2026-74427}
+- rxrpc: Fix UAF in rxgk_issue_challenge() (Paulo Alcantara) [RHEL-321287] {CVE-2026-74433}
+- rxrpc: Don't move a peeked OOB message onto the pending queue (Paulo Alcantara) [RHEL-321287] {CVE-2026-74434}
+- net/rxrpc: Reimplement DES-PCBC using DES library (Paulo Alcantara) [RHEL-321287]
+- net/rxrpc: Use local FCrypt-PCBC implementation (Paulo Alcantara) [RHEL-321287]
+- net/rxrpc: Add local FCrypt-PCBC implementation (Paulo Alcantara) [RHEL-321287]
+- afs: Fix the locking used by afs_get_link() (Paulo Alcantara) [RHEL-321287] {CVE-2026-64057}
+- rxrpc: Fix error handling in rxgk_extract_token() (Paulo Alcantara) [RHEL-321287] {CVE-2026-46010}
+- rxrpc: Fix re-decryption of RESPONSE packets (Paulo Alcantara) [RHEL-321287] {CVE-2026-45988}
+- rxrpc: Fix missing validation of ticket length in non-XDR key preparsing (Paulo Alcantara) [RHEL-321287] {CVE-2026-31696}
+- lib/scatterlist: fix temp buffer in extract_user_to_sg() (Paulo Alcantara) [RHEL-321287]
+- lib/scatterlist: fix length calculations in extract_kvec_to_sg (Paulo Alcantara) [RHEL-321287] {CVE-2026-46289}
+- rxrpc: proc: size address buffers for %%pISpc output (Paulo Alcantara) [RHEL-321287] {CVE-2026-31630}
+- rxrpc: Fix key/keyring checks in setsockopt(RXRPC_SECURITY_KEY/KEYRING) (Paulo Alcantara) [RHEL-321287]
+- rxrpc: fix reference count leak in rxrpc_server_keyring() (Paulo Alcantara) [RHEL-321287] {CVE-2026-31634}
+- rxrpc: reject undecryptable rxkad response tickets (Paulo Alcantara) [RHEL-321287] {CVE-2026-31637}
+- rxrpc: Only put the call ref if one was acquired (Paulo Alcantara) [RHEL-321287] {CVE-2026-31638}
+- rxrpc: Fix to request an ack if window is limited (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix key reference count leak from call->key (Paulo Alcantara) [RHEL-321287] {CVE-2026-31639}
+- rxrpc: Fix rack timer warning to report unexpected mode (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix use of wrong skb when comparing queued RESP challenge serial (Paulo Alcantara) [RHEL-321287] {CVE-2026-31640}
+- rxrpc: Fix call removal to use RCU safe deletion (Paulo Alcantara) [RHEL-321287] {CVE-2026-31642}
+- rxrpc: Fix anonymous key handling (Paulo Alcantara) [RHEL-321287]
+- rxrpc: Fix key parsing memleak (Paulo Alcantara) [RHEL-321287] {CVE-2026-31643}
+- rxrpc: Fix key quota calculation for multitoken keys (Paulo Alcantara) [RHEL-321287]
+- rxrpc, afs: Fix missing error pointer check after rxrpc_kernel_lookup_peer() (Paulo Alcantara) [RHEL-321287] {CVE-2026-43463}
+- rxrpc: Fix data-race warning and potential load/store tearing (Paulo Alcantara) [RHEL-321287] {CVE-2026-23118}
+- afs: Add support for RENAME_NOREPLACE and RENAME_EXCHANGE (Paulo Alcantara) [RHEL-321287]
+- Documentation: rxrpc: Demote three sections (Paulo Alcantara) [RHEL-321287]
+- fs: Add uoff_t [cifs] (Paulo Alcantara) [RHEL-321287]
+- net/smc: fix link group ownership in handshake abort (CKI Backport Bot) [RHEL-323345] {CVE-2026-143159}
+- nvmet-tcp: ask for the TLS record type on every receive (CKI Backport Bot) [RHEL-322685] {CVE-2026-143287}
+- hv_netvsc: Stop PPI parsing on invalid metadata (CKI Backport Bot) [RHEL-322631] {CVE-2026-143140}
+- tcp: fix request_sock use-after-free during Fast Open accept() (CKI Backport Bot) [RHEL-322235] {CVE-2026-143150}
+- tcp: fastopen: note that a child socket was created (Sabrina Dubroca) [RHEL-322235] {CVE-2026-143150}
+- nvmet-auth: keep the old keys if the new ones fail (CKI Backport Bot) [RHEL-322164] {CVE-2026-143286}
+- dm-thin: fix data corruption if discard races with regular I/O (CKI Backport Bot) [RHEL-321728] {CVE-2026-143010}
+- mm/vma: avoid spurious write locks when mm->mm_lock_seq overflows (Rafael Aquini) [RHEL-319666] {CVE-2026-139786}
+- mm/mmap_lock: reset maple state on lock_vma_under_rcu() retry (Rafael Aquini) [RHEL-319666]
+- mm: change vma_start_read() to drop RCU lock on failure (Rafael Aquini) [RHEL-319666]
+- mm: limit the scope of vma_start_read() (Rafael Aquini) [RHEL-319666]
+- nsh: limit recursion in nsh_gso_segment() (Antoine Tenart) [RHEL-290994]
+- net: gso: limit recursive IP-in-IP segmentation (Antoine Tenart) [RHEL-290994] {CVE-2026-98853}
+- net: increase IP_TUNNEL_RECURSION_LIMIT to 5 (Antoine Tenart) [RHEL-290994]
+- net: add xmit recursion limit to tunnel xmit functions (Antoine Tenart) [RHEL-290994]
+- tracing: Take trace_array reference when opening options file (Anubhav Shelat) [RHEL-293819] {CVE-2026-90013}
+- nvmet: don't clear sq->ctrl for a Connect with sqsize 0 (CKI Backport Bot) [RHEL-319486] {CVE-2026-139149}
+- scsi: mpi3mr: Fix buffer overflow in BSG passthrough request copy (CKI Backport Bot) [RHEL-319069] {CVE-2026-139735}
+- net: mana: Validate the packet length reported by the NIC (Filippo Storniolo) [RHEL-297773] {CVE-2026-72065}
+- nvmet-auth: reject incomplete DHCHAP messages (CKI Backport Bot) [RHEL-318957] {CVE-2026-139401}
+- nvmet-auth: reject undersized AUTH_SEND payloads (CKI Backport Bot) [RHEL-318957] {CVE-2026-139401}
+- nvmet-auth: take only AUTH_Negotiate for a negotiation (CKI Backport Bot) [RHEL-318927] {CVE-2026-139155}
+- netfilter: nft_set_rbtree: narrow down range completion to anonymous sets (CKI Backport Bot) [RHEL-318732] {CVE-2026-139280}
+- net: mana: preserve kABI when extending gdma_queue for throttle EQEs (ggoklani) [RHEL-318676] {CVE-2026-139795}
+- net: mana: Add support to process throttled EQEs (ggoklani) [RHEL-318676] {CVE-2026-139795}
+- net: mana: guard TX wq object destroy with INVALID_MANA_HANDLE check (ggoklani) [RHEL-318676] {CVE-2026-139795}
+- net: mana: Skip WQ object destruction for uninitialized RXQ (ggoklani) [RHEL-318676] {CVE-2026-139795}
+- scsi: libiscsi_tcp: Prevent R2T range check overflow (CKI Backport Bot) [RHEL-318260] {CVE-2026-99935}
+- mm/memory: constrain generic_access_phys() to page boundary (CKI Backport Bot) [RHEL-318109] {CVE-2026-138867}
+- net/sched: act_pedit: fix TOCTOU heap OOB write in tc offload (CKI Backport Bot) [RHEL-315534] {CVE-2026-72338}
+- erofs: skip sufficiently large global buffers when resizing (CKI Backport Bot) [RHEL-315402] {CVE-2026-89602}
+- media: v4l2-ctrls: validate AV1 tile counts (CKI Backport Bot) [RHEL-316189] {CVE-2026-97575}
+- s390/vfio-ap: fix stale pqap_hook pointer on error in vfio_ap_mdev_set_kvm() (CKI Backport Bot) [RHEL-316101] {CVE-2026-89960}
+- posix-cpu-timers: Prevent freeing a timer which is queued on the expiry list (CKI Backport Bot) [RHEL-316076] {CVE-2026-98258}
+- tracing/histograms: Verify event_call identity when updating synth_event refcount (CKI Backport Bot) [RHEL-314959] {CVE-2026-99233}
+- net: ip6_vti: require CAP_NET_ADMIN in the device netns for changelink (Paolo Abeni) [RHEL-297721] {CVE-2026-72055}
+- ip6_vti: fix incorrect tunnel matching in vti6_tnl_lookup() (Paolo Abeni) [RHEL-300410] {CVE-2026-53221}
+- ip6_vti: set netns_immutable on the fallback device. (Paolo Abeni) [RHEL-300448] {CVE-2026-52909}
+- net: ip6_tunnel: require CAP_NET_ADMIN in the device netns for changelink (Paolo Abeni) [RHEL-297803] {CVE-2026-72051}
+- ip6_tunnel: use skb_cow_head() in ip6_tnl_xmit() (Paolo Abeni) [RHEL-298592] {CVE-2026-89563}
+- ALSA: bcd2000: Fix race between rawmidi and disconnect (CKI Backport Bot) [RHEL-294787] {CVE-2026-80971}
+- ALSA: bcd2000: clear the URB pointers on disconnect (CKI Backport Bot) [RHEL-294787] {CVE-2026-80971}
+- crypto: algif_skcipher - force synchronous processing (Thomas Huth) [RHEL-300311] {CVE-2026-74578}
+- net: bcmgenet: keep RBUF EEE/PM disabled (CKI Backport Bot) [RHEL-298279] {CVE-2026-64125}
+- ipv6: prevent in6_dev_get() from resurrecting inet6_dev (CKI Backport Bot) [RHEL-301688] {CVE-2026-74630}
+- l2tp: pppol2tp: hold reference to session in pppol2tp_ioctl() (CKI Backport Bot) [RHEL-287794] {CVE-2026-53262}
+- ext4: fix out-of-bounds read in ext4_read_inline_dir() (CKI Backport Bot) [RHEL-285639] {CVE-2026-89786}
+- i915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period (Dave Airlie) [RHEL-237129]
 
 * Tue Dec 08 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.25.1.el10_3]
 - KVM: arm64: vgic: Linearise AP list pruning process (Eric Auger) [RHEL-324939]
