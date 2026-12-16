@@ -179,13 +179,13 @@ Summary: The Linux kernel
 %define specrpmversion 6.12.0
 %define specversion 6.12.0
 %define patchversion 6.12
-%define pkgrelease 264.27.1
+%define pkgrelease 264.27.2
 %define kversion 6
 %define tarfile_release 6.12.0-264.9.1.el10_3
 # This is needed to do merge window version magic
 %define patchlevel 12
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 264.27.1%{?buildid}%{?dist}
+%define specrelease 264.27.2%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 6.12.0-264.9.1.el10_3
 
@@ -2388,6 +2388,7 @@ Patch2059: 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.pat
 Patch2062: 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 Patch2079: 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 Patch2080: 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
+Patch2081: 2081-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH DEFINITIONS
 
@@ -4541,6 +4542,7 @@ ApplyPatch 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.pat
 ApplyPatch 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 ApplyPatch 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 ApplyPatch 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
+ApplyPatch 2081-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 %{log_msg "End of patch applications"}
 # END OF PATCH APPLICATIONS
@@ -7161,6 +7163,10 @@ fi\
 #
 #
 %changelog
+* Wed Dec 16 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.27.2
+- tls: set the copy cursor before cloning plaintext {CVE-2026-145930}
+  (upstream 80a141905909, linux-6.12.y 97ae4cfa3f28)
+
 * Tue Dec 15 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.27.1
 - Debrand for AlmaLinux OS
 - Use AlmaLinux OS secure boot cert
