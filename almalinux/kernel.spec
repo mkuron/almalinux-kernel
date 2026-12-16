@@ -49,10 +49,11 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.200.1.el8_10
+%define pkgrelease 553.200.2.el8_10
+%define tarfile_release 553.200.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.200.1%{?dist}
+%define specrelease 553.200.2%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -460,7 +461,7 @@ BuildRequires: xmlto
 BuildRequires: asciidoc
 %endif
 
-Source0: linux-%{specversion}-%{pkgrelease}.tar.xz
+Source0: linux-%{specversion}-%{tarfile_release}.tar.xz
 
 Source9: x509.genkey
 
@@ -570,6 +571,7 @@ Patch2006: 0006-Bring-back-deprecated-pci-ids-to-lpfc-driver.patch
 Patch2007: 0007-Bring-back-deprecated-pci-ids-to-qla4xxx-driver.patch
 Patch2008: 0008-Bring-back-deprecated-pci-ids-to-be2iscsi-driver.patch
 Patch1104: 1104-net-lock-the-socket-in-sock_gettstamp.patch
+Patch1118: 1118-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH DEFINITIONS
 
@@ -1140,9 +1142,9 @@ ApplyOptionalPatch()
   fi
 }
 
-%setup -q -n %{name}-%{specversion}-%{pkgrelease} -c
-cp -v %{SOURCE9000} linux-%{specversion}-%{pkgrelease}/certs/rhel.pem
-mv linux-%{specversion}-%{pkgrelease} linux-%{KVERREL}
+%setup -q -n %{name}-%{specversion}-%{tarfile_release} -c
+cp -v %{SOURCE9000} linux-%{specversion}-%{tarfile_release}/certs/rhel.pem
+mv linux-%{specversion}-%{tarfile_release} linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 
@@ -1160,6 +1162,7 @@ ApplyPatch 0006-Bring-back-deprecated-pci-ids-to-lpfc-driver.patch
 ApplyPatch 0007-Bring-back-deprecated-pci-ids-to-qla4xxx-driver.patch
 ApplyPatch 0008-Bring-back-deprecated-pci-ids-to-be2iscsi-driver.patch
 ApplyPatch 1104-net-lock-the-socket-in-sock_gettstamp.patch
+ApplyPatch 1118-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH APPLICATIONS
 
@@ -2808,6 +2811,10 @@ fi
 #
 #
 %changelog
+* Wed Dec 16 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.200.2
+- tls: set the copy cursor before cloning plaintext {CVE-2026-145930}
+  (upstream 80a141905909, linux-6.1.y 6d1faf94e312)
+
 * Wed Dec 16 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.200.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
