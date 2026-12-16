@@ -370,8 +370,7 @@ static int decode_choose_args(void **p, void *end, struct crush_map *c)
 				goto fail;
 
 			if (arg->ids_size &&
-			    (!c->buckets[bucket_index] ||
-			     arg->ids_size != c->buckets[bucket_index]->size))
+			    arg->ids_size != c->buckets[bucket_index]->size)
 				goto e_inval;
 		}
 
@@ -2775,10 +2774,9 @@ static void get_temp_osds(struct ceph_osdmap *osdmap,
 		}
 	}
 
-	/* primary_temp? (shouldn't ever be a nonexistent or down OSD) */
+	/* primary_temp? */
 	pg = lookup_pg_mapping(&osdmap->primary_temp, pgid);
-	if (pg && !WARN_ON_ONCE(ceph_osd_is_down(osdmap,
-						 pg->primary_temp.osd)))
+	if (pg)
 		temp->primary = pg->primary_temp.osd;
 }
 

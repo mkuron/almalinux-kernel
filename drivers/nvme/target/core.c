@@ -1083,7 +1083,7 @@ int nvmet_req_alloc_sgls(struct nvmet_req *req)
 
 	return 0;
 out_free:
-	nvmet_req_free_sgls(req);
+	sgl_free(req->sg);
 out:
 	return -ENOMEM;
 }

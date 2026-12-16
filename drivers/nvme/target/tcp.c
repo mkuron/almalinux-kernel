@@ -5,8 +5,6 @@
  */
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 #include <linux/module.h>
-#include <linux/log2.h>
-#include <linux/sizes.h>
 #include <linux/init.h>
 #include <linux/slab.h>
 #include <linux/err.h>
@@ -21,16 +19,7 @@
 #include <linux/rh_tasklist_lock.h>
 
 #define NVMET_TCP_DEF_INLINE_DATA_SIZE	(4 * PAGE_SIZE)
-#define NVMET_TCP_MAXH2CDATA		SZ_4M /* arbitrary limit */
-
-/*
- * NVMe/TCP defines MAXH2CDATA as the maximum data length of an H2CData PDU.
- * nvmet_tcp_map_data() also uses it to cap the whole command.
- * For now, advertise this per-command limit in MDTS.
- * This formula works as long as NVMET_TCP_MAXH2CDATA is a power of two
- * above 4 KiB and CAP.MPSMIN stays 0.
- */
-#define NVMET_TCP_MAX_MDTS		(const_ilog2(NVMET_TCP_MAXH2CDATA) - 12)
+#define NVMET_TCP_MAXH2CDATA		0x400000 /* 16M arbitrary limit */
 
 /* Define the socket priority to use for connections were it is desirable
  * that the NIC consider performing optimized packet processing or filtering.
@@ -55,7 +44,6 @@ MODULE_PARM_DESC(idle_poll_period_usecs,
 #define NVMET_TCP_RECV_BUDGET		8
 #define NVMET_TCP_SEND_BUDGET		8
 #define NVMET_TCP_IO_WORK_BUDGET	64
-#define NVMET_TCP_ACCEPT_BUDGET		16
 
 enum nvmet_tcp_send_state {
 	NVMET_TCP_SEND_DATA_PDU,
@@ -387,19 +375,6 @@ static int nvmet_tcp_map_data(struct nvmet_tcp_cmd *cmd)
 
 	if (!len)
 		return 0;
-
-	/*
-	 * inline_data_size only bounds the in-capsule (type 0x01) SGL
-	 * descriptor below. A non-inline transport SGL data-block
-	 * descriptor skips that check entirely and would otherwise reach
-	 * sgl_alloc() with an attacker-controlled len of up to 4 GiB,
-	 * pinning that much kernel memory for a command that may never
-	 * complete. Bound every descriptor type here, before allocating
-	 * anything, using the same ceiling this file already applies to
-	 * per-PDU H2C data.
-	 */
-	if (len > NVMET_TCP_MAXH2CDATA)
-		return NVME_SC_SGL_INVALID_DATA | NVME_SC_DNR;
 
 	if (sgl->type == ((NVME_SGL_FMT_DATA_DESC << 4) |
 			  NVME_SGL_FMT_OFFSET)) {
@@ -1724,9 +1699,9 @@ static void nvmet_tcp_accept_work(struct work_struct *w)
 	struct nvmet_tcp_port *port =
 		container_of(w, struct nvmet_tcp_port, accept_work);
 	struct socket *newsock;
-	int ret, i;
+	int ret;
 
-	for (i = 0; i < NVMET_TCP_ACCEPT_BUDGET; i++) {
+	while (true) {
 		ret = kernel_accept(port->sock, &newsock, O_NONBLOCK);
 		if (ret < 0) {
 			if (ret != -EAGAIN)
@@ -1739,9 +1714,6 @@ static void nvmet_tcp_accept_work(struct work_struct *w)
 			sock_release(newsock);
 		}
 	}
-
-	/* There may be more. Come to an end for those who flush nvmet_wq. */
-	queue_work(nvmet_wq, &port->accept_work);
 }
 
 static void nvmet_tcp_listen_data_ready(struct sock *sk)
@@ -1910,11 +1882,6 @@ static void nvmet_tcp_disc_port_addr(struct nvmet_req *req,
 	}
 }
 
-static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
-{
-	return NVMET_TCP_MAX_MDTS;
-}
-
 static const struct nvmet_fabrics_ops nvmet_tcp_ops = {
 	.owner			= THIS_MODULE,
 	.type			= NVMF_TRTYPE_TCP,
@@ -1925,7 +1892,6 @@ static const struct nvmet_fabrics_ops nvmet_tcp_ops = {
 	.delete_ctrl		= nvmet_tcp_delete_ctrl,
 	.install_queue		= nvmet_tcp_install_queue,
 	.disc_traddr		= nvmet_tcp_disc_port_addr,
-	.get_mdts		= nvmet_tcp_get_mdts,
 };
 
 static int __init nvmet_tcp_init(void)

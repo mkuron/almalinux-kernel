@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.199.1.el8_10
+%define pkgrelease 553.196.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.199.1%{?dist}
+%define specrelease 553.196.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2807,7 +2807,7 @@ fi
 #
 #
 %changelog
-* Tue Dec 15 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.199.1
+* Wed Dec 16 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.196.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2819,109 +2819,9 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Tue Dec 15 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.199.1
+* Wed Dec 16 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.196.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
-
-* Mon Dec 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.199.1.el8_10]
-- nvmet-tcp: advertise a 4 MiB MDTS limit (Chris Leech) [RHEL-294818]
-- nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA (Chris Leech) [RHEL-294818]
-- nvmet-tcp: bound SGL data length before allocating command buffers (CKI Backport Bot) [RHEL-294818] {CVE-2026-80789}
-- scsi: target: iscsi: Check for existing sessions only after authentication (CKI Backport Bot) [RHEL-325475] {CVE-2026-143507}
-- dm snapshot: set max_hw_discard_sectors in snapshot_io_hints (Benjamin Marzinski) [RHEL-321656] {CVE-2026-143020}
-- dm snapshot: fix discard writing into the next COW chunk (Benjamin Marzinski) [RHEL-321656] {CVE-2026-143020}
-- dm snapshot: fix discard_granularity unit in snapshot_io_hints (Benjamin Marzinski) [RHEL-321656] {CVE-2026-143020}
-- nvmet-tcp: limit the connections accepted per work run (CKI Backport Bot) [RHEL-323052] {CVE-2026-143284}
-- wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers (Jose Ignacio Tornos Martinez) [RHEL-321602 RHEL-321813] {CVE-2026-143070}
-- wifi: mac80211: drain link readers before stopping removed links (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-143068}
-- wifi: mac80211: fix use-after-free when MLO link setup is rolled back (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-143069}
-- wifi: mac80211: mesh: don't linearize SKBs unnecessarily (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-143216}
-- wifi: ath9k: delete channel-context timers on deinit (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-99452}
-- wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321602] {CVE-2026-139688}
-- wifi: ath11k: fix locking problem in ath11k_dp_rx_tid_del_func() (Jose Ignacio Tornos Martinez) [RHEL-318781 RHEL-321602] {CVE-2026-139739}
-- mt76: mt7921: don't assume adequate headroom for SDIO headers (Jose Ignacio Tornos Martinez) [RHEL-320707 RHEL-321602] {CVE-2023-53785}
-- nvmet: prevent double-free after metadata SGL allocation failure (CKI Backport Bot) [RHEL-319539] {CVE-2026-139159}
-- nvmet: don't clear sq->ctrl for a Connect with sqsize 0 (CKI Backport Bot) [RHEL-319492] {CVE-2026-139149}
-- libceph: Fix potential out-of-bounds access in __ceph_x_decrypt() (Ilya Dryomov) [RHEL-226256] {CVE-2026-52956}
-- ceph: fix UAF in check_new_map() on session freed during unlock (CKI Backport Bot) [RHEL-294196] {CVE-2026-89654}
-- libceph: Avoid using invalid osd indices from primary_temp (CKI Backport Bot) [RHEL-295151] {CVE-2026-80558}
-- libceph: fix multiple unsafe decodes in decode_locker() (CKI Backport Bot) [RHEL-295126] {CVE-2026-80561}
-- libceph: define and enforce CEPH_MAX_KEY_LEN (Alex Markuze) [RHEL-174764] {CVE-2026-43304}
-- ceph: fix pre-auth out-of-bounds read on snaptrace in ceph_handle_caps() (Alex Markuze) [RHEL-263824] {CVE-2026-68160}
-- ceph: bound copied dentry name length in NFS export get_name (Alex Markuze) [RHEL-264079] {CVE-2026-89652}
-- ceph: only d_add() negative dentries when they are unhashed (Alex Markuze) [RHEL-227189] {CVE-2026-46052}
-- rbd: Reset positive result codes to zero in object map update path (CKI Backport Bot) [RHEL-242358] {CVE-2026-68131}
-- libceph: Fix potential null-ptr-deref in decode_choose_args() (CKI Backport Bot) [RHEL-227869] {CVE-2026-52957}
-- s390/barrier: Fix BPF compilation by using generic implementation (Jan Polensky) [RHEL-174819]
-- s390/barrier: Make array_index_mask_nospec() __always_inline (Jan Polensky) [RHEL-174819]
-
-* Fri Dec 11 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.198.1.el8_10]
-- exec: do_close_on_exec() before taking exec_update_lock (Miklos Szeredi) [RHEL-327319]
-- cpu: hotplug: Bound hotplug states sysfs output (Rafael Aquini) [RHEL-326729] {CVE-2026-72066}
-- cpu: hotplug: Preserve per instance callback errors (Rafael Aquini) [RHEL-326729] {CVE-2026-72067}
-- tpm: Make the TPM character devices non-seekable (CKI Backport Bot) [RHEL-326698] {CVE-2026-72135}
-- crypto: rsassa-pkcs1 - reject undersized keys when verifying (Denis Aleksandrov) [RHEL-319019] {CVE-2026-142928}
-- crypto: rsassa-pkcs1 - reject undersized keys when signing (Denis Aleksandrov) [RHEL-319019] {CVE-2026-139706}
-- dlm: validate lock modes in recovery messages (Alexander Aring) [RHEL-318975] {CVE-2026-139770}
-- RDMA/vmw_pvrdma: Pin QP and SRQ rings writable to match device DMA write access (CKI Backport Bot) [RHEL-319598] {CVE-2026-139597}
-
-* Thu Dec 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.197.1.el8_10]
-- bpf: Free reuseport cBPF prog after RCU grace period. (CKI Backport Bot) [RHEL-329146] {CVE-2026-52910}
-- net/smc: fix lgr/lnk lifetime vs diag reader race (Jan Polensky) [RHEL-322722] {CVE-2026-143160}
-- net/smc: fix invalid link access in dumping SMC-R connections (Jan Polensky) [RHEL-322722] {CVE-2026-143160}
-- hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1() (CKI Backport Bot) [RHEL-325064] {CVE-2026-143587}
-- mm: vmscan: reset sc->priority on retry (Jay Shin) [RHEL-320805]
-- mm: vmscan: restore incremental cgroup iteration (Jay Shin) [RHEL-320805]
-- nsh: limit recursion in nsh_gso_segment() (Antoine Tenart) [RHEL-291000]
-- net: gso: limit recursive IP-in-IP segmentation (Antoine Tenart) [RHEL-291000] {CVE-2026-98853}
-- net: increase IP_TUNNEL_RECURSION_LIMIT to 5 (Antoine Tenart) [RHEL-291000]
-- net: add xmit recursion limit to tunnel xmit functions (Antoine Tenart) [RHEL-291000]
-- tracing/histograms: Verify event_call identity when updating synth_event refcount (Jerome Marchand) [RHEL-314962] {CVE-2026-99233}
-- tracing: Take trace_array reference when opening options file (Anubhav Shelat) [RHEL-293813] {CVE-2026-90013}
-- scsi: libiscsi_tcp: Prevent R2T range check overflow (CKI Backport Bot) [RHEL-318266] {CVE-2026-99935}
-- smb: client: validate the data area in SMB2_read() (Jorge San Emeterio Villalain) [RHEL-303290] {CVE-2026-99272}
-- smb: client: reject out-of-bounds DataOffset in CIFSSMBRead() (Jorge San Emeterio Villalain) [RHEL-315298] {CVE-2026-97563}
-- smb: client: reject short READ responses in CIFSSMBRead() (Jorge San Emeterio Villalain) [RHEL-315298] {CVE-2026-97563}
-- xfs: break layouts before swapping extents (Carlos Maiolino) [RHEL-325241] {CVE-2026-143527}
-- xfs: wait for direct I/O before swapping extents (Carlos Maiolino) [RHEL-325538] {CVE-2026-143526}
-- xfs: clamp the pNFS layout range to the maximum file size (Carlos Maiolino) [RHEL-311875] {CVE-2026-99677}
-- xfs: cap the block count of xfs_iomap_write_direct() at one extent (Carlos Maiolino) [RHEL-311875] {CVE-2026-99677}
-- xfs: clamp a pNFS LAYOUTCOMMIT extent before computing its end (Carlos Maiolino) [RHEL-311875] {CVE-2026-99677}
-- xfs: refuse a pNFS LAYOUTCOMMIT of a range without blocks (Carlos Maiolino) [RHEL-311865] {CVE-2026-99679}
-- xfs: add a flag to convert unwritten extents without allocating blocks (Carlos Maiolino) [RHEL-311875] {CVE-2026-99677}
-- xfs: mark the inode preallocated for pNFS write layouts past EOF (Carlos Maiolino) [RHEL-311875] {CVE-2026-99677}
-- xfs: force all shared extent swap to use rmap shared path (Carlos Maiolino) [RHEL-315560]
-- xfs: recheck direct write alignment after write checks (Carlos Maiolino) [RHEL-315560]
-- xfs: test for realtime and reflink under the pNFS locks (Carlos Maiolino) [RHEL-315560]
-- xfs: take the MMAPLOCK in xfs_fileattr_set() (Carlos Maiolino) [RHEL-315560]
-- xfs: test for reflink after the dio write checks (Carlos Maiolino) [RHEL-315560]
-- iomap: don't punch delalloc under a dirty EOF block (Carlos Maiolino) [RHEL-315560]
-- xfs: don't change the block map under a dirty folio (Carlos Maiolino) [RHEL-315560]
-- xfs: flush the shifted range before changing the file (Carlos Maiolino) [RHEL-315560]
-- xfs: create a new helper to return a file's allocation unit (Carlos Maiolino) [RHEL-315560]
-- xfs: flush eof folio before insert range size update (Carlos Maiolino) [RHEL-315560]
-- xfs: don't skip the flush before shifting extents (Carlos Maiolino) [RHEL-315560]
-- ALSA: bcd2000: Fix race between rawmidi and disconnect (CKI Backport Bot) [RHEL-294767] {CVE-2026-80971}
-- ALSA: bcd2000: clear the URB pointers on disconnect (CKI Backport Bot) [RHEL-294767] {CVE-2026-80971}
-- netfilter: nf_tables: don't queue packet path object notifications (Florian Westphal) [RHEL-301839] {CVE-2026-80837}
-- netfilter: nf_tables: Deduplicate nft_register_obj audit logs (Florian Westphal) [RHEL-301839]
-- netfilter: nf_tables: use list_del_rcu for netlink hooks (Florian Westphal) [RHEL-300468] {CVE-2026-46324}
-- netfilter: nf_tables: Introduce functions freeing nft_hook objects (Florian Westphal) [RHEL-300468]
-- netfilter: conntrack: always lower timeout for non-closing RST packets (CKI Backport Bot) [RHEL-303852] {CVE-2026-99283}
-- netfilter: conntrack: tcp: use UNACK timeout for non-closing RST packets (CKI Backport Bot) [RHEL-303852] {CVE-2026-99283}
-- netfilter: nf_tables: make nft_object rhltable per table (Florian Westphal) [RHEL-295383] {CVE-2026-74565}
-- netfilter: ipset: mark the rcu locked areas properly (CKI Backport Bot) [RHEL-303655] {CVE-2026-98899}
-- KVM: s390: pci: Validate AIBV and AISB before pinning guest pages (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix resource leak on IRQ registration failure (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix NULL dereference on AIBV allocation failure (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix missing error codes and memory unaccounting (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix memory accounting for pinned/unpinned pages (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Reject adapter interrupt forwarding if already enabled (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix handling of AIF enable without AISB (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix GISC refcount leak on AIF enable failure (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: Fix aisb calculation (Christoph Schlameuss) [RHEL-255936]
-- KVM: s390: pci: fix GAIT table indexing due to double-scaling pointer arithmetic (Christoph Schlameuss) [RHEL-255936]
-- ext4: fix out-of-bounds read in ext4_read_inline_dir() (Lukas Herbolt) [RHEL-285545] {CVE-2026-89786}
 
 * Wed Dec 09 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.196.1.el8_10]
 - net/smc: fix link group ownership in handshake abort (CKI Backport Bot) [RHEL-323351] {CVE-2026-143159}
