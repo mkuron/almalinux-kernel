@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.35.1
+%define pkgrelease 741.36.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.35.1%{?buildid}%{?dist}
+%define specrelease 741.36.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -1948,6 +1948,58 @@ Patch3052: 3052-mm-filemap-stop-fault-around-when-the-walk-steps-back.patch
 Patch3053: 3053-tpm-make-the-tpm-character-devices-non-seekable.patch
 Patch3054: 3054-nvmet-tcp-reject-unsolicited-h2cdata-pdus.patch
 Patch3055: 3055-bpf-free-reuseport-cbpf-prog-after-rcu-grace-period.patch
+
+# Backports for 5.14.0-741.36.1.el9_9
+Patch3056: 3056-xdp-reject-clones-that-overrun-skb-shared-info-tailroom.patch
+Patch3057: 3057-libceph-avoid-using-invalid-osd-indices-from-primary-temp.patch
+Patch3058: 3058-perf-x86-amd-lbr-fix-kernel-address-leakage.patch
+Patch3059: 3059-perf-x86-amd-brs-fix-kernel-address-leakage.patch
+Patch3060: 3060-futex-use-correct-exit-on-failure-from-futex-hash-allocate-default.patch
+Patch3061: 3061-ceph-fix-integer-overflow-in-the-snap-trace-bounds-check.patch
+Patch3062: 3062-ceph-fix-uaf-in-check-new-map-on-session-freed-during-unlock.patch
+Patch3063: 3063-ceph-only-d-add-negative-dentries-when-they-are-unhashed.patch
+Patch3064: 3064-ceph-clamp-the-inline-data-length-in-ceph-fill-inline-data.patch
+Patch3065: 3065-nvmet-don-t-clear-sq-ctrl-for-a-connect-with-sqsize-0.patch
+Patch3066: 3066-nvmet-prevent-double-free-after-metadata-sgl-allocation-failure.patch
+Patch3067: 3067-mm-vma-avoid-spurious-write-locks-when-mm-mm-lock-seq-overflows.patch
+Patch3068: 3068-dm-snapshot-split-discards-on-chunk-boundaries.patch
+Patch3069: 3069-wifi-ath11k-implement-ce-interrupt-enable-disable-for-ahb.patch
+Patch3070: 3070-wifi-ath11k-disable-interrupts-during-firmware-crash-recovery.patch
+Patch3071: 3071-wifi-ath11k-unregister-pm-notifier-on-qmi-init-failure-path.patch
+Patch3072: 3072-wifi-ath11k-fix-unbalanced-irq-enable-disable-during-suspend-resume.patch
+Patch3073: 3073-wifi-ath11k-fix-locking-problem-in-ath11k-dp-rx-tid-del-func.patch
+Patch3074: 3074-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx-payload-shift.patch
+Patch3075: 3075-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-retry.patch
+Patch3076: 3076-wifi-rtw88-sdio-zero-the-padding-added-to-a-tx-transfer.patch
+Patch3077: 3077-wifi-ath9k-delete-channel-context-timers-on-deinit.patch
+Patch3078: 3078-wifi-mt76-mt76x02-validate-tx-status-rate-index-before-mac80211-handoff.patch
+Patch3079: 3079-wifi-mt76-take-rcu-read-lock-in-the-usb-sdio-tx-completion-path.patch
+Patch3080: 3080-wifi-ath12k-validate-mac-phy-capability-count-before-saving.patch
+Patch3081: 3081-wifi-mac80211-fix-use-after-free-when-mlo-link-setup-is-rolled-back.patch
+Patch3082: 3082-wifi-mac80211-fix-use-after-free-on-ttlm-disconnect.patch
+Patch3083: 3083-wifi-mt76-fix-out-of-bounds-access-in-mmio-copy-helpers.patch
+Patch3084: 3084-wifi-cfg80211-preserve-mesh-a-msdu-lengths-when-adding-mesh-headers.patch
+Patch3085: 3085-wifi-mac80211-mesh-don-t-linearize-skbs-unnecessarily.patch
+Patch3086: 3086-wifi-mac80211-drain-link-readers-before-stopping-removed-links.patch
+Patch3087: 3087-nvmet-tcp-limit-the-connections-accepted-per-work-run.patch
+Patch3088: 3088-scsi-target-iscsi-check-for-existing-sessions-only-after-authentication.patch
+Patch3089: 3089-crypto-rsassa-pkcs1-reject-undersized-keys-when-signing.patch
+Patch3090: 3090-crypto-rsassa-pkcs1-reject-undersized-keys-when-verifying.patch
+Patch3091: 3091-kvm-arm64-vgic-its-stop-the-vm-when-handling-movall.patch
+Patch3092: 3092-kvm-arm64-vgic-its-bound-pintid-during-ite-table-restore.patch
+Patch3093: 3093-irqchip-gic-v4-contain-vmapti-vintid-to-the-expected-boundaries.patch
+Patch3094: 3094-kvm-arm64-vgic-its-add-signal-checks-in-scan-its-table.patch
+Patch3095: 3095-kvm-arm64-vgic-linearise-ap-list-pruning-process.patch
+Patch3096: 3096-tcp-fix-the-so-reuseport-bind-cache-admitting-a-conflicting-socket.patch
+Patch3097: 3097-cpu-hotplug-preserve-per-instance-callback-errors.patch
+Patch3098: 3098-cpu-hotplug-bound-hotplug-states-sysfs-output.patch
+Patch3099: 3099-nvmet-tcp-bound-sgl-data-length-before-allocating-command-buffers.patch
+Patch3100: 3100-nvmet-tcp-fix-stale-comment-on-nvmet-tcp-maxh2cdata.patch
+Patch3101: 3101-nvmet-tcp-advertise-a-4-mib-mdts-limit.patch
+Patch3102: 3102-mm-vmscan-restore-incremental-cgroup-iteration.patch
+Patch3103: 3103-mm-vmscan-reset-sc-priority-on-retry.patch
+Patch3104: 3104-mm-remove-root-reclaim-checking-in-should-abort-scan.patch
+Patch3105: 3105-mm-page-reporting-use-system-freezable-wq-to-fix-uaf-during-suspend.patch
 
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -3740,6 +3792,58 @@ ApplyPatch 3052-mm-filemap-stop-fault-around-when-the-walk-steps-back.patch
 ApplyPatch 3053-tpm-make-the-tpm-character-devices-non-seekable.patch
 ApplyPatch 3054-nvmet-tcp-reject-unsolicited-h2cdata-pdus.patch
 ApplyPatch 3055-bpf-free-reuseport-cbpf-prog-after-rcu-grace-period.patch
+
+# Applying backports for 5.14.0-741.36.1.el9_9
+ApplyPatch 3056-xdp-reject-clones-that-overrun-skb-shared-info-tailroom.patch
+ApplyPatch 3057-libceph-avoid-using-invalid-osd-indices-from-primary-temp.patch
+ApplyPatch 3058-perf-x86-amd-lbr-fix-kernel-address-leakage.patch
+ApplyPatch 3059-perf-x86-amd-brs-fix-kernel-address-leakage.patch
+ApplyPatch 3060-futex-use-correct-exit-on-failure-from-futex-hash-allocate-default.patch
+ApplyPatch 3061-ceph-fix-integer-overflow-in-the-snap-trace-bounds-check.patch
+ApplyPatch 3062-ceph-fix-uaf-in-check-new-map-on-session-freed-during-unlock.patch
+ApplyPatch 3063-ceph-only-d-add-negative-dentries-when-they-are-unhashed.patch
+ApplyPatch 3064-ceph-clamp-the-inline-data-length-in-ceph-fill-inline-data.patch
+ApplyPatch 3065-nvmet-don-t-clear-sq-ctrl-for-a-connect-with-sqsize-0.patch
+ApplyPatch 3066-nvmet-prevent-double-free-after-metadata-sgl-allocation-failure.patch
+ApplyPatch 3067-mm-vma-avoid-spurious-write-locks-when-mm-mm-lock-seq-overflows.patch
+ApplyPatch 3068-dm-snapshot-split-discards-on-chunk-boundaries.patch
+ApplyPatch 3069-wifi-ath11k-implement-ce-interrupt-enable-disable-for-ahb.patch
+ApplyPatch 3070-wifi-ath11k-disable-interrupts-during-firmware-crash-recovery.patch
+ApplyPatch 3071-wifi-ath11k-unregister-pm-notifier-on-qmi-init-failure-path.patch
+ApplyPatch 3072-wifi-ath11k-fix-unbalanced-irq-enable-disable-during-suspend-resume.patch
+ApplyPatch 3073-wifi-ath11k-fix-locking-problem-in-ath11k-dp-rx-tid-del-func.patch
+ApplyPatch 3074-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx-payload-shift.patch
+ApplyPatch 3075-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-retry.patch
+ApplyPatch 3076-wifi-rtw88-sdio-zero-the-padding-added-to-a-tx-transfer.patch
+ApplyPatch 3077-wifi-ath9k-delete-channel-context-timers-on-deinit.patch
+ApplyPatch 3078-wifi-mt76-mt76x02-validate-tx-status-rate-index-before-mac80211-handoff.patch
+ApplyPatch 3079-wifi-mt76-take-rcu-read-lock-in-the-usb-sdio-tx-completion-path.patch
+ApplyPatch 3080-wifi-ath12k-validate-mac-phy-capability-count-before-saving.patch
+ApplyPatch 3081-wifi-mac80211-fix-use-after-free-when-mlo-link-setup-is-rolled-back.patch
+ApplyPatch 3082-wifi-mac80211-fix-use-after-free-on-ttlm-disconnect.patch
+ApplyPatch 3083-wifi-mt76-fix-out-of-bounds-access-in-mmio-copy-helpers.patch
+ApplyPatch 3084-wifi-cfg80211-preserve-mesh-a-msdu-lengths-when-adding-mesh-headers.patch
+ApplyPatch 3085-wifi-mac80211-mesh-don-t-linearize-skbs-unnecessarily.patch
+ApplyPatch 3086-wifi-mac80211-drain-link-readers-before-stopping-removed-links.patch
+ApplyPatch 3087-nvmet-tcp-limit-the-connections-accepted-per-work-run.patch
+ApplyPatch 3088-scsi-target-iscsi-check-for-existing-sessions-only-after-authentication.patch
+ApplyPatch 3089-crypto-rsassa-pkcs1-reject-undersized-keys-when-signing.patch
+ApplyPatch 3090-crypto-rsassa-pkcs1-reject-undersized-keys-when-verifying.patch
+ApplyPatch 3091-kvm-arm64-vgic-its-stop-the-vm-when-handling-movall.patch
+ApplyPatch 3092-kvm-arm64-vgic-its-bound-pintid-during-ite-table-restore.patch
+ApplyPatch 3093-irqchip-gic-v4-contain-vmapti-vintid-to-the-expected-boundaries.patch
+ApplyPatch 3094-kvm-arm64-vgic-its-add-signal-checks-in-scan-its-table.patch
+ApplyPatch 3095-kvm-arm64-vgic-linearise-ap-list-pruning-process.patch
+ApplyPatch 3096-tcp-fix-the-so-reuseport-bind-cache-admitting-a-conflicting-socket.patch
+ApplyPatch 3097-cpu-hotplug-preserve-per-instance-callback-errors.patch
+ApplyPatch 3098-cpu-hotplug-bound-hotplug-states-sysfs-output.patch
+ApplyPatch 3099-nvmet-tcp-bound-sgl-data-length-before-allocating-command-buffers.patch
+ApplyPatch 3100-nvmet-tcp-fix-stale-comment-on-nvmet-tcp-maxh2cdata.patch
+ApplyPatch 3101-nvmet-tcp-advertise-a-4-mib-mdts-limit.patch
+ApplyPatch 3102-mm-vmscan-restore-incremental-cgroup-iteration.patch
+ApplyPatch 3103-mm-vmscan-reset-sc-priority-on-retry.patch
+ApplyPatch 3104-mm-remove-root-reclaim-checking-in-should-abort-scan.patch
+ApplyPatch 3105-mm-page-reporting-use-system-freezable-wq-to-fix-uaf-during-suspend.patch
 
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
@@ -5954,7 +6058,7 @@ fi
 #
 #
 %changelog
-* Sat Dec 12 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.35.1
+* Wed Dec 16 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.36.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
@@ -6014,11 +6118,63 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Sat Dec 12 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.35.1
+* Wed Dec 16 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.36.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Mon Dec 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.36.1.el9_9]
+- mm/page_reporting: use system_freezable_wq to fix UAF during suspend (Rafael Aquini) [RHEL-327651] {CVE-2026-74481}
+- mm: remove '!root_reclaim' checking in should_abort_scan() (CKI Backport Bot) [RHEL-327963]
+- mm: vmscan: reset sc->priority on retry (CKI Backport Bot) [RHEL-327963]
+- mm: vmscan: restore incremental cgroup iteration (CKI Backport Bot) [RHEL-327963]
+- nvmet-tcp: advertise a 4 MiB MDTS limit (Chris Leech) [RHEL-294825]
+- nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA (Chris Leech) [RHEL-294825]
+- nvmet-tcp: bound SGL data length before allocating command buffers (CKI Backport Bot) [RHEL-294825] {CVE-2026-80789}
+- cpu: hotplug: Bound hotplug states sysfs output (Rafael Aquini) [RHEL-326739] {CVE-2026-72066}
+- cpu: hotplug: Preserve per instance callback errors (Rafael Aquini) [RHEL-326739] {CVE-2026-72067}
+- tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket (CKI Backport Bot) [RHEL-326856] {CVE-2026-143532}
+- KVM: arm64: vgic: Linearise AP list pruning process (Alexander Lougovski) [RHEL-324979]
+- KVM: arm64: vgic-its: Add signal checks in scan_its_table() (Alexander Lougovski) [RHEL-324979]
+- irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries (Alexander Lougovski) [RHEL-324979]
+- KVM: arm64: vgic-its: Bound PINTID during ITE table restore (Alexander Lougovski) [RHEL-324979]
+- KVM: arm64: vgic-its: Stop the VM when handling MOVALL (Alexander Lougovski) [RHEL-324979]
+- crypto: rsassa-pkcs1 - reject undersized keys when verifying (Denis Aleksandrov) [RHEL-319046] {CVE-2026-142928}
+- crypto: rsassa-pkcs1 - reject undersized keys when signing (Denis Aleksandrov) [RHEL-319046] {CVE-2026-139706}
+- scsi: target: iscsi: Check for existing sessions only after authentication (CKI Backport Bot) [RHEL-325477] {CVE-2026-143507}
+- nvmet-tcp: limit the connections accepted per work run (CKI Backport Bot) [RHEL-323087] {CVE-2026-143284}
+- wifi: mac80211: drain link readers before stopping removed links (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-143068}
+- wifi: mac80211: mesh: don't linearize SKBs unnecessarily (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-143216}
+- wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers (Jose Ignacio Tornos Martinez) [RHEL-321604 RHEL-321823] {CVE-2026-143070}
+- wifi: mt76: fix out-of-bounds access in mmio copy helpers (Jose Ignacio Tornos Martinez) [RHEL-293107 RHEL-321604] {CVE-2026-90369}
+- wifi: mac80211: fix use-after-free on TTLM disconnect (Jose Ignacio Tornos Martinez) [RHEL-321604 RHEL-321703] {CVE-2026-143063}
+- wifi: mac80211: fix use-after-free when MLO link setup is rolled back (Jose Ignacio Tornos Martinez) [RHEL-321604 RHEL-321792] {CVE-2026-143069}
+- wifi: ath12k: validate MAC/PHY capability count before saving (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-138852}
+- wifi: mt76: take rcu_read_lock in the USB/SDIO tx completion path (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-138885}
+- wifi: mt76: mt76x02: validate TX-status rate index before mac80211 handoff (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-142844}
+- wifi: ath9k: delete channel-context timers on deinit (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-99452}
+- wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139688}
+- wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry (Jose Ignacio Tornos Martinez) [RHEL-321203 RHEL-321604] {CVE-2026-139738}
+- wifi: ath12k: fix stale skb pointers after aligned TX payload shift (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-142930}
+- wifi: ath11k: fix locking problem in ath11k_dp_rx_tid_del_func() (Jose Ignacio Tornos Martinez) [RHEL-318816 RHEL-321604] {CVE-2026-139739}
+- wifi: ath11k: fix unbalanced IRQ enable/disable during suspend/resume (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139761}
+- wifi: ath11k: unregister PM notifier on QMI init failure path (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139761}
+- wifi: ath11k: disable interrupts during firmware crash recovery (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139763}
+- wifi: ath11k: implement CE interrupt enable/disable for AHB (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139763}
+- dm snapshot: split discards on chunk boundaries (CKI Backport Bot) [RHEL-321674] {CVE-2026-143020}
+- mm/vma: avoid spurious write locks when mm->mm_lock_seq overflows (Rafael Aquini) [RHEL-319674] {CVE-2026-139786}
+- nvmet: prevent double-free after metadata SGL allocation failure (CKI Backport Bot) [RHEL-319562] {CVE-2026-139159}
+- nvmet: don't clear sq->ctrl for a Connect with sqsize 0 (CKI Backport Bot) [RHEL-319523] {CVE-2026-139149}
+- ceph: clamp the inline data length in ceph_fill_inline_data() (Ilya Dryomov) [RHEL-312392] {CVE-2026-99590}
+- ceph: only d_add() negative dentries when they are unhashed (Ilya Dryomov) [RHEL-227163] {CVE-2026-46052}
+- ceph: fix UAF in check_new_map() on session freed during unlock (CKI Backport Bot) [RHEL-294201] {CVE-2026-89654}
+- ceph: fix integer overflow in the snap trace bounds check (CKI Backport Bot) [RHEL-309430] {CVE-2026-99304}
+- futex: Use correct exit on failure from futex_hash_allocate_default() (CKI Backport Bot) [RHEL-309181] {CVE-2025-39976}
+- perf/x86/amd/brs: Fix kernel address leakage (Anubhav Shelat) [RHEL-301378] {CVE-2026-72237}
+- perf/x86/amd/lbr: Fix kernel address leakage (Anubhav Shelat) [RHEL-301378] {CVE-2026-72237}
+- libceph: Avoid using invalid osd indices from primary_temp (CKI Backport Bot) [RHEL-295152] {CVE-2026-80558}
+- xdp: reject clones that overrun skb_shared_info tailroom (CKI Backport Bot) [RHEL-301719] {CVE-2026-74616}
 
 * Thu Dec 10 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.35.1.el9_9]
 - bpf: Free reuseport cBPF prog after RCU grace period. (CKI Backport Bot) [RHEL-329155] {CVE-2026-52910}
