@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.36.1
+%define pkgrelease 741.37.1
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.36.1%{?buildid}%{?dist}
+%define specrelease 741.37.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -2001,6 +2001,102 @@ Patch3103: 3103-mm-vmscan-reset-sc-priority-on-retry.patch
 Patch3104: 3104-mm-remove-root-reclaim-checking-in-should-abort-scan.patch
 Patch3105: 3105-mm-page-reporting-use-system-freezable-wq-to-fix-uaf-during-suspend.patch
 
+# Backports for 5.14.0-741.37.1.el9_9
+Patch3106: 3106-rethook-remove-warning-messages-printed-for-finding-return-address-of-a-frame.patch
+Patch3107: 3107-handshake-require-admin-permission-for-done-command.patch
+Patch3108: 3108-tls-rx-restore-msg-iter-before-tls-1-3-optimistic-retry.patch
+Patch3109: 3109-rdma-rxe-improve-newline-in-printing-messages.patch
+Patch3110: 3110-rdma-rxe-fix-integer-overflow-in-mr-check-range-leading-to-oob-access.patch
+Patch3111: 3111-rdma-irdma-deduplicate-the-irdma-del-memlist-logic.patch
+Patch3112: 3112-rdma-irdma-add-a-refcount-to-track-user-ring-mr-associations.patch
+Patch3113: 3113-rdma-irdma-add-irdma-cq-fields-to-track-pbl-allocations.patch
+Patch3114: 3114-rdma-irdma-add-refcounting-to-user-ring-mrs.patch
+Patch3115: 3115-ip6-vti-fix-incorrect-tunnel-matching-in-vti6-tnl-lookup.patch
+Patch3116: 3116-ip6-vti-set-netns-immutable-on-the-fallback-device.patch
+Patch3117: 3117-fs-fix-user-path-of-nested-backing-files.patch
+Patch3118: 3118-selinux-preserve-user-sid-across-nested-backing-files.patch
+Patch3119: 3119-selinux-recheck-intermediate-backing-files-on-mprotect.patch
+Patch3120: 3120-cipso-adjust-cached-option-offsets-when-removing-cipso.patch
+Patch3121: 3121-hid-sensor-hub-fix-out-of-bounds-write-in-sensor-hub-get-feature.patch
+Patch3122: 3122-drm-vmwgfx-erase-the-detached-resource-entry-on-resource-release.patch
+Patch3123: 3123-nvmet-rdma-fix-out-of-bounds-write-in-nvmet-rdma-map-sgl-inline.patch
+Patch3124: 3124-nvme-rdma-don-t-complete-a-request-after-a-bogus-remote-invalidation.patch
+Patch3125: 3125-nvme-auth-fail-when-the-controller-does-not-authenticate-itself.patch
+Patch3126: 3126-nvme-pass-partition-flags-to-passthrough-checks.patch
+Patch3127: 3127-alsa-add-simple-refcount-helper-functions.patch
+Patch3128: 3128-alsa-core-serialize-snd-refcount-put-and-sync.patch
+Patch3129: 3129-alsa-pcm-add-refcount-for-races-between-drain-and-unlink.patch
+Patch3130: 3130-dlm-validate-lock-modes-in-recovery-messages.patch
+Patch3131: 3131-alsa-jack-fix-kctl-free-at-error-in-snd-jack-kctl-new.patch
+Patch3132: 3132-alsa-hda-fix-potential-uaf-for-gating-jack.patch
+Patch3133: 3133-cipso-fix-optlen-corruption-in-cipso-v4-delopt.patch
+Patch3134: 3134-cipso-stop-modifying-live-ip-options-rcu.patch
+Patch3135: 3135-scsi-st-fix-use-after-free-race-between-st-remove-and-st-open.patch
+Patch3136: 3136-drm-nouveau-uvmm-fix-premature-region-free-on-failed-op-unmap-sparse.patch
+Patch3137: 3137-drm-nouveau-unsubscribe-the-channel-kill-event-before-the-fence-context.patch
+Patch3138: 3138-drm-vmwgfx-validate-external-bo-copy-bounds-for-both-stride-paths.patch
+Patch3139: 3139-drm-amdgpu-reject-uvd-message-with-invalid-number-of-h265-refs.patch
+Patch3140: 3140-drm-vmwgfx-fix-guest-memory-dirty-bitfield-clobbered-as-size.patch
+Patch3141: 3141-dma-fence-make-dma-fence-dedup-array-robust-against-0-count-input.patch
+Patch3142: 3142-drm-xe-wait-on-external-bo-kernel-fences-in-exec-ioctl.patch
+Patch3143: 3143-drm-amdgpu-keep-the-eviction-fence-until-the-last-handle-is-closed.patch
+Patch3144: 3144-drm-amdkfd-fix-list-del-corruption-in-kfd-criu-resume-svm.patch
+Patch3145: 3145-alsa-pcm-protect-delay-dma-sync-in-forward-and-rewind-too.patch
+Patch3146: 3146-net-8139cp-keep-rx-masked-while-napi-is-scheduled.patch
+Patch3147: 3147-calipso-do-not-charge-request-socket-options-to-the-listener.patch
+Patch3148: 3148-vdpa-fix-double-free-of-the-reply-skb-in-vdpa-nl-cmd-dev-config-get-doit.patch
+Patch3149: 3149-nvmet-rdma-disconnect-only-established-queues.patch
+Patch3150: 3150-alsa-cs46xx-fix-unit-mismatch-in-dsp-code-area-bounds-check.patch
+Patch3151: 3151-alsa-pcm-protect-delay-dma-sync-against-concurrent-hw-free.patch
+Patch3152: 3152-alsa-vmaster-protect-follower-lookup-and-setup.patch
+Patch3153: 3153-kvm-x86-fix-vm-hard-lockup-after-prolonged-inactivity-with-periodic-hv-timer.patch
+Patch3154: 3154-kvm-x86-grab-lapic-timer-in-a-local-variable-to-cleanup-periodic-code.patch
+Patch3155: 3155-kvm-x86-mmu-flush-tlbs-if-child-spte-is-zapped-when-splitting-a-huge-spte.patch
+Patch3156: 3156-kvm-x86-mmu-propagate-the-return-from-kvm-zap-all-rmap-sptes-out-of-rmap-add.patch
+Patch3157: 3157-kvm-x86-disable-hypervisor-vmx-preemption-timer-if-tsc-deadline-wraps.patch
+Patch3158: 3158-kvm-x86-reset-local-apic-timer-metadata-on-reset-init-and-kvm-set-lapic.patch
+Patch3159: 3159-kvm-x86-mmu-flush-all-tlb-entries-not-a-precise-range-when-yielding.patch
+Patch3160: 3160-kvm-x86-mmu-flush-tlbs-in-kvm-unmap-gfn-range-if-the-unmap-may-block-yield.patch
+Patch3161: 3161-kvm-x86-xen-pin-kvm-mm-prior-to-borrowing-mm-when-setting-event-channel.patch
+Patch3162: 3162-kvm-fold-kvm-flush-shadow-all-into-kvm-mmu-notifier-release.patch
+Patch3163: 3163-kvm-warn-if-there-are-in-flight-memslot-updates-when-a-vm-s-process-exits.patch
+Patch3164: 3164-kvm-set-mn-active-invalidate-count-when-the-vm-s-mm-is-released.patch
+Patch3165: 3165-kvm-invalidate-all-gfn-pfn-caches-when-vm-and-or-its-process-is-dying.patch
+Patch3166: 3166-kvm-vmx-ensure-pcpu-is-valid-before-sending-ipi-to-deliver-posted-irq.patch
+Patch3167: 3167-x86-fpu-bail-early-from-guest-xfd-update-if-xfd-isn-t-supported.patch
+Patch3168: 3168-x86-fpu-clear-xstate-bv-i-in-guest-xsave-state-if-guest-fpu-isn-t-in-use.patch
+Patch3169: 3169-x86-fpu-ensure-guest-fpu-is-resident-in-hardware-when-updating-actual-xfd-msr.patch
+Patch3170: 3170-nvmet-free-the-bvec-on-file-namespace-range-errors.patch
+Patch3171: 3171-nvmet-use-overflow-safe-range-checks-in-the-file-backend.patch
+Patch3172: 3172-alsa-timer-protect-the-slave-instance-flags-with-the-timer-lock.patch
+Patch3173: 3173-nvmet-tcp-only-wait-for-in-capsule-data-for-inline-sgls.patch
+Patch3174: 3174-wifi-ath12k-fix-out-of-bounds-access-on-tx-stats-arrays.patch
+Patch3175: 3175-alsa-pcm-wake-linked-drain-waiters-on-unlink.patch
+Patch3176: 3176-alsa-timer-clear-sndrv-timer-iflg-dead-once-the-close-completes.patch
+Patch3177: 3177-tcp-do-not-allow-buggy-transitions-between-ehash-and-lhash2.patch
+Patch3178: 3178-tcp-set-unhashed-state-in-inet-twsk-hashdance-schedule.patch
+Patch3179: 3179-blk-mq-don-t-trust-the-cookie-in-blk-mq-poll.patch
+Patch3180: 3180-blk-iolatency-flush-enable-work-after-going-offline.patch
+Patch3181: 3181-blk-cgroup-don-t-free-a-blkg-with-its-punt-work-queued.patch
+Patch3182: 3182-nfsd-set-sc-status-freed-in-nfsd4-drop-revoked-stid-for-delegations.patch
+Patch3183: 3183-svcrdma-fix-pcl-for-each-segment-for-empty-chunks.patch
+Patch3184: 3184-sunrpc-always-drain-cache-cleaner-before-destroying-a-cache-detail.patch
+Patch3185: 3185-nfsd-restore-rq-status-counter-to-even-on-all-nfsd-dispatch-exit-paths.patch
+Patch3186: 3186-nfsd-prevent-lock-owner-use-after-free-during-client-teardown.patch
+Patch3187: 3187-nfsd-consolidate-the-revocation-path-client-unpin.patch
+Patch3188: 3188-nfsd-prevent-client-use-after-free-during-close-lru-reaping.patch
+Patch3189: 3189-nfsv4-remove-callback-idr-entry-on-client-allocation-failure.patch
+Patch3190: 3190-nfsv4-1-zero-referring-call-lists-before-decoding.patch
+Patch3191: 3191-pnfs-avoid-repeatedly-cancelling-i-o-for-the-same-lseg.patch
+Patch3192: 3192-dpll-zl3073x-factor-device-cpu-reset-into-a-helper.patch
+Patch3193: 3193-dpll-zl3073x-track-whether-the-cached-device-state-is-valid.patch
+Patch3194: 3194-dpll-zl3073x-add-device-reset-via-devlink-reload.patch
+Patch3195: 3195-exec-do-close-on-exec-before-taking-exec-update-lock.patch
+Patch3196: 3196-mm-khugepaged-don-t-map-folios-that-are-not-uptodate-in-madv-collapse.patch
+Patch3197: 3197-selinux-check-map-shared-validate-mappings-as-shared.patch
+Patch3198: 3198-xarray-fix-index-jumping-backwards-in-xas-find.patch
+Patch3199: 3199-nfsv4-1-apply-session-size-limits-on-clone-path.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -2024,7 +2120,6 @@ Patch2112: 2112-wifi-cfg80211-validate-pmsr-ftm-preamble-range.patch
 Patch2113: 2113-wifi-cfg80211-validate-pmsr-measurement-type-data.patch
 Patch2114: 2114-wifi-cfg80211-reject-unsupported-pmsr-ftm-location-requests.patch
 Patch2115: 2115-wifi-cfg80211-reject-empty-pmsr-peer-lists.patch
-Patch2118: 2118-alsa-timer-clear-sndrv-timer-iflg-dead-once-the-close-completes.patch
 Patch2119: 2119-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 Patch2120: 2120-bluetooth-mgmt-hold-reference-for-hci-conn-in-mgmt-pending-cmds.patch
 Patch2121: 2121-bluetooth-rfcomm-fix-session-uaf-in-set-termios.patch
@@ -2040,6 +2135,15 @@ Patch2153: 2153-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-draine
 Patch2154: 2154-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 Patch2197: 2197-s390-boot-add-sized-strscpy-to-enable-strscpy-usage.patch
 Patch2198: 2198-s390-boot-avoid-ipl-parameter-append-past-command-line.patch
+Patch2220: 2220-quota-factor-out-dquot-write-dquot.patch
+Patch2221: 2221-quota-rename-dquot-active-to-inode-quota-active.patch
+Patch2222: 2222-quota-add-new-helper-dquot-active.patch
+Patch2223: 2223-quota-fix-dqput-to-follow-the-guarantees-dquot-srcu-should-provide.patch
+Patch2224: 2224-quota-simplify-drop-dquot-ref.patch
+Patch2225: 2225-quota-fix-slow-quotaoff.patch
+Patch2226: 2226-quota-flush-quota-release-work-upon-quota-writeback.patch
+Patch2227: 2227-fs-quota-create-dedicated-workqueue-for-quota-release-work.patch
+Patch2228: 2228-quota-fix-race-of-dquot-scan-active-with-quota-deactivation.patch
 
 Patch11111: ppc64le-kvm-support.patch
 
@@ -3845,6 +3949,102 @@ ApplyPatch 3103-mm-vmscan-reset-sc-priority-on-retry.patch
 ApplyPatch 3104-mm-remove-root-reclaim-checking-in-should-abort-scan.patch
 ApplyPatch 3105-mm-page-reporting-use-system-freezable-wq-to-fix-uaf-during-suspend.patch
 
+# Applying backports for 5.14.0-741.37.1.el9_9
+ApplyPatch 3106-rethook-remove-warning-messages-printed-for-finding-return-address-of-a-frame.patch
+ApplyPatch 3107-handshake-require-admin-permission-for-done-command.patch
+ApplyPatch 3108-tls-rx-restore-msg-iter-before-tls-1-3-optimistic-retry.patch
+ApplyPatch 3109-rdma-rxe-improve-newline-in-printing-messages.patch
+ApplyPatch 3110-rdma-rxe-fix-integer-overflow-in-mr-check-range-leading-to-oob-access.patch
+ApplyPatch 3111-rdma-irdma-deduplicate-the-irdma-del-memlist-logic.patch
+ApplyPatch 3112-rdma-irdma-add-a-refcount-to-track-user-ring-mr-associations.patch
+ApplyPatch 3113-rdma-irdma-add-irdma-cq-fields-to-track-pbl-allocations.patch
+ApplyPatch 3114-rdma-irdma-add-refcounting-to-user-ring-mrs.patch
+ApplyPatch 3115-ip6-vti-fix-incorrect-tunnel-matching-in-vti6-tnl-lookup.patch
+ApplyPatch 3116-ip6-vti-set-netns-immutable-on-the-fallback-device.patch
+ApplyPatch 3117-fs-fix-user-path-of-nested-backing-files.patch
+ApplyPatch 3118-selinux-preserve-user-sid-across-nested-backing-files.patch
+ApplyPatch 3119-selinux-recheck-intermediate-backing-files-on-mprotect.patch
+ApplyPatch 3120-cipso-adjust-cached-option-offsets-when-removing-cipso.patch
+ApplyPatch 3121-hid-sensor-hub-fix-out-of-bounds-write-in-sensor-hub-get-feature.patch
+ApplyPatch 3122-drm-vmwgfx-erase-the-detached-resource-entry-on-resource-release.patch
+ApplyPatch 3123-nvmet-rdma-fix-out-of-bounds-write-in-nvmet-rdma-map-sgl-inline.patch
+ApplyPatch 3124-nvme-rdma-don-t-complete-a-request-after-a-bogus-remote-invalidation.patch
+ApplyPatch 3125-nvme-auth-fail-when-the-controller-does-not-authenticate-itself.patch
+ApplyPatch 3126-nvme-pass-partition-flags-to-passthrough-checks.patch
+ApplyPatch 3127-alsa-add-simple-refcount-helper-functions.patch
+ApplyPatch 3128-alsa-core-serialize-snd-refcount-put-and-sync.patch
+ApplyPatch 3129-alsa-pcm-add-refcount-for-races-between-drain-and-unlink.patch
+ApplyPatch 3130-dlm-validate-lock-modes-in-recovery-messages.patch
+ApplyPatch 3131-alsa-jack-fix-kctl-free-at-error-in-snd-jack-kctl-new.patch
+ApplyPatch 3132-alsa-hda-fix-potential-uaf-for-gating-jack.patch
+ApplyPatch 3133-cipso-fix-optlen-corruption-in-cipso-v4-delopt.patch
+ApplyPatch 3134-cipso-stop-modifying-live-ip-options-rcu.patch
+ApplyPatch 3135-scsi-st-fix-use-after-free-race-between-st-remove-and-st-open.patch
+ApplyPatch 3136-drm-nouveau-uvmm-fix-premature-region-free-on-failed-op-unmap-sparse.patch
+ApplyPatch 3137-drm-nouveau-unsubscribe-the-channel-kill-event-before-the-fence-context.patch
+ApplyPatch 3138-drm-vmwgfx-validate-external-bo-copy-bounds-for-both-stride-paths.patch
+ApplyPatch 3139-drm-amdgpu-reject-uvd-message-with-invalid-number-of-h265-refs.patch
+ApplyPatch 3140-drm-vmwgfx-fix-guest-memory-dirty-bitfield-clobbered-as-size.patch
+ApplyPatch 3141-dma-fence-make-dma-fence-dedup-array-robust-against-0-count-input.patch
+ApplyPatch 3142-drm-xe-wait-on-external-bo-kernel-fences-in-exec-ioctl.patch
+ApplyPatch 3143-drm-amdgpu-keep-the-eviction-fence-until-the-last-handle-is-closed.patch
+ApplyPatch 3144-drm-amdkfd-fix-list-del-corruption-in-kfd-criu-resume-svm.patch
+ApplyPatch 3145-alsa-pcm-protect-delay-dma-sync-in-forward-and-rewind-too.patch
+ApplyPatch 3146-net-8139cp-keep-rx-masked-while-napi-is-scheduled.patch
+ApplyPatch 3147-calipso-do-not-charge-request-socket-options-to-the-listener.patch
+ApplyPatch 3148-vdpa-fix-double-free-of-the-reply-skb-in-vdpa-nl-cmd-dev-config-get-doit.patch
+ApplyPatch 3149-nvmet-rdma-disconnect-only-established-queues.patch
+ApplyPatch 3150-alsa-cs46xx-fix-unit-mismatch-in-dsp-code-area-bounds-check.patch
+ApplyPatch 3151-alsa-pcm-protect-delay-dma-sync-against-concurrent-hw-free.patch
+ApplyPatch 3152-alsa-vmaster-protect-follower-lookup-and-setup.patch
+ApplyPatch 3153-kvm-x86-fix-vm-hard-lockup-after-prolonged-inactivity-with-periodic-hv-timer.patch
+ApplyPatch 3154-kvm-x86-grab-lapic-timer-in-a-local-variable-to-cleanup-periodic-code.patch
+ApplyPatch 3155-kvm-x86-mmu-flush-tlbs-if-child-spte-is-zapped-when-splitting-a-huge-spte.patch
+ApplyPatch 3156-kvm-x86-mmu-propagate-the-return-from-kvm-zap-all-rmap-sptes-out-of-rmap-add.patch
+ApplyPatch 3157-kvm-x86-disable-hypervisor-vmx-preemption-timer-if-tsc-deadline-wraps.patch
+ApplyPatch 3158-kvm-x86-reset-local-apic-timer-metadata-on-reset-init-and-kvm-set-lapic.patch
+ApplyPatch 3159-kvm-x86-mmu-flush-all-tlb-entries-not-a-precise-range-when-yielding.patch
+ApplyPatch 3160-kvm-x86-mmu-flush-tlbs-in-kvm-unmap-gfn-range-if-the-unmap-may-block-yield.patch
+ApplyPatch 3161-kvm-x86-xen-pin-kvm-mm-prior-to-borrowing-mm-when-setting-event-channel.patch
+ApplyPatch 3162-kvm-fold-kvm-flush-shadow-all-into-kvm-mmu-notifier-release.patch
+ApplyPatch 3163-kvm-warn-if-there-are-in-flight-memslot-updates-when-a-vm-s-process-exits.patch
+ApplyPatch 3164-kvm-set-mn-active-invalidate-count-when-the-vm-s-mm-is-released.patch
+ApplyPatch 3165-kvm-invalidate-all-gfn-pfn-caches-when-vm-and-or-its-process-is-dying.patch
+ApplyPatch 3166-kvm-vmx-ensure-pcpu-is-valid-before-sending-ipi-to-deliver-posted-irq.patch
+ApplyPatch 3167-x86-fpu-bail-early-from-guest-xfd-update-if-xfd-isn-t-supported.patch
+ApplyPatch 3168-x86-fpu-clear-xstate-bv-i-in-guest-xsave-state-if-guest-fpu-isn-t-in-use.patch
+ApplyPatch 3169-x86-fpu-ensure-guest-fpu-is-resident-in-hardware-when-updating-actual-xfd-msr.patch
+ApplyPatch 3170-nvmet-free-the-bvec-on-file-namespace-range-errors.patch
+ApplyPatch 3171-nvmet-use-overflow-safe-range-checks-in-the-file-backend.patch
+ApplyPatch 3172-alsa-timer-protect-the-slave-instance-flags-with-the-timer-lock.patch
+ApplyPatch 3173-nvmet-tcp-only-wait-for-in-capsule-data-for-inline-sgls.patch
+ApplyPatch 3174-wifi-ath12k-fix-out-of-bounds-access-on-tx-stats-arrays.patch
+ApplyPatch 3175-alsa-pcm-wake-linked-drain-waiters-on-unlink.patch
+ApplyPatch 3176-alsa-timer-clear-sndrv-timer-iflg-dead-once-the-close-completes.patch
+ApplyPatch 3177-tcp-do-not-allow-buggy-transitions-between-ehash-and-lhash2.patch
+ApplyPatch 3178-tcp-set-unhashed-state-in-inet-twsk-hashdance-schedule.patch
+ApplyPatch 3179-blk-mq-don-t-trust-the-cookie-in-blk-mq-poll.patch
+ApplyPatch 3180-blk-iolatency-flush-enable-work-after-going-offline.patch
+ApplyPatch 3181-blk-cgroup-don-t-free-a-blkg-with-its-punt-work-queued.patch
+ApplyPatch 3182-nfsd-set-sc-status-freed-in-nfsd4-drop-revoked-stid-for-delegations.patch
+ApplyPatch 3183-svcrdma-fix-pcl-for-each-segment-for-empty-chunks.patch
+ApplyPatch 3184-sunrpc-always-drain-cache-cleaner-before-destroying-a-cache-detail.patch
+ApplyPatch 3185-nfsd-restore-rq-status-counter-to-even-on-all-nfsd-dispatch-exit-paths.patch
+ApplyPatch 3186-nfsd-prevent-lock-owner-use-after-free-during-client-teardown.patch
+ApplyPatch 3187-nfsd-consolidate-the-revocation-path-client-unpin.patch
+ApplyPatch 3188-nfsd-prevent-client-use-after-free-during-close-lru-reaping.patch
+ApplyPatch 3189-nfsv4-remove-callback-idr-entry-on-client-allocation-failure.patch
+ApplyPatch 3190-nfsv4-1-zero-referring-call-lists-before-decoding.patch
+ApplyPatch 3191-pnfs-avoid-repeatedly-cancelling-i-o-for-the-same-lseg.patch
+ApplyPatch 3192-dpll-zl3073x-factor-device-cpu-reset-into-a-helper.patch
+ApplyPatch 3193-dpll-zl3073x-track-whether-the-cached-device-state-is-valid.patch
+ApplyPatch 3194-dpll-zl3073x-add-device-reset-via-devlink-reload.patch
+ApplyPatch 3195-exec-do-close-on-exec-before-taking-exec-update-lock.patch
+ApplyPatch 3196-mm-khugepaged-don-t-map-folios-that-are-not-uptodate-in-madv-collapse.patch
+ApplyPatch 3197-selinux-check-map-shared-validate-mappings-as-shared.patch
+ApplyPatch 3198-xarray-fix-index-jumping-backwards-in-xas-find.patch
+ApplyPatch 3199-nfsv4-1-apply-session-size-limits-on-clone-path.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -3868,7 +4068,6 @@ ApplyPatch 2112-wifi-cfg80211-validate-pmsr-ftm-preamble-range.patch
 ApplyPatch 2113-wifi-cfg80211-validate-pmsr-measurement-type-data.patch
 ApplyPatch 2114-wifi-cfg80211-reject-unsupported-pmsr-ftm-location-requests.patch
 ApplyPatch 2115-wifi-cfg80211-reject-empty-pmsr-peer-lists.patch
-ApplyPatch 2118-alsa-timer-clear-sndrv-timer-iflg-dead-once-the-close-completes.patch
 ApplyPatch 2119-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 ApplyPatch 2120-bluetooth-mgmt-hold-reference-for-hci-conn-in-mgmt-pending-cmds.patch
 ApplyPatch 2121-bluetooth-rfcomm-fix-session-uaf-in-set-termios.patch
@@ -3884,6 +4083,15 @@ ApplyPatch 2153-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-draine
 ApplyPatch 2154-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 ApplyPatch 2197-s390-boot-add-sized-strscpy-to-enable-strscpy-usage.patch
 ApplyPatch 2198-s390-boot-avoid-ipl-parameter-append-past-command-line.patch
+ApplyPatch 2220-quota-factor-out-dquot-write-dquot.patch
+ApplyPatch 2221-quota-rename-dquot-active-to-inode-quota-active.patch
+ApplyPatch 2222-quota-add-new-helper-dquot-active.patch
+ApplyPatch 2223-quota-fix-dqput-to-follow-the-guarantees-dquot-srcu-should-provide.patch
+ApplyPatch 2224-quota-simplify-drop-dquot-ref.patch
+ApplyPatch 2225-quota-fix-slow-quotaoff.patch
+ApplyPatch 2226-quota-flush-quota-release-work-upon-quota-writeback.patch
+ApplyPatch 2227-fs-quota-create-dedicated-workqueue-for-quota-release-work.patch
+ApplyPatch 2228-quota-fix-race-of-dquot-scan-active-with-quota-deactivation.patch
 
 # END OF PATCH APPLICATIONS
 
@@ -6058,9 +6266,9 @@ fi
 #
 #
 %changelog
-* Wed Dec 16 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.36.1
+* Thu Dec 17 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.37.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
-  9.9 kernel-5.14.0-741.29.1 (24 patches, 18 CVEs)
+  9.9 kernel-5.14.0-741.37.1 (23 patches, 17 CVEs)
 - net/sched: Only allow act_ct to bind to clsact/ingress qdiscs and shared
   blocks [RHEL-157235] {CVE-2026-23270}
 - scsi: target: iscsi: Fix use-after-free in iscsit_dec_conn_usage_count()
@@ -6076,8 +6284,6 @@ fi
 - wifi: cfg80211: reject unsupported PMSR FTM location requests [RHEL-237652]
   {CVE-2026-68406}
 - wifi: cfg80211: reject empty PMSR peer lists [RHEL-237652] {CVE-2026-68406}
-- ALSA: timer: Clear SNDRV_TIMER_IFLG_DEAD once the close completes
-  [RHEL-227087] {CVE-2026-53193}
 - net: wwan: t7xx: fix potential skb->frags overflow in RX path [RHEL-245512]
   {CVE-2026-23172}
 - Bluetooth: mgmt: hold reference for hci_conn in mgmt_pending_cmds
@@ -6107,6 +6313,16 @@ fi
 - s390/boot: Avoid IPL parameter append past command line [RHEL-292349]
   {CVE-2026-98403}
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
+- quota: factor out dquot_write_dquot()
+- quota: rename dquot_active() to inode_quota_active()
+- quota: add new helper dquot_active()
+- quota: fix dqput() to follow the guarantees dquot_srcu should provide
+- quota: simplify drop_dquot_ref()
+- quota: Fix slow quotaoff
+- quota: flush quota_release_work upon quota writeback {CVE-2024-56780}
+- fs: quota: create dedicated workqueue for quota_release_work {CVE-2025-40196}
+- quota: Fix race of dquot_scan_active() with quota deactivation
+  {CVE-2026-53050}
 - proc: fix a dentry lock race between release_task and lookup
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -6118,11 +6334,107 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Wed Dec 16 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.36.1
+* Thu Dec 17 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.37.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
 - Add KVM support for ppc64le
 - KVM: PPC: Book3S HV: Make PMU save/restore symbols global for module builds
+
+* Wed Dec 16 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.37.1.el9_9]
+- NFSv4.1: Apply session size limits on clone path (Roberto Bergantinos Corpas) [RHEL-326064]
+- xarray: fix index jumping backwards in xas_find() (CKI Backport Bot) [RHEL-330484] {CVE-2026-143528}
+- selinux: check MAP_SHARED_VALIDATE mappings as shared (CKI Backport Bot) [RHEL-330468] {CVE-2026-143533}
+- mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE (CKI Backport Bot) [RHEL-330462] {CVE-2026-143567}
+- exec: do_close_on_exec() before taking exec_update_lock (Miklos Szeredi) [RHEL-329861]
+- dpll: zl3073x: add device reset via devlink reload (CKI Backport Bot) [RHEL-329426]
+- dpll: zl3073x: track whether the cached device state is valid (CKI Backport Bot) [RHEL-329426]
+- dpll: zl3073x: factor device CPU reset into a helper (CKI Backport Bot) [RHEL-329426]
+- pNFS: avoid repeatedly cancelling I/O for the same lseg (Olga Kornievskaia) [RHEL-325847] {CVE-2026-145913}
+- NFSv4.1: zero referring call lists before decoding (Olga Kornievskaia) [RHEL-300279] {CVE-2026-90104}
+- NFSv4: remove callback IDR entry on client allocation failure (Olga Kornievskaia) [RHEL-310377] {CVE-2026-90151}
+- NFSD: Prevent client use-after-free during close_lru reaping (Olga Kornievskaia) [RHEL-293730] {CVE-2026-90037}
+- NFSD: Consolidate the revocation-path client unpin (Olga Kornievskaia) [RHEL-293730]
+- NFSD: Prevent lock owner use-after-free during client teardown (Olga Kornievskaia) [RHEL-316284] {CVE-2026-89662}
+- nfsd: restore rq_status_counter to even on all nfsd_dispatch() exit paths (Olga Kornievskaia) [RHEL-294378] {CVE-2026-89705}
+- SUNRPC: always drain cache_cleaner before destroying a cache_detail (Olga Kornievskaia) [RHEL-315434] {CVE-2026-89548}
+- svcrdma: Fix pcl_for_each_segment for empty chunks (Olga Kornievskaia) [RHEL-294958] {CVE-2026-89532}
+- nfsd: set SC_STATUS_FREED in nfsd4_drop_revoked_stid for delegations (Olga Kornievskaia) [RHEL-294020] {CVE-2026-89703}
+- blk-cgroup: don't free a blkg with its punt work queued (Ewan D. Milne) [RHEL-319691] {CVE-2026-139145}
+- blk-iolatency: flush enable_work after going offline (Ewan D. Milne) [RHEL-318844] {CVE-2026-139144}
+- blk-mq: don't trust the cookie in blk_mq_poll() (Ewan D. Milne) [RHEL-318813] {CVE-2026-139126}
+- tcp: Set unhashed_state in inet_twsk_hashdance_schedule(). (CKI Backport Bot) [RHEL-326921] {CVE-2026-143204}
+- tcp: Do not allow buggy transitions between ehash and lhash2. (CKI Backport Bot) [RHEL-326921] {CVE-2026-143204}
+- ALSA: timer: Clear SNDRV_TIMER_IFLG_DEAD once the close completes (CKI Backport Bot) [RHEL-326488] {CVE-2026-74503}
+- ALSA: pcm: wake linked drain waiters on unlink (CKI Backport Bot) [RHEL-326428] {CVE-2026-80716}
+- wifi: ath12k: fix out-of-bounds access on TX stats arrays (CKI Backport Bot) [RHEL-324791] {CVE-2026-143450}
+- nvmet-tcp: only wait for in-capsule data for inline SGLs (CKI Backport Bot) [RHEL-325424] {CVE-2026-143514}
+- ALSA: timer: Protect the slave instance flags with the timer lock (CKI Backport Bot) [RHEL-325278] {CVE-2026-143483}
+- nvmet: use overflow-safe range checks in the file backend (CKI Backport Bot) [RHEL-325066] {CVE-2026-143511}
+- nvmet: free the bvec on file namespace range errors (CKI Backport Bot) [RHEL-325066] {CVE-2026-143511}
+- x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR (Vaibhav Vishal) [RHEL-323706]
+- x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't in-use (Vaibhav Vishal) [RHEL-323706]
+- x86/fpu: Bail early from guest XFD update if XFD isn't supported (Vaibhav Vishal) [RHEL-323706]
+- KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ (Vaibhav Vishal) [RHEL-323706]
+- KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying (Vaibhav Vishal) [RHEL-323706]
+- KVM: Set mn_active_invalidate_count when the VM's mm is released (Vaibhav Vishal) [RHEL-323706]
+- KVM: WARN if there are in-flight memslot updates when a VM's process exits (Vaibhav Vishal) [RHEL-323706]
+- KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release() (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add() (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86: Grab lapic_timer in a local variable to cleanup periodic code (Vaibhav Vishal) [RHEL-323706]
+- KVM: x86: Fix VM hard lockup after prolonged inactivity with periodic HV timer (Vaibhav Vishal) [RHEL-323706]
+- ALSA: vmaster: Protect follower lookup and setup (CKI Backport Bot) [RHEL-324472] {CVE-2026-142903}
+- ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE (CKI Backport Bot) [RHEL-324437] {CVE-2026-142913}
+- ALSA: cs46xx: fix unit mismatch in DSP code area bounds check (CKI Backport Bot) [RHEL-324182] {CVE-2026-142836}
+- nvmet-rdma: disconnect only established queues (CKI Backport Bot) [RHEL-323191] {CVE-2026-143285}
+- vdpa: fix double free of the reply skb in vdpa_nl_cmd_dev_config_get_doit() (CKI Backport Bot) [RHEL-323084] {CVE-2026-143332}
+- calipso: do not charge request socket options to the listener (Ondrej Mosnacek) [RHEL-322941] {CVE-2026-143254 CVE-2025-38181}
+- net: 8139cp: keep Rx masked while NAPI is scheduled (CKI Backport Bot) [RHEL-322512] {CVE-2026-143273}
+- ALSA: pcm: Protect delay DMA sync in forward and rewind, too (CKI Backport Bot) [RHEL-321354] {CVE-2026-142910}
+- drm/amdkfd: fix list_del corruption in kfd_criu_resume_svm (Anusha Srivatsa) [RHEL-301605] {CVE-2026-72449}
+- drm/amdgpu: keep the eviction fence until the last handle is closed (Anusha Srivatsa) [RHEL-296207] {CVE-2026-99148}
+- drm/xe: Wait on external BO kernel fences in exec IOCTL (Anusha Srivatsa) [RHEL-295542] {CVE-2026-74440}
+- dma-fence: Make dma_fence_dedup_array() robust against 0-count input (Anusha Srivatsa) [RHEL-296691] {CVE-2026-72095}
+- drm/vmwgfx: fix guest_memory_dirty bitfield clobbered as size (Anusha Srivatsa) [RHEL-295052] {CVE-2026-80702}
+- drm/amdgpu: Reject UVD message with invalid number of h265 refs (Anusha Srivatsa) [RHEL-294801] {CVE-2026-80909}
+- drm/vmwgfx: validate external BO copy bounds for both stride paths (Anusha Srivatsa) [RHEL-295058] {CVE-2026-80700}
+- drm/nouveau: unsubscribe the channel-kill event before the fence context (Anusha Srivatsa) [RHEL-293957] {CVE-2026-89803}
+- drm/nouveau/uvmm: fix premature region free on failed OP_UNMAP_SPARSE (Anusha Srivatsa) [RHEL-293970] {CVE-2026-89801}
+- scsi: st: Fix use-after-free race between st_remove() and st_open() (Laurence Oberman) [RHEL-303905] {CVE-2026-99156}
+- cipso: stop modifying live ip_options_rcu (CKI Backport Bot) [RHEL-319627] {CVE-2026-139788}
+- cipso: fix optlen corruption in cipso_v4_delopt() (CKI Backport Bot) [RHEL-319627] {CVE-2026-139788}
+- ALSA: hda: Fix potential UAF for gating jack (CKI Backport Bot) [RHEL-319657] {CVE-2026-139479}
+- ALSA: jack: Fix kctl free at error in snd_jack_kctl_new() (CKI Backport Bot) [RHEL-319143] {CVE-2026-139388}
+- dlm: validate lock modes in recovery messages (CKI Backport Bot) [RHEL-318992] {CVE-2026-139770}
+- ALSA: pcm: Add refcount for races between drain and unlink (CKI Backport Bot) [RHEL-318919] {CVE-2026-139361}
+- ALSA: core: Serialize snd_refcount put and sync (Jaroslav Kysela) [RHEL-318919]
+- ALSA: Add simple refcount helper functions (Jaroslav Kysela) [RHEL-318919]
+- nvme: pass partition flags to passthrough checks (CKI Backport Bot) [RHEL-318535] {CVE-2026-139400}
+- nvme-auth: fail when the controller does not authenticate itself (CKI Backport Bot) [RHEL-318393] {CVE-2026-138814}
+- nvme-rdma: don't complete a request after a bogus remote invalidation (CKI Backport Bot) [RHEL-318353] {CVE-2026-138816}
+- nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() (CKI Backport Bot) [RHEL-318122] {CVE-2026-99858}
+- drm/vmwgfx: Erase the detached resource entry on resource release (Jocelyn Falempe) [RHEL-237110] {CVE-2026-143638}
+- HID: sensor-hub: Fix out-of-bounds write in sensor_hub_get_feature (CKI Backport Bot) [RHEL-316350] {CVE-2026-89729}
+- cipso: adjust cached option offsets when removing CIPSO (CKI Backport Bot) [RHEL-315912] {CVE-2026-99064}
+- selinux: recheck intermediate backing files on mprotect() (CKI Backport Bot) [RHEL-304629] {CVE-2026-98214}
+- selinux: preserve user SID across nested backing files (CKI Backport Bot) [RHEL-304629] {CVE-2026-98214}
+- fs: fix user path of nested backing files (CKI Backport Bot) [RHEL-304629] {CVE-2026-98214}
+- ip6_vti: set netns_immutable on the fallback device. (CKI Backport Bot) [RHEL-300457] {CVE-2026-52909}
+- ip6_vti: fix incorrect tunnel matching in vti6_tnl_lookup() (CKI Backport Bot) [RHEL-300407] {CVE-2026-53221}
+- RDMA/irdma: Add refcounting to user ring MRs (Kamal Heib) [RHEL-293647] {CVE-2026-93154}
+- RDMA/irdma: Add irdma_cq fields to track pbl allocations (Kamal Heib) [RHEL-293647]
+- RDMA/irdma: Add a refcount to track user ring MR associations (Kamal Heib) [RHEL-293647]
+- RDMA/irdma: Deduplicate the irdma_del_memlist logic (Kamal Heib) [RHEL-293647]
+- RDMA/rxe: Fix integer overflow in mr_check_range() leading to OOB access (CKI Backport Bot) [RHEL-292303] {CVE-2026-98365}
+- RDMA/rxe: Improve newline in printing messages (CKI Backport Bot) [RHEL-292303] {CVE-2026-98365}
+- tls: rx: restore msg_iter before TLS 1.3 optimistic retry (CKI Backport Bot) [RHEL-274763] {CVE-2026-74611}
+- handshake: Require admin permission for DONE command (CKI Backport Bot) [RHEL-273924] {CVE-2026-74270}
+- rethook: Remove warning messages printed for finding return address of a frame. (CKI Backport Bot) [RHEL-257439]
 
 * Mon Dec 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.36.1.el9_9]
 - mm/page_reporting: use system_freezable_wq to fix UAF during suspend (Rafael Aquini) [RHEL-327651] {CVE-2026-74481}
