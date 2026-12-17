@@ -176,13 +176,13 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.37.1
+%define pkgrelease 741.37.2
 %define kversion 5
 %define tarfile_release 5.14.0-741.14.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.37.1%{?buildid}%{?dist}
+%define specrelease 741.37.2%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 5.14.0-741.14.1.el9_9
 
@@ -2144,6 +2144,7 @@ Patch2225: 2225-quota-fix-slow-quotaoff.patch
 Patch2226: 2226-quota-flush-quota-release-work-upon-quota-writeback.patch
 Patch2227: 2227-fs-quota-create-dedicated-workqueue-for-quota-release-work.patch
 Patch2228: 2228-quota-fix-race-of-dquot-scan-active-with-quota-deactivation.patch
+Patch2229: 2229-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 Patch11111: ppc64le-kvm-support.patch
 
@@ -4092,6 +4093,7 @@ ApplyPatch 2225-quota-fix-slow-quotaoff.patch
 ApplyPatch 2226-quota-flush-quota-release-work-upon-quota-writeback.patch
 ApplyPatch 2227-fs-quota-create-dedicated-workqueue-for-quota-release-work.patch
 ApplyPatch 2228-quota-fix-race-of-dquot-scan-active-with-quota-deactivation.patch
+ApplyPatch 2229-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH APPLICATIONS
 
@@ -6266,6 +6268,10 @@ fi
 #
 #
 %changelog
+* Thu Dec 17 2026 Eduard Abdullin <eabdullin@almalinux.org> - 5.14.0-741.37.2
+- tls: set the copy cursor before cloning plaintext {CVE-2026-145930}
+  (upstream 80a141905909, linux-6.1.y 6d1faf94e312)
+
 * Thu Dec 17 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 5.14.0-741.37.1
 - Restore the el9_8 (kernel-5.14.0-687.66.x) security fixes missing from RHEL
   9.9 kernel-5.14.0-741.37.1 (23 patches, 17 CVEs)
