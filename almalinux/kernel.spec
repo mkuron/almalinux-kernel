@@ -49,11 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.200.2.el8_10
-%define tarfile_release 553.200.1.el8_10
+%define pkgrelease 553.201.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.200.2%{?dist}
+%define specrelease 553.201.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -461,7 +460,7 @@ BuildRequires: xmlto
 BuildRequires: asciidoc
 %endif
 
-Source0: linux-%{specversion}-%{tarfile_release}.tar.xz
+Source0: linux-%{specversion}-%{pkgrelease}.tar.xz
 
 Source9: x509.genkey
 
@@ -571,7 +570,6 @@ Patch2006: 0006-Bring-back-deprecated-pci-ids-to-lpfc-driver.patch
 Patch2007: 0007-Bring-back-deprecated-pci-ids-to-qla4xxx-driver.patch
 Patch2008: 0008-Bring-back-deprecated-pci-ids-to-be2iscsi-driver.patch
 Patch1104: 1104-net-lock-the-socket-in-sock_gettstamp.patch
-Patch1118: 1118-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH DEFINITIONS
 
@@ -1142,9 +1140,9 @@ ApplyOptionalPatch()
   fi
 }
 
-%setup -q -n %{name}-%{specversion}-%{tarfile_release} -c
-cp -v %{SOURCE9000} linux-%{specversion}-%{tarfile_release}/certs/rhel.pem
-mv linux-%{specversion}-%{tarfile_release} linux-%{KVERREL}
+%setup -q -n %{name}-%{specversion}-%{pkgrelease} -c
+cp -v %{SOURCE9000} linux-%{specversion}-%{pkgrelease}/certs/rhel.pem
+mv linux-%{specversion}-%{pkgrelease} linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 
@@ -1162,7 +1160,6 @@ ApplyPatch 0006-Bring-back-deprecated-pci-ids-to-lpfc-driver.patch
 ApplyPatch 0007-Bring-back-deprecated-pci-ids-to-qla4xxx-driver.patch
 ApplyPatch 0008-Bring-back-deprecated-pci-ids-to-be2iscsi-driver.patch
 ApplyPatch 1104-net-lock-the-socket-in-sock_gettstamp.patch
-ApplyPatch 1118-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH APPLICATIONS
 
@@ -2811,11 +2808,7 @@ fi
 #
 #
 %changelog
-* Wed Dec 16 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.200.2
-- tls: set the copy cursor before cloning plaintext {CVE-2026-145930}
-  (upstream 80a141905909, linux-6.1.y 6d1faf94e312)
-
-* Wed Dec 16 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.200.1
+* Mon Dec 21 2026 Andrei Lukoshko <alukoshko@almalinux.org> - 4.18.0-553.201.1
 - net: lock the socket in sock_gettstamp() {CVE-2026-98276}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -2827,9 +2820,88 @@ fi
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
 
-* Wed Dec 16 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.200.1
+* Mon Dec 21 2026 Eduard Abdullin <eabdullin@almalinux.org> - 4.18.0-553.201.1
 - Use AlmaLinux OS secure boot cert
 - Debrand for AlmaLinux OS
+
+* Mon Dec 21 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.201.1.el8_10]
+- tls: set the copy cursor before cloning plaintext (CKI Backport Bot) [RHEL-333257] {CVE-2026-145930}
+- nvmet-tcp: reserve connect header digest and align PDUs (CKI Backport Bot) [RHEL-333428] {CVE-2026-146213}
+- scsi: target: iscsi: Run the Time2Retain handler in process context (CKI Backport Bot) [RHEL-333494] {CVE-2026-146025}
+- KVM: Move kvm_io_bus_get_dev() locking responsibilities to callers (Eric Auger) [RHEL-297603] {CVE-2026-72282}
+- KVM: arm64: vgic-its: Reject restored DTE with out-of-range num_eventid_bits (Eric Auger) [RHEL-299457] {CVE-2026-64106}
+- net: mana: Validate the packet length reported by the NIC (Evgenii Kolesnikov) [RHEL-297701] {CVE-2026-72065}
+- nvmet: Finish the blk plug when integrity allocation fails (CKI Backport Bot) [RHEL-330820] {CVE-2026-99852}
+- posix-cpu-timers: Fix pid refcount leak in do_cpu_nanosleep() signal path (CKI Backport Bot) [RHEL-330659] {CVE-2026-99942}
+- openvswitch: use eth_type_trans_careful() in internal_dev_recv() (Timothy Redaelli) [RHEL-319332] {CVE-2026-139093}
+- net: add eth_type_trans_careful() (Timothy Redaelli) [RHEL-319332] {CVE-2026-139093}
+- tcp: Set unhashed_state in inet_twsk_hashdance_schedule(). (CKI Backport Bot) [RHEL-325967] {CVE-2026-143204}
+- tcp: Do not allow buggy transitions between ehash and lhash2. (CKI Backport Bot) [RHEL-325967] {CVE-2026-143204}
+- ipv6: sr: restore network header before routing and forwarding (CKI Backport Bot) [RHEL-326377] {CVE-2026-98096}
+- nvmet: use overflow-safe range checks in the file backend (CKI Backport Bot) [RHEL-325148] {CVE-2026-143511}
+- nvmet: free the bvec on file namespace range errors (CKI Backport Bot) [RHEL-325148] {CVE-2026-143511}
+- net: mana: Add support to process throttled EQEs (Gaurav Goklani) [RHEL-318679] {CVE-2026-139795}
+- net: mana: guard TX wq object destroy with INVALID_MANA_HANDLE check (Gaurav Goklani) [RHEL-318679] {CVE-2026-139795}
+- net: mana: Skip WQ object destruction for uninitialized RXQ (Gaurav Goklani) [RHEL-318679] {CVE-2026-139795}
+- crypto: nx - validate 'ignore' before subtracting in decompress (CKI Backport Bot) [RHEL-324295] {CVE-2026-142850}
+- nvmet-rdma: disconnect only established queues (CKI Backport Bot) [RHEL-323151] {CVE-2026-143285}
+- hv_netvsc: Stop PPI parsing on invalid metadata (CKI Backport Bot) [RHEL-322638] {CVE-2026-143140}
+- USB: serial: io_edgeport: fix potential use-after-free on disconnect (Desnes Nunes) [RHEL-321864] {CVE-2026-142964}
+- USB: serial: io_edgeport: fix use after free in debug printk (Desnes Nunes) [RHEL-321864] {CVE-2024-50267}
+- USB: serial: io_edgeport: fix potential close() use-after-free (CKI Backport Bot) [RHEL-321750] {CVE-2026-142967}
+- net: openvswitch: fix use-after-free of the flow table mask array (CKI Backport Bot) [RHEL-316851] {CVE-2026-97611}
+- audit: avoid dropping live tree ref on fsnotify rule autoremove (CKI Backport Bot) [RHEL-316395] {CVE-2026-89643}
+- openvswitch: avoid reallocating confirmed conntrack labels (CKI Backport Bot) [RHEL-315238] {CVE-2026-98251}
+- ceph: clamp the inline data length in ceph_fill_inline_data() (Ilya Dryomov) [RHEL-312375] {CVE-2026-99590}
+- ceph: fix integer overflow in the snap trace bounds check (Ilya Dryomov) [RHEL-309399] {CVE-2026-99304}
+- nfs: Leave pages in the pagecache if readpage failed (Olga Kornievskaia) [RHEL-302925]
+- audit: Fix data races of skb_queue_len() readers on audit_queue (Ricardo Robaina) [RHEL-296660] {CVE-2026-64435}
+- net/mlx5: Fix rev_entry reference leak in mlx5_tc_ct_shared_counter_get() (Kamal Heib) [RHEL-305185] {CVE-2026-98498}
+- net/mlx5e: Fix use-after-free race in sample_restore_put() (Kamal Heib) [RHEL-305185] {CVE-2026-98016}
+- net/mlx5: E-Switch: fix use-after-free in mlx5_eswitch_termtbl_put (Kamal Heib) [RHEL-292516 RHEL-305185] {CVE-2026-98015}
+- net/mlx5: E-Switch, prevent mc_list repopulation during vport disable (Kamal Heib) [RHEL-305185] {CVE-2026-98014}
+- net/mlx5: fw_tracer, return NULL on create error (Kamal Heib) [RHEL-305185] {CVE-2026-74717}
+- net/mlx5e: Fix HV VHCA stats agent registration race (Kamal Heib) [RHEL-305185] {CVE-2026-72342}
+- net/mlx5e: Fix HV VHCA stats zero-sized buffer allocation (Kamal Heib) [RHEL-305185] {CVE-2026-72343}
+- net/mlx5e: Fix DMA FIFO desync on error CQE SQ recovery (Kamal Heib) [RHEL-305185] {CVE-2026-43466}
+- net/mlx5: lag: Check for LAG device before creating debugfs (Kamal Heib) [RHEL-305185] {CVE-2026-43013}
+- net/mlx5: fw_tracer, Validate format string parameters (Kamal Heib) [RHEL-305185] {CVE-2025-68816}
+- net/mlx5: handle errors in mlx5_chains_create_table() (Kamal Heib) [RHEL-305185] {CVE-2025-21975}
+- net/mlx5: Bridge, fix the crash caused by LAG state check (Kamal Heib) [RHEL-305185] {CVE-2025-21970}
+- net/mlx5: Clear port select structure when fail to create (Kamal Heib) [RHEL-305185] {CVE-2025-21675}
+- net/mlx5: DR, prevent potential error pointer dereference (Kamal Heib) [RHEL-305185] {CVE-2024-56660}
+- net/mlx5e: kTLS, Fix incorrect page refcounting (Kamal Heib) [RHEL-305185] {CVE-2024-53138}
+- net/mlx5: fs, lock FTE when checking if active (Kamal Heib) [RHEL-305185] {CVE-2024-53121}
+- net/mlx5e: CT: Fix null-ptr-deref in add rule err flow (Kamal Heib) [RHEL-305185] {CVE-2024-53120}
+- net/mlx5e: Don't call cleanup on profile rollback failure (Kamal Heib) [RHEL-305185] {CVE-2024-50146}
+- net/mlx5: Unregister notifier on eswitch init failure (Kamal Heib) [RHEL-305185] {CVE-2024-50136}
+- net/mlx5e: Fix NULL deref in mlx5e_tir_builder_alloc() (Kamal Heib) [RHEL-305185] {CVE-2024-50000}
+- net/mlx5: Fix bridge mode operations when there are no VFs (Kamal Heib) [RHEL-305185] {CVE-2024-46857}
+- net/mlx5e: Take state lock during tx timeout reporter (Kamal Heib) [RHEL-305185] {CVE-2024-45019}
+- net/mlx5e: Fix CT entry update leaks of modify header context (Kamal Heib) [RHEL-305185] {CVE-2024-43864}
+- net/mlx5: Fix missing lock on sync reset reload (Kamal Heib) [RHEL-305185] {CVE-2024-42268}
+- net/mlx5: E-switch, Create ingress ACL when needed (Kamal Heib) [RHEL-305185] {CVE-2024-42142}
+- net/mlx5: Fix tainted pointer delete is case of flow rules creation fail (Kamal Heib) [RHEL-305185] {CVE-2024-40940}
+- net/mlx5e: Use a memory barrier to enforce PTP WQ xmit submission tracking occurs after populating the metadata_map (Kamal Heib) [RHEL-305185] {CVE-2024-26858}
+- RDMA/mlx5: Add check for srq max_sge attribute (Kamal Heib) [RHEL-305182] {CVE-2024-40990}
+- RDMA/mlx5: Fix mlx5_poll_one() cur_qp update flow (Kamal Heib) [RHEL-305182] {CVE-2025-22086}
+- RDMA/mlx5: Fix error flow upon firmware failure for RQ destruction (Kamal Heib) [RHEL-305182] {CVE-2025-38161}
+- RDMA/mlx5: Initialize obj_event->obj_sub_list before xa_insert (Kamal Heib) [RHEL-305182] {CVE-2025-38387}
+- net/mlx5: Check device memory pointer before usage (Kamal Heib) [RHEL-305182] {CVE-2025-38645}
+- RDMA/mlx5: Return the firmware result upon destroying QP/RQ (Kamal Heib) [RHEL-305182] {CVE-2023-53286}
+- IB/mlx5: Fix transport-domain rollback and initialize lb mutex earlier (Kamal Heib) [RHEL-305182] {CVE-2026-74397}
+- RDMA/mlx5: Fix devx subscribe-event unwind NULL dereference (Kamal Heib) [RHEL-305182] {CVE-2026-74395}
+- RDMA/mlx5: Fix undefined shift of user RQ WQE size (Kamal Heib) [RHEL-305182] {CVE-2026-74297}
+- RDMA/mlx5: Release the HW‑provided UAR index rather than the SW one (Kamal Heib) [RHEL-305182] {CVE-2026-74296}
+- RDMA/mlx5: Fix integer overflow of user QP buffer size (Kamal Heib) [RHEL-293680 RHEL-305182] {CVE-2026-90435}
+- RDMA/mlx5: Fix stack out-of-bounds read in cc_params debugfs (Kamal Heib) [RHEL-305182] {CVE-2026-90416}
+- selinux: recheck intermediate backing files on mprotect() (Ondrej Mosnacek) [RHEL-304624] {CVE-2026-98214}
+- selinux: preserve user SID across nested backing files (Ondrej Mosnacek) [RHEL-304624] {CVE-2026-98215}
+- fs: fix user path of nested backing files (Ondrej Mosnacek) [RHEL-304624] {CVE-2026-89768}
+- RDMA/rxe: Fix integer overflow in mr_check_range() leading to OOB access (CKI Backport Bot) [RHEL-292299] {CVE-2026-98365}
+- USB: serial: io_edgeport: cap received transmit credits (CKI Backport Bot) [RHEL-291617] {CVE-2026-68365}
+- libceph: reject buckets with mismatched CRUSH ids (CKI Backport Bot) [RHEL-271420] {CVE-2026-89656}
+- libceph: Fix multiplication overflow in decode_new_up_state_weight() (CKI Backport Bot) [RHEL-236740] {CVE-2026-68158}
 
 * Wed Dec 16 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.200.1.el8_10]
 - selinux: check MAP_SHARED_VALIDATE mappings as shared (CKI Backport Bot) [RHEL-330474] {CVE-2026-143533}
