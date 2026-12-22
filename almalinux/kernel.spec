@@ -179,13 +179,13 @@ Summary: The Linux kernel
 %define specrpmversion 6.12.0
 %define specversion 6.12.0
 %define patchversion 6.12
-%define pkgrelease 264.28.1
+%define pkgrelease 264.29.1
 %define kversion 6
 %define tarfile_release 6.12.0-264.9.1.el10_3
 # This is needed to do merge window version magic
 %define patchlevel 12
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 264.28.1%{?buildid}%{?dist}
+%define specrelease 264.29.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
 %define kabiversion 6.12.0-264.9.1.el10_3
 
@@ -2457,6 +2457,108 @@ Patch3581: 3581-selinux-check-map-shared-validate-mappings-as-shared.patch
 Patch3582: 3582-xarray-fix-index-jumping-backwards-in-xas-find.patch
 Patch3583: 3583-nvme-pass-partition-flags-to-passthrough-checks.patch
 
+# Backports for 6.12.0-264.29.1.el10_3
+Patch3584: 3584-libceph-reject-buckets-with-mismatched-crush-ids.patch
+Patch3585: 3585-usb-serial-io-edgeport-cap-received-transmit-credits.patch
+Patch3586: 3586-xfrm-fix-skb-double-free-in-xfrm-dev-direct-output.patch
+Patch3587: 3587-bluetooth-iso-fix-malformed-iso-end-cont-handling.patch
+Patch3588: 3588-scsi-fcoe-reject-fip-descriptors-with-zero-fip-dlen-in-cvl-walker.patch
+Patch3589: 3589-inet-frags-publish-queues-before-arming-timer.patch
+Patch3590: 3590-bluetooth-iso-lock-sk-in-iso-sock-getname.patch
+Patch3591: 3591-bluetooth-rfcomm-validate-skb-length-in-rfcomm-recv-frame.patch
+Patch3592: 3592-bluetooth-rfcomm-reject-short-ea-0-frames-in-rfcomm-recv-frame.patch
+Patch3593: 3593-bluetooth-coredump-introduce-and-apply-hci-devcd-state-name.patch
+Patch3594: 3594-bluetooth-coredump-quiesce-dump-work-on-unregister.patch
+Patch3595: 3595-bluetooth-iso-clear-iso-data-always-when-detaching-conn-from-hcon.patch
+Patch3596: 3596-bluetooth-iso-fix-connected-closed-transition-on-shutdown-release.patch
+Patch3597: 3597-bluetooth-iso-hold-sk-properly-in-iso-conn-ready.patch
+Patch3598: 3598-bluetooth-iso-fix-leaking-sk-after-socket-release.patch
+Patch3599: 3599-bluetooth-iso-avoid-deadlocks-in-iso-sock-timeout.patch
+Patch3600: 3600-bluetooth-iso-ensure-no-dangling-hcon-references-in-iso-conn.patch
+Patch3601: 3601-bluetooth-iso-fix-refcounting-of-iso-conn.patch
+Patch3602: 3602-bluetooth-hci-sync-hold-conn-in-hci-past-sync-callback.patch
+Patch3603: 3603-bluetooth-eir-fix-stack-oob-write-when-prepending-the-flags-ad.patch
+Patch3604: 3604-audit-fix-data-races-of-skb-queue-len-readers-on-audit-queue.patch
+Patch3605: 3605-ceph-fix-integer-overflow-in-the-snap-trace-bounds-check.patch
+Patch3606: 3606-ublk-clear-vm-maywrite-on-read-only-ublk-char-device-mmap.patch
+Patch3607: 3607-nvmet-tcp-fix-out-of-bounds-write-when-receiving-an-over-long-pdu.patch
+Patch3608: 3608-audit-avoid-dropping-live-tree-ref-on-fsnotify-rule-autoremove.patch
+Patch3609: 3609-ceph-fix-off-by-one-nul-termination-in-decode-encrypted-symlink.patch
+Patch3610: 3610-i40e-fix-freeing-of-tx-rings-on-rx-allocation-failure.patch
+Patch3611: 3611-nvmet-require-authentication-before-property-set.patch
+Patch3612: 3612-libceph-fix-unsafe-decode-in-ceph-redirect-decode.patch
+Patch3613: 3613-nvmet-rdma-fix-out-of-bounds-write-in-nvmet-rdma-map-sgl-inline.patch
+Patch3614: 3614-nvme-rdma-don-t-complete-a-request-after-a-bogus-remote-invalidation.patch
+Patch3615: 3615-blk-mq-set-up-a-queue-under-tag-list-lock.patch
+Patch3616: 3616-net-add-eth-type-trans-careful.patch
+Patch3617: 3617-openvswitch-use-eth-type-trans-careful-in-internal-dev-recv.patch
+Patch3618: 3618-tls-device-protect-async-rx-resync-state-during-device-down.patch
+Patch3619: 3619-usb-serial-io-edgeport-fix-potential-close-use-after-free.patch
+Patch3620: 3620-usb-serial-io-edgeport-fix-potential-use-after-free-on-disconnect.patch
+Patch3621: 3621-nvmet-rdma-disconnect-only-established-queues.patch
+Patch3622: 3622-vdpa-sim-hold-iommu-lock-across-dma-unmap-passthrough-transition.patch
+Patch3623: 3623-vdpa-sim-serialize-iotlb-updates-with-dataplane-access.patch
+Patch3624: 3624-openvswitch-avoid-reallocating-confirmed-conntrack-labels.patch
+Patch3625: 3625-crypto-nx-validate-ignore-before-subtracting-in-decompress.patch
+Patch3626: 3626-io-uring-defer-foreign-io-wq-enqueues-to-task-work.patch
+Patch3627: 3627-ipv6-sr-restore-network-header-before-routing-and-forwarding.patch
+Patch3628: 3628-iommu-amd-wait-for-completion-instead-of-returning-early-in-iommu-completion-wai.patch
+Patch3629: 3629-tcp-fix-the-so-reuseport-bind-cache-admitting-a-conflicting-socket.patch
+Patch3630: 3630-nvmet-auth-serialize-access-to-dh-hmac-chap-state-to-fix-uaf.patch
+Patch3631: 3631-blk-mq-don-t-trust-the-cookie-in-blk-mq-poll.patch
+Patch3632: 3632-blk-iolatency-flush-enable-work-after-going-offline.patch
+Patch3633: 3633-blk-cgroup-don-t-free-a-blkg-with-its-punt-work-queued.patch
+Patch3634: 3634-erofs-fix-interlaced-ztailpacking-pclusters.patch
+Patch3635: 3635-net-skbuff-don-t-bug-on-a-bad-frag-list-layout-in-skb-segment.patch
+Patch3636: 3636-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
+Patch3637: 3637-inetpeer-randomize-rb-tree-node-comparison-using-siphash.patch
+Patch3638: 3638-nexthop-take-nh-lock-for-f6i-list-walks-in-replace-check-and-notify.patch
+Patch3639: 3639-nexthop-avoid-unlocked-f6i-list-walk-in-nh-rt-cache-flush.patch
+Patch3640: 3640-fou-fix-use-after-free-in-fou-create.patch
+Patch3641: 3641-tcp-fix-potential-uaf-in-reqsk-timer-handler.patch
+Patch3642: 3642-ipv4-fix-use-after-free-in-fib-nhc-update-mtu.patch
+Patch3643: 3643-ipv4-use-rcu-protection-in-inet-netconf-get-devconf.patch
+Patch3644: 3644-ipv4-keep-xfrm-headers-out-of-corked-skb-lengths.patch
+Patch3645: 3645-nfsv4-flexfiles-use-the-full-64-bit-stripe-unit.patch
+Patch3646: 3646-nfsv4-flexfiles-use-the-full-64-bit-offset-for-read-ds-selection.patch
+Patch3647: 3647-nfsv4-flexfiles-bound-page-coalescing-on-the-absolute-stripe-offset.patch
+Patch3648: 3648-posix-cpu-timers-fix-pid-refcount-leak-in-do-cpu-nanosleep-signal-path.patch
+Patch3649: 3649-ceph-bound-name-skips-in-ceph-mdsmap-decode-by-the-message-end.patch
+Patch3650: 3650-nvmet-finish-the-blk-plug-when-integrity-allocation-fails.patch
+Patch3651: 3651-tracing-fix-use-after-free-with-same-name-named-triggers.patch
+Patch3652: 3652-iommufd-viommu-release-the-igroup-lock-on-the-vdevice-size-error-path.patch
+Patch3653: 3653-iommufd-viommu-publish-a-vdevice-only-after-vdevice-init-succeeds.patch
+Patch3654: 3654-iommu-arm-smmu-v3-iommufd-require-exactly-one-stream-id-for-a-vdevice.patch
+Patch3655: 3655-s390-ism-zerorize-dmb-at-allocation.patch
+Patch3656: 3656-s390-cio-check-pmcw-dnv-before-pmcw-ena-in-i-o-entry-points.patch
+Patch3657: 3657-s390-cio-fix-null-pointer-dereference-in-ccw-device-get-util-str.patch
+Patch3658: 3658-s390-cio-fix-cio-update-schib-to-not-cache-invalid-schib.patch
+Patch3659: 3659-s390-cio-guard-pmcw-field-accesses-with-dnv-check.patch
+Patch3660: 3660-s390-smp-remove-conditional-emergency-signal-order-code-usage.patch
+Patch3661: 3661-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
+Patch3662: 3662-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
+Patch3663: 3663-vlan-restore-hw-vlan-tag-insertion-with-reorder-hdr-off.patch
+Patch3664: 3664-net-stmmac-drop-split-frames-on-af-xdp-zero-copy-rx.patch
+Patch3665: 3665-s390-zcrypt-fix-buffer-over-read-in-cca-cipher2protkey.patch
+Patch3666: 3666-pidfd-hold-exec-update-lock-around-namespace-ioctl.patch
+Patch3667: 3667-pidfd-restrict-task-access-ioctls-to-the-caller-s-pid-namespace.patch
+Patch3668: 3668-geneve-gate-gro-hint-in-geneve-gro-complete-on-gs-gro-hint.patch
+Patch3669: 3669-geneve-validate-inner-network-offset-in-geneve-gro-complete.patch
+Patch3670: 3670-tls-set-the-copy-cursor-before-cloning-plaintext.patch
+Patch3671: 3671-fork-clear-p-mm-when-copy-process-fails.patch
+Patch3672: 3672-nvmet-tcp-reserve-connect-header-digest-and-align-pdus.patch
+Patch3673: 3673-nvmet-zero-the-reservation-report-tail-beyond-numd.patch
+Patch3674: 3674-scsi-target-iscsi-run-the-time2retain-handler-in-process-context.patch
+Patch3675: 3675-hugetlbfs-skip-vmas-without-shareable-locks-in-hugetlb-vmdelete-list.patch
+Patch3676: 3676-hugetlbfs-move-lock-assertions-after-early-returns-in-huge-pmd-unshare.patch
+Patch3677: 3677-mm-hugetlb-fix-hugetlb-pmd-shared.patch
+Patch3678: 3678-mm-hugetlb-fix-two-comments-related-to-huge-pmd-unshare.patch
+Patch3679: 3679-mm-rmap-fix-two-comments-related-to-huge-pmd-unshare.patch
+Patch3680: 3680-mm-hugetlb-fix-excessive-ipi-broadcasts-when-unsharing-pmd-tables-using-mmu-gath.patch
+Patch3681: 3681-arm64-tlb-flush-walk-cache-when-unsharing-pmd-tables.patch
+Patch3682: 3682-mm-hugetlb-fix-mremap-racing-with-page-migration.patch
+Patch3683: 3683-hugetlbfs-fix-unmapping-folios-from-private-vmas.patch
+
 # AlmaLinux Patch
 Patch2001: 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 Patch2002: 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -2480,17 +2582,13 @@ Patch2026: 2026-drm-xe-issue-ggtt-invalidation-under-lock-in-ggtt-node-remove.pa
 Patch2028: 2028-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 Patch2033: 2033-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
 Patch2036: 2036-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
-Patch2050: 2050-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
-Patch2052: 2052-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
 Patch2054: 2054-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-drained.patch
 Patch2055: 2055-net-iucv-fix-use-after-free-of-a-severed-iucv-path.patch
 Patch2056: 2056-net-smc-reject-chid-0-accept-that-matches-an-empty-ism-dev-slot.patch
-Patch2057: 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 Patch2059: 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
 Patch2062: 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 Patch2079: 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 Patch2080: 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
-Patch2081: 2081-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 # END OF PATCH DEFINITIONS
 
@@ -4713,6 +4811,108 @@ ApplyPatch 3581-selinux-check-map-shared-validate-mappings-as-shared.patch
 ApplyPatch 3582-xarray-fix-index-jumping-backwards-in-xas-find.patch
 ApplyPatch 3583-nvme-pass-partition-flags-to-passthrough-checks.patch
 
+# Applying backports for 6.12.0-264.29.1.el10_3
+ApplyPatch 3584-libceph-reject-buckets-with-mismatched-crush-ids.patch
+ApplyPatch 3585-usb-serial-io-edgeport-cap-received-transmit-credits.patch
+ApplyPatch 3586-xfrm-fix-skb-double-free-in-xfrm-dev-direct-output.patch
+ApplyPatch 3587-bluetooth-iso-fix-malformed-iso-end-cont-handling.patch
+ApplyPatch 3588-scsi-fcoe-reject-fip-descriptors-with-zero-fip-dlen-in-cvl-walker.patch
+ApplyPatch 3589-inet-frags-publish-queues-before-arming-timer.patch
+ApplyPatch 3590-bluetooth-iso-lock-sk-in-iso-sock-getname.patch
+ApplyPatch 3591-bluetooth-rfcomm-validate-skb-length-in-rfcomm-recv-frame.patch
+ApplyPatch 3592-bluetooth-rfcomm-reject-short-ea-0-frames-in-rfcomm-recv-frame.patch
+ApplyPatch 3593-bluetooth-coredump-introduce-and-apply-hci-devcd-state-name.patch
+ApplyPatch 3594-bluetooth-coredump-quiesce-dump-work-on-unregister.patch
+ApplyPatch 3595-bluetooth-iso-clear-iso-data-always-when-detaching-conn-from-hcon.patch
+ApplyPatch 3596-bluetooth-iso-fix-connected-closed-transition-on-shutdown-release.patch
+ApplyPatch 3597-bluetooth-iso-hold-sk-properly-in-iso-conn-ready.patch
+ApplyPatch 3598-bluetooth-iso-fix-leaking-sk-after-socket-release.patch
+ApplyPatch 3599-bluetooth-iso-avoid-deadlocks-in-iso-sock-timeout.patch
+ApplyPatch 3600-bluetooth-iso-ensure-no-dangling-hcon-references-in-iso-conn.patch
+ApplyPatch 3601-bluetooth-iso-fix-refcounting-of-iso-conn.patch
+ApplyPatch 3602-bluetooth-hci-sync-hold-conn-in-hci-past-sync-callback.patch
+ApplyPatch 3603-bluetooth-eir-fix-stack-oob-write-when-prepending-the-flags-ad.patch
+ApplyPatch 3604-audit-fix-data-races-of-skb-queue-len-readers-on-audit-queue.patch
+ApplyPatch 3605-ceph-fix-integer-overflow-in-the-snap-trace-bounds-check.patch
+ApplyPatch 3606-ublk-clear-vm-maywrite-on-read-only-ublk-char-device-mmap.patch
+ApplyPatch 3607-nvmet-tcp-fix-out-of-bounds-write-when-receiving-an-over-long-pdu.patch
+ApplyPatch 3608-audit-avoid-dropping-live-tree-ref-on-fsnotify-rule-autoremove.patch
+ApplyPatch 3609-ceph-fix-off-by-one-nul-termination-in-decode-encrypted-symlink.patch
+ApplyPatch 3610-i40e-fix-freeing-of-tx-rings-on-rx-allocation-failure.patch
+ApplyPatch 3611-nvmet-require-authentication-before-property-set.patch
+ApplyPatch 3612-libceph-fix-unsafe-decode-in-ceph-redirect-decode.patch
+ApplyPatch 3613-nvmet-rdma-fix-out-of-bounds-write-in-nvmet-rdma-map-sgl-inline.patch
+ApplyPatch 3614-nvme-rdma-don-t-complete-a-request-after-a-bogus-remote-invalidation.patch
+ApplyPatch 3615-blk-mq-set-up-a-queue-under-tag-list-lock.patch
+ApplyPatch 3616-net-add-eth-type-trans-careful.patch
+ApplyPatch 3617-openvswitch-use-eth-type-trans-careful-in-internal-dev-recv.patch
+ApplyPatch 3618-tls-device-protect-async-rx-resync-state-during-device-down.patch
+ApplyPatch 3619-usb-serial-io-edgeport-fix-potential-close-use-after-free.patch
+ApplyPatch 3620-usb-serial-io-edgeport-fix-potential-use-after-free-on-disconnect.patch
+ApplyPatch 3621-nvmet-rdma-disconnect-only-established-queues.patch
+ApplyPatch 3622-vdpa-sim-hold-iommu-lock-across-dma-unmap-passthrough-transition.patch
+ApplyPatch 3623-vdpa-sim-serialize-iotlb-updates-with-dataplane-access.patch
+ApplyPatch 3624-openvswitch-avoid-reallocating-confirmed-conntrack-labels.patch
+ApplyPatch 3625-crypto-nx-validate-ignore-before-subtracting-in-decompress.patch
+ApplyPatch 3626-io-uring-defer-foreign-io-wq-enqueues-to-task-work.patch
+ApplyPatch 3627-ipv6-sr-restore-network-header-before-routing-and-forwarding.patch
+ApplyPatch 3628-iommu-amd-wait-for-completion-instead-of-returning-early-in-iommu-completion-wai.patch
+ApplyPatch 3629-tcp-fix-the-so-reuseport-bind-cache-admitting-a-conflicting-socket.patch
+ApplyPatch 3630-nvmet-auth-serialize-access-to-dh-hmac-chap-state-to-fix-uaf.patch
+ApplyPatch 3631-blk-mq-don-t-trust-the-cookie-in-blk-mq-poll.patch
+ApplyPatch 3632-blk-iolatency-flush-enable-work-after-going-offline.patch
+ApplyPatch 3633-blk-cgroup-don-t-free-a-blkg-with-its-punt-work-queued.patch
+ApplyPatch 3634-erofs-fix-interlaced-ztailpacking-pclusters.patch
+ApplyPatch 3635-net-skbuff-don-t-bug-on-a-bad-frag-list-layout-in-skb-segment.patch
+ApplyPatch 3636-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
+ApplyPatch 3637-inetpeer-randomize-rb-tree-node-comparison-using-siphash.patch
+ApplyPatch 3638-nexthop-take-nh-lock-for-f6i-list-walks-in-replace-check-and-notify.patch
+ApplyPatch 3639-nexthop-avoid-unlocked-f6i-list-walk-in-nh-rt-cache-flush.patch
+ApplyPatch 3640-fou-fix-use-after-free-in-fou-create.patch
+ApplyPatch 3641-tcp-fix-potential-uaf-in-reqsk-timer-handler.patch
+ApplyPatch 3642-ipv4-fix-use-after-free-in-fib-nhc-update-mtu.patch
+ApplyPatch 3643-ipv4-use-rcu-protection-in-inet-netconf-get-devconf.patch
+ApplyPatch 3644-ipv4-keep-xfrm-headers-out-of-corked-skb-lengths.patch
+ApplyPatch 3645-nfsv4-flexfiles-use-the-full-64-bit-stripe-unit.patch
+ApplyPatch 3646-nfsv4-flexfiles-use-the-full-64-bit-offset-for-read-ds-selection.patch
+ApplyPatch 3647-nfsv4-flexfiles-bound-page-coalescing-on-the-absolute-stripe-offset.patch
+ApplyPatch 3648-posix-cpu-timers-fix-pid-refcount-leak-in-do-cpu-nanosleep-signal-path.patch
+ApplyPatch 3649-ceph-bound-name-skips-in-ceph-mdsmap-decode-by-the-message-end.patch
+ApplyPatch 3650-nvmet-finish-the-blk-plug-when-integrity-allocation-fails.patch
+ApplyPatch 3651-tracing-fix-use-after-free-with-same-name-named-triggers.patch
+ApplyPatch 3652-iommufd-viommu-release-the-igroup-lock-on-the-vdevice-size-error-path.patch
+ApplyPatch 3653-iommufd-viommu-publish-a-vdevice-only-after-vdevice-init-succeeds.patch
+ApplyPatch 3654-iommu-arm-smmu-v3-iommufd-require-exactly-one-stream-id-for-a-vdevice.patch
+ApplyPatch 3655-s390-ism-zerorize-dmb-at-allocation.patch
+ApplyPatch 3656-s390-cio-check-pmcw-dnv-before-pmcw-ena-in-i-o-entry-points.patch
+ApplyPatch 3657-s390-cio-fix-null-pointer-dereference-in-ccw-device-get-util-str.patch
+ApplyPatch 3658-s390-cio-fix-cio-update-schib-to-not-cache-invalid-schib.patch
+ApplyPatch 3659-s390-cio-guard-pmcw-field-accesses-with-dnv-check.patch
+ApplyPatch 3660-s390-smp-remove-conditional-emergency-signal-order-code-usage.patch
+ApplyPatch 3661-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
+ApplyPatch 3662-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
+ApplyPatch 3663-vlan-restore-hw-vlan-tag-insertion-with-reorder-hdr-off.patch
+ApplyPatch 3664-net-stmmac-drop-split-frames-on-af-xdp-zero-copy-rx.patch
+ApplyPatch 3665-s390-zcrypt-fix-buffer-over-read-in-cca-cipher2protkey.patch
+ApplyPatch 3666-pidfd-hold-exec-update-lock-around-namespace-ioctl.patch
+ApplyPatch 3667-pidfd-restrict-task-access-ioctls-to-the-caller-s-pid-namespace.patch
+ApplyPatch 3668-geneve-gate-gro-hint-in-geneve-gro-complete-on-gs-gro-hint.patch
+ApplyPatch 3669-geneve-validate-inner-network-offset-in-geneve-gro-complete.patch
+ApplyPatch 3670-tls-set-the-copy-cursor-before-cloning-plaintext.patch
+ApplyPatch 3671-fork-clear-p-mm-when-copy-process-fails.patch
+ApplyPatch 3672-nvmet-tcp-reserve-connect-header-digest-and-align-pdus.patch
+ApplyPatch 3673-nvmet-zero-the-reservation-report-tail-beyond-numd.patch
+ApplyPatch 3674-scsi-target-iscsi-run-the-time2retain-handler-in-process-context.patch
+ApplyPatch 3675-hugetlbfs-skip-vmas-without-shareable-locks-in-hugetlb-vmdelete-list.patch
+ApplyPatch 3676-hugetlbfs-move-lock-assertions-after-early-returns-in-huge-pmd-unshare.patch
+ApplyPatch 3677-mm-hugetlb-fix-hugetlb-pmd-shared.patch
+ApplyPatch 3678-mm-hugetlb-fix-two-comments-related-to-huge-pmd-unshare.patch
+ApplyPatch 3679-mm-rmap-fix-two-comments-related-to-huge-pmd-unshare.patch
+ApplyPatch 3680-mm-hugetlb-fix-excessive-ipi-broadcasts-when-unsharing-pmd-tables-using-mmu-gath.patch
+ApplyPatch 3681-arm64-tlb-flush-walk-cache-when-unsharing-pmd-tables.patch
+ApplyPatch 3682-mm-hugetlb-fix-mremap-racing-with-page-migration.patch
+ApplyPatch 3683-hugetlbfs-fix-unmapping-folios-from-private-vmas.patch
+
 # Applying AlmaLinux Patch
 ApplyPatch 0001-Enable-all-disabled-pci-devices-by-moving-to-unmaint.patch
 ApplyPatch 0002-Bring-back-deprecated-pci-ids-to-mptsas-mptspi-drive.patch
@@ -4736,17 +4936,13 @@ ApplyPatch 2026-drm-xe-issue-ggtt-invalidation-under-lock-in-ggtt-node-remove.pa
 ApplyPatch 2028-net-wwan-t7xx-fix-potential-skb-frags-overflow-in-rx-path.patch
 ApplyPatch 2033-bluetooth-fix-uaf-in-bt-accept-dequeue.patch
 ApplyPatch 2036-bluetooth-hci-uart-clear-hci-uart-sending-when-write-work-is-canceled.patch
-ApplyPatch 2050-ipvlan-inherit-needed-headroom-and-needed-tailroom-from-phy-dev.patch
-ApplyPatch 2052-vlan-fix-skb-under-panic-and-races-when-toggling-hw-vlan-offload.patch
 ApplyPatch 2054-bluetooth-hci-core-fix-queuing-tx-work-after-workqueue-is-drained.patch
 ApplyPatch 2055-net-iucv-fix-use-after-free-of-a-severed-iucv-path.patch
 ApplyPatch 2056-net-smc-reject-chid-0-accept-that-matches-an-empty-ism-dev-slot.patch
-ApplyPatch 2057-inet-frags-strip-gso-state-from-fragments-before-reassembly.patch
 ApplyPatch 2059-net-smc-fix-splice-entry-lifetime-imbalance-in-smc-rx-splice.patch
 ApplyPatch 2062-net-packet-avoid-fanout-hook-re-registration-after-unregister.patch
 ApplyPatch 2079-rqspinlock-fix-tas-fallback-lock-entry-creation.patch
 ApplyPatch 2080-rqspinlock-reset-tail-when-preserving-queue-on-deadlock.patch
-ApplyPatch 2081-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 %{log_msg "End of patch applications"}
 # END OF PATCH APPLICATIONS
@@ -7367,14 +7563,15 @@ fi\
 #
 #
 %changelog
-* Thu Dec 17 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.28.1
+* Tue Dec 22 2026 Eduard Abdullin <eabdullin@almalinux.org> - 6.12.0-264.29.1
 - Debrand for AlmaLinux OS
 - Use AlmaLinux OS secure boot cert
+- Enable DRM_AMDGPU_CIK and DRM_AMDGPU_SI on x86_64 [RHEL-331160]
 
-* Thu Dec 17 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.28.1
+* Tue Dec 22 2026 Neal Gompa <ngompa@almalinux.org> - 6.12.0-264.29.1
 - Enable Btrfs support for all kernel variants
 
-* Thu Dec 17 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.28.1
+* Tue Dec 22 2026 Andrew Lukoshko <alukoshko@almalinux.org> - 6.12.0-264.29.1
 - can: j1939: j1939_session_new(): fix skb reference counting [RHEL-162260]
   {CVE-2024-56645}
 - wifi: mt76: mt7925: fix crash in reset link replay [RHEL-237527]
@@ -7388,18 +7585,12 @@ fi\
 - Bluetooth: fix UAF in bt_accept_dequeue() [RHEL-229761] {CVE-2026-53357}
 - Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled
   [RHEL-232645] {CVE-2026-46275}
-- ipvlan: inherit needed_headroom and needed_tailroom from phy_dev [RHEL-254268]
-  {CVE-2026-74744}
-- vlan: fix skb_under_panic and races when toggling HW VLAN offload
-  [RHEL-254268]
 - Bluetooth: hci_core: Fix queuing tx_work after workqueue is drained
   [RHEL-244763] {CVE-2026-63974}
 - net/iucv: fix use-after-free of a severed iucv_path [RHEL-260529]
   {CVE-2026-68140}
 - net/smc: reject CHID-0 ACCEPT that matches an empty ism_dev slot [RHEL-230097]
   {CVE-2026-64048}
-- inet: frags: strip GSO state from fragments before reassembly [RHEL-254213]
-  {CVE-2026-80590}
 - net: smc: fix splice entry lifetime imbalance in smc_rx_splice [RHEL-253457]
   {CVE-2026-74631}
 - net/packet: avoid fanout hook re-registration after unregister [RHEL-246967]
@@ -7413,7 +7604,6 @@ fi\
 - rqspinlock: Fix TAS fallback lock entry creation [RHEL-139988]
 - rqspinlock: Reset tail when preserving queue on deadlock [RHEL-139999]
   {CVE-2026-74686}
-- tls: set the copy cursor before cloning plaintext {CVE-2026-145930}
 - hpsa: bring back deprecated PCI ids #CFHack #CFHack2024
 - mptsas: bring back deprecated PCI ids #CFHack #CFHack2024
 - megaraid_sas: bring back deprecated PCI ids #CFHack #CFHack2024
@@ -7422,6 +7612,108 @@ fi\
 - be2iscsi: bring back deprecated PCI ids
 - kernel/rh_messages.h: enable all disabled pci devices by moving to
   unmaintained
+
+* Mon Dec 21 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.29.1.el10_3]
+- hugetlbfs: fix unmapping folios from private VMAs (CKI Backport Bot) [RHEL-335824] {CVE-2026-146197}
+- mm/hugetlb: fix mremap() racing with page migration (Rafael Aquini) [RHEL-334978] {CVE-2026-146195}
+- arm64: tlb: Flush walk cache when unsharing PMD tables (Rafael Aquini) [RHEL-334978] {CVE-2026-63875}
+- mm/hugetlb: fix excessive IPI broadcasts when unsharing PMD tables using mmu_gather (Rafael Aquini) [RHEL-334978]
+- mm/rmap: fix two comments related to huge_pmd_unshare() (Rafael Aquini) [RHEL-334978]
+- mm/hugetlb: fix two comments related to huge_pmd_unshare() (Rafael Aquini) [RHEL-334978]
+- mm/hugetlb: fix hugetlb_pmd_shared() (Rafael Aquini) [RHEL-334978] {CVE-2026-23100}
+- hugetlbfs: move lock assertions after early returns in huge_pmd_unshare() (Rafael Aquini) [RHEL-334978]
+- hugetlbfs: skip VMAs without shareable locks in hugetlb_vmdelete_list (Rafael Aquini) [RHEL-334978]
+- scsi: target: iscsi: Run the Time2Retain handler in process context (CKI Backport Bot) [RHEL-333500] {CVE-2026-146025}
+- nvmet: zero the reservation report tail beyond NUMD (CKI Backport Bot) [RHEL-333540] {CVE-2026-146211}
+- nvmet-tcp: reserve connect header digest and align PDUs (CKI Backport Bot) [RHEL-333431] {CVE-2026-146213}
+- fork: clear p->mm when copy_process() fails (CKI Backport Bot) [RHEL-335128] {CVE-2026-146199}
+- tls: set the copy cursor before cloning plaintext (CKI Backport Bot) [RHEL-333255] {CVE-2026-145930}
+- geneve: validate inner network offset in geneve_gro_complete() (Abhishek Rawal) [RHEL-296451] {CVE-2026-72407}
+- geneve: gate GRO hint in geneve_gro_complete() on gs->gro_hint (Abhishek Rawal) [RHEL-296451] {CVE-2026-72408}
+- pidfd: restrict task access ioctls to the caller's pid namespace (Ian Kent) [RHEL-321978] {CVE-2026-143175}
+- pidfd: hold exec_update_lock around namespace ioctl (Ian Kent) [RHEL-321978] {CVE-2026-143175}
+- s390/zcrypt: Fix buffer over-read in cca_cipher2protkey (CKI Backport Bot) [RHEL-331282] {CVE-2026-68453}
+- net: stmmac: drop split frames on AF_XDP zero-copy RX (Izabela Bakollari) [RHEL-322742] {CVE-2026-143345}
+- vlan: restore HW VLAN tag insertion with reorder_hdr off (Vb Vasu) [RHEL-254262]
+- vlan: fix skb_under_panic and races when toggling HW VLAN offload (Vb Vasu) [RHEL-254262] {CVE-2026-80925}
+- ipvlan: inherit needed_headroom and needed_tailroom from phy_dev (Vb Vasu) [RHEL-254262] {CVE-2026-74744}
+- s390/smp: Remove conditional emergency signal order code usage (Ramesh Chhetri) [RHEL-330044]
+- s390/cio: Guard PMCW field accesses with dnv check (Ramesh Chhetri) [RHEL-329962]
+- s390/cio: Fix cio_update_schib() to not cache invalid schib (Ramesh Chhetri) [RHEL-329962]
+- s390/cio: Fix NULL pointer dereference in ccw_device_get_util_str() (Ramesh Chhetri) [RHEL-329962]
+- s390/cio: Check pmcw.dnv before pmcw.ena in I/O entry points (Ramesh Chhetri) [RHEL-329962]
+- s390/ism: Zerorize dmb at allocation (Ramesh Chhetri) [RHEL-329950]
+- iommu/arm-smmu-v3-iommufd: Require exactly one Stream ID for a vDEVICE (Eder Zulian) [RHEL-331479] {CVE-2026-74573}
+- iommufd/viommu: Publish a vDEVICE only after vdevice_init() succeeds (Eder Zulian) [RHEL-331479]
+- iommufd/viommu: Release the igroup lock on the vdevice_size error path (Eder Zulian) [RHEL-331479] {CVE-2026-80687}
+- tracing: Fix use-after-free with same-name named triggers (Jerome Marchand) [RHEL-293997] {CVE-2026-89746}
+- nvmet: Finish the blk plug when integrity allocation fails (CKI Backport Bot) [RHEL-330828] {CVE-2026-99852}
+- ceph: bound name skips in ceph_mdsmap_decode() by the message end (CKI Backport Bot) [RHEL-330678] {CVE-2026-99891}
+- posix-cpu-timers: Fix pid refcount leak in do_cpu_nanosleep() signal path (CKI Backport Bot) [RHEL-330656] {CVE-2026-99942}
+- NFSv4/flexfiles: Bound page coalescing on the absolute stripe offset (Olga Kornievskaia) [RHEL-330143]
+- NFSv4/flexfiles: Use the full 64-bit offset for read DS selection (Olga Kornievskaia) [RHEL-330143]
+- NFSv4/flexfiles: Use the full 64-bit stripe_unit (Olga Kornievskaia) [RHEL-330143] {CVE-2026-99374}
+- ipv4: keep XFRM headers out of corked skb lengths (Adrian Tomasov) [RHEL-322438] {CVE-2026-143147}
+- ipv4: use RCU protection in inet_netconf_get_devconf() (Adrian Tomasov) [RHEL-319725] {CVE-2026-139343}
+- ipv4: fix use-after-free in fib_nhc_update_mtu() (Adrian Tomasov) [RHEL-317712] {CVE-2026-74656}
+- tcp: Fix potential UAF in reqsk_timer_handler(). (Adrian Tomasov) [RHEL-303888] {CVE-2026-99270}
+- fou: Fix use-after-free in fou_create() (Adrian Tomasov) [RHEL-295508] {CVE-2026-74496}
+- nexthop: avoid unlocked f6i_list walk in nh_rt_cache_flush (Adrian Tomasov) [RHEL-295399] {CVE-2026-74561}
+- nexthop: take nh->lock for f6i_list walks in replace check and notify (Adrian Tomasov) [RHEL-295398] {CVE-2026-74562}
+- inetpeer: randomize RB-tree node comparison using SipHash (Adrian Tomasov) [RHEL-293704] {CVE-2026-90110}
+- inet: frags: strip GSO state from fragments before reassembly (Adrian Tomasov) [RHEL-254225] {CVE-2026-80590}
+- net: skbuff: don't BUG() on a bad frag_list layout in skb_segment() (Adrian Tomasov) [RHEL-254225] {CVE-2026-80590}
+- erofs: fix interlaced ztailpacking pclusters (Ian Kent) [RHEL-293696] {CVE-2026-90161}
+- blk-cgroup: don't free a blkg with its punt work queued (Ewan D. Milne) [RHEL-319677] {CVE-2026-139145}
+- blk-iolatency: flush enable_work after going offline (Ewan D. Milne) [RHEL-318836] {CVE-2026-139144}
+- blk-mq: don't trust the cookie in blk_mq_poll() (Ewan D. Milne) [RHEL-318790] {CVE-2026-139126}
+- nvmet-auth: serialize access to DH-HMAC-CHAP state to fix UAF (John Meneghini) [RHEL-311479] {CVE-2026-99441}
+- tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket (CKI Backport Bot) [RHEL-326854] {CVE-2026-143532}
+- iommu/amd: Wait for completion instead of returning early in iommu_completion_wait() (CKI Backport Bot) [RHEL-326771] {CVE-2026-68329}
+- ipv6: sr: restore network header before routing and forwarding (CKI Backport Bot) [RHEL-326391] {CVE-2026-98096}
+- io_uring: defer foreign io-wq enqueues to task_work (Ewan D. Milne) [RHEL-312553] {CVE-2026-99798}
+- crypto: nx - validate 'ignore' before subtracting in decompress (CKI Backport Bot) [RHEL-324304] {CVE-2026-142850}
+- openvswitch: avoid reallocating confirmed conntrack labels (Timothy Redaelli) [RHEL-315226] {CVE-2026-98251}
+- vdpa_sim: serialize IOTLB updates with dataplane access (CKI Backport Bot) [RHEL-323252] {CVE-2026-143336}
+- vdpa_sim: hold iommu_lock across dma_unmap passthrough transition (CKI Backport Bot) [RHEL-323252] {CVE-2026-143336}
+- nvmet-rdma: disconnect only established queues (CKI Backport Bot) [RHEL-323146] {CVE-2026-143285}
+- USB: serial: io_edgeport: fix potential use-after-free on disconnect (CKI Backport Bot) [RHEL-321853] {CVE-2026-142964}
+- USB: serial: io_edgeport: fix potential close() use-after-free (CKI Backport Bot) [RHEL-321742] {CVE-2026-142967}
+- tls: device: protect async RX resync state during device-down (CKI Backport Bot) [RHEL-319405] {CVE-2026-139249}
+- openvswitch: use eth_type_trans_careful() in internal_dev_recv() (CKI Backport Bot) [RHEL-319328] {CVE-2026-139093}
+- net: add eth_type_trans_careful() (Timothy Redaelli) [RHEL-319328] {CVE-2026-139093}
+- blk-mq: set up a queue under tag_list_lock (CKI Backport Bot) [RHEL-319034] {CVE-2026-139120}
+- nvme-rdma: don't complete a request after a bogus remote invalidation (CKI Backport Bot) [RHEL-318313] {CVE-2026-138816}
+- nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() (CKI Backport Bot) [RHEL-318090] {CVE-2026-99858}
+- libceph: Fix unsafe decode in ceph_redirect_decode() (CKI Backport Bot) [RHEL-318061] {CVE-2026-99902}
+- nvmet: require authentication before property set (CKI Backport Bot) [RHEL-317988] {CVE-2026-100100}
+- i40e: fix freeing of TX rings on RX allocation failure (CKI Backport Bot) [RHEL-317411]
+- ceph: fix off-by-one NUL termination in decode_encrypted_symlink() (CKI Backport Bot) [RHEL-317731] {CVE-2026-99821}
+- audit: avoid dropping live tree ref on fsnotify rule autoremove (CKI Backport Bot) [RHEL-316389] {CVE-2026-89643}
+- nvmet-tcp: fix out-of-bounds write when receiving an over-long PDU (CKI Backport Bot) [RHEL-316207] {CVE-2026-89969}
+- ublk: clear VM_MAYWRITE on read-only ublk char device mmap (Jeff Moyer) [RHEL-293984] {CVE-2026-89793}
+- ceph: fix integer overflow in the snap trace bounds check (CKI Backport Bot) [RHEL-309394] {CVE-2026-99304}
+- audit: Fix data races of skb_queue_len() readers on audit_queue (Ricardo Robaina) [RHEL-296672] {CVE-2026-64435}
+- Bluetooth: eir: Fix stack OOB write when prepending the Flags AD (CKI Backport Bot) [RHEL-298148] {CVE-2026-64539}
+- Bluetooth: hci_sync: hold conn in hci_past_sync() callback (CKI Backport Bot) [RHEL-300319] {CVE-2026-74528}
+- Bluetooth: ISO: fix refcounting of iso_conn (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: ISO: ensure no dangling hcon references in iso_conn (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: ISO: avoid deadlocks in iso_sock_timeout (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: ISO: fix leaking sk after socket release (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: ISO: hold sk properly in iso_conn_ready (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: ISO: fix CONNECTED -> CLOSED transition on shutdown/release (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: ISO: clear iso_data always when detaching conn from hcon (CKI Backport Bot) [RHEL-300317] {CVE-2026-74534}
+- Bluetooth: coredump: Quiesce dump work on unregister (CKI Backport Bot) [RHEL-299379] {CVE-2026-98295}
+- Bluetooth: coredump: Introduce and apply hci_devcd_state_name() (CKI Backport Bot) [RHEL-299379] {CVE-2026-98295}
+- Bluetooth: RFCOMM: Reject short EA=0 frames in rfcomm_recv_frame() (CKI Backport Bot) [RHEL-299395] {CVE-2026-93783}
+- Bluetooth: RFCOMM: validate skb length in rfcomm_recv_frame (CKI Backport Bot) [RHEL-299395] {CVE-2026-93783}
+- Bluetooth: ISO: lock sk in iso_sock_getname (CKI Backport Bot) [RHEL-299420] {CVE-2026-74539}
+- inet: frags: publish queues before arming timer (CKI Backport Bot) [RHEL-301919] {CVE-2026-74662}
+- scsi: fcoe: Reject FIP descriptors with zero fip_dlen in CVL walker (CKI Backport Bot) [RHEL-299486] {CVE-2026-63890}
+- Bluetooth: ISO: fix malformed ISO_END/CONT handling (CKI Backport Bot) [RHEL-300366] {CVE-2026-72334}
+- xfrm: Fix skb double-free in xfrm_dev_direct_output() (CKI Backport Bot) [RHEL-292898] {CVE-2026-92489}
+- USB: serial: io_edgeport: cap received transmit credits (CKI Backport Bot) [RHEL-291607] {CVE-2026-68365}
+- libceph: reject buckets with mismatched CRUSH ids (CKI Backport Bot) [RHEL-271432] {CVE-2026-89656}
 
 * Wed Dec 16 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [6.12.0-264.28.1.el10_3]
 - nvme: pass partition flags to passthrough checks (CKI Backport Bot) [RHEL-318525] {CVE-2026-139400}
